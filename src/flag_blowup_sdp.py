@@ -481,7 +481,7 @@ def main():
         "method": "Lidicky-Pfender (arXiv:1704.03592) blow-up Flag Algebra SDP with exact L_int*L_int^T certificates",
         "results": results,
     }
-    with open(CERT_DIR / "CERT_FLAG_BLOWUP_SDP.json", "w", encoding="utf-8") as f:
+    with open(CERT_DIR / "CERT_FLAG_BLOWUP_SDP.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=2)
     print(f"Saved {CERT_DIR / 'CERT_FLAG_BLOWUP_SDP.json'} cleanly.", flush=True)
 

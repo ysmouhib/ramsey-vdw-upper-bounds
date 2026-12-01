@@ -1636,7 +1636,7 @@ def write_manifest(cert_root: Path) -> Path:
         "schema": "ramsey-vdw-upper-bounds/certificates-manifest/v1",
         "files": entries,
     }
-    man_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    man_path.write_bytes((json.dumps(out, indent=2) + "\n").encode("utf-8"))
     print(f"Wrote {man_path} ({len(entries)} files).", flush=True)
     return man_path
 

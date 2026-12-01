@@ -125,7 +125,7 @@ def check_offdiag_case(r: int, N: int, save_drup: bool = True, confl_budget: int
                     ok_r, steps_r = verify_rup_lines(cls, proof)
                     assert ok_r, f"RUP check failed on w({r}; 2^{r-2},3,3) N={N}"
                     drup_name = f"offdiag_r{r}_N{N}.drup"
-                    (CERT_DIR / drup_name).write_text(txt, encoding="utf-8")
+                    (CERT_DIR / drup_name).write_bytes(txt.encode("utf-8"))
                     rup_steps = steps_r
                     size_bytes = raw_bytes
             return {
@@ -230,7 +230,7 @@ def main():
         "r3_extremal_checks": r3_checks,
         "frontier_checks": frontier_res,
     }
-    with open(CERT_DIR / "CERT_OFFDIAG_VDW.json", "w", encoding="utf-8") as f:
+    with open(CERT_DIR / "CERT_OFFDIAG_VDW.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=2)
     print(f"Saved {CERT_DIR / 'CERT_OFFDIAG_VDW.json'} cleanly.", flush=True)
 

@@ -144,7 +144,7 @@ def verify_t6_and_t7_drup() -> dict:
     ok_rup6, steps6 = verify_rup_lines(cls6, proof6)
     assert ok_rup6, "T6 RUP verification failed!"
     drup6_path = CERT_DIR / "T6_twosided_ge2.drup"
-    drup6_path.write_text("\n".join(proof6) + "\n", encoding="utf-8")
+    drup6_path.write_bytes(("\n".join(proof6) + "\n").encode("utf-8"))
     wit6 = find_sharp_witness(6, 2)
     dt6 = time.perf_counter() - t0
     print(f"  T_6^(3)+/- >= 2: RUP verified ({steps6} steps, {drup6_path.stat().st_size} bytes, {dt6:.2f}s); sharp witness=2 rb", flush=True)
@@ -189,7 +189,7 @@ def verify_t6_and_t7_drup() -> dict:
         cid = len(cube_leaves)
         fname = f"T7_cube_{cid:02d}.drup"
         fpath = CERT_DIR / fname
-        fpath.write_text("\n".join(proof_c) + "\n", encoding="utf-8")
+        fpath.write_bytes(("\n".join(proof_c) + "\n").encode("utf-8"))
         cube_leaves.append({
             "cube_id": cid,
             "prefix": list(prefix),
@@ -827,13 +827,13 @@ def regen_t6_only():
     ok_rup6, steps6 = verify_rup_lines(cls6, proof6)
     assert ok_rup6, "T6 RUP verification failed!"
     drup6_path = CERT_DIR / "T6_twosided_ge2.drup"
-    drup6_path.write_text("\n".join(proof6) + "\n", encoding="utf-8")
+    drup6_path.write_bytes(("\n".join(proof6) + "\n").encode("utf-8"))
     potts_json = CERT_DIR / "CERT_TWOSIDED_POTTS_SOS.json"
     with potts_json.open("r", encoding="utf-8") as f:
         data = json.load(f)
     data["T6"]["rup_steps"] = steps6
     data["T6"]["totalizer"] = "pure_python_deterministic"
-    with potts_json.open("w", encoding="utf-8") as f:
+    with potts_json.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2)
     dt = time.perf_counter() - t0
     print(f"  T6_twosided_ge2.drup regenerated & RUP-verified ({steps6} steps, {drup6_path.stat().st_size} bytes, {dt:.2f}s).", flush=True)
@@ -853,9 +853,9 @@ def main():
     rado_info = certify_balanced_pair_and_rado_frames(sos_info)
 
     out_potts = {**gad_info, **sos_info}
-    with open(CERT_DIR / "CERT_TWOSIDED_POTTS_SOS.json", "w", encoding="utf-8") as f:
+    with open(CERT_DIR / "CERT_TWOSIDED_POTTS_SOS.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(out_potts, f, indent=2)
-    with open(CERT_DIR / "CERT_RADO_GALLAI_FRAMES.json", "w", encoding="utf-8") as f:
+    with open(CERT_DIR / "CERT_RADO_GALLAI_FRAMES.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(rado_info, f, indent=2)
     print(f"Saved {CERT_DIR / 'CERT_TWOSIDED_POTTS_SOS.json'} and {CERT_DIR / 'CERT_RADO_GALLAI_FRAMES.json'} cleanly.", flush=True)
 

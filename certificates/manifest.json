@@ -2,332 +2,332 @@
   "schema": "ramsey-vdw-upper-bounds/certificates-manifest/v1",
   "files": {
     "ramsey/CERT_FLAG_BLOWUP_SDP.json": {
-      "bytes": 39906,
-      "sha256": "f2d2e8e33b19a8443afb1e3687bcbfa811380afbd25fa6039244eb906021ee12"
+      "bytes": 38095,
+      "sha256": "6f23f1e2060f48e8c4f47d496635e0dc4063b69af24e9d5b7d186fb4d1caba4e"
     },
     "ramsey/CERT_RAMSEY_2COLOR_EXCESS.json": {
-      "bytes": 5745,
-      "sha256": "a9f4caccb6f91972f4dfe185b9386bdb4513142680c13c7ae4cd2cd6d24591cc"
+      "bytes": 5495,
+      "sha256": "298a328717726f836fa984608ae9474e1383f36005a0c5c960b4a83a327f8912"
     },
     "ramsey/CERT_RAMSEY_TRACK_A.json": {
-      "bytes": 130110,
-      "sha256": "eaf1255cf84a4f3a3394cc9556aa798b08a2c229bfea4508fb4060a142e0275f"
+      "bytes": 124557,
+      "sha256": "6a92b03a5ade85c5a007c01a650b8ee7de34d5f2c56d5d61a0d844c891f91fdc"
     },
     "ramsey/CERT_RAMSEY_TRACK_B.json": {
-      "bytes": 125405,
-      "sha256": "fdcb3cd74024c4055134c28f6b8df91c4a672f13bd3dfe654595303a26bdb0f2"
+      "bytes": 120032,
+      "sha256": "1c040b1ac8a9a0512457197b686a217347340e3ee52c6c93f0a976e08c934b3b"
     },
     "vdw/CERT_1D_GALLAI_MAXCUT_SDP.json": {
-      "bytes": 1692664,
-      "sha256": "358b6d8f4ba77b40b7e0ca68f9071bcb4d0acc51371956dc7b892a85f0ddceeb"
+      "bytes": 1633462,
+      "sha256": "ef385b6f07517610e918d4b8dabaa712f80bee86a7cc1a1c64fe59efe813075b"
     },
     "vdw/CERT_1D_GALLAI_PARITY_SOS.json": {
-      "bytes": 85299,
-      "sha256": "a19087c561b892ff94f16f1a523047319cde856698003e1cc8999301552843e7"
+      "bytes": 80810,
+      "sha256": "f72b94a6c34a616c1bc45b1a1e051bf3bf4a9d866912268f2305db9fdaf9af92"
     },
     "vdw/CERT_OFFDIAG_VDW.json": {
-      "bytes": 7097,
-      "sha256": "364fc2a7398665d8e58e3bc7b9026ec5ce9df4aa9c9a2eb54c81c5e8b260eca8"
+      "bytes": 6693,
+      "sha256": "4e05004efd4783b3a17ec2d3870823f9f823c9faf0dbaf38c3f939cfe3e57dd8"
     },
     "vdw/CERT_RADO_GALLAI_FRAMES.json": {
-      "bytes": 5437,
-      "sha256": "6f5cdfb35487ef556b23eaaf0f4c3ee1ca735bbf240640494476d2a19ae74a87"
+      "bytes": 5104,
+      "sha256": "14a83073fbd7f0643eef6260b6803d87bd3577313fdb9b5a5b2636a8480c426d"
     },
     "vdw/CERT_TWOSIDED_POTTS_SOS.json": {
-      "bytes": 67837,
-      "sha256": "63cd2445e31a1583d3acff005e1c1d1df987a8dbaa7baf46eea3a9f9564df2d4"
+      "bytes": 63837,
+      "sha256": "1586cf24d405d77a3a6f60f38eeb7e68068809da49f4d107cb84680899f70b70"
     },
     "vdw/T6_twosided_ge2.drup": {
-      "bytes": 249691,
-      "sha256": "a9f65e1d3e843ef256156db7566249e2f3a5d9e9cf57d8ab74f7356f60c275d0"
+      "bytes": 242224,
+      "sha256": "f7b84f39ee4a4818144ae8ea3cad45ea7d31e0c09f87ee9f41703071ee833b2c"
     },
     "vdw/T7_cube_00.drup": {
-      "bytes": 1812,
-      "sha256": "c785c2ea6fc0819d7a341f83c11caaced02baf95c3590b2e81cdbd6148366698"
+      "bytes": 1684,
+      "sha256": "0ce021673de693ab5c638d31454dd01d53ba7e30e916302af740e37161e558a6"
     },
     "vdw/T7_cube_01.drup": {
-      "bytes": 1840,
-      "sha256": "bc340acdb03c704a7d572d1ef85a3786b0864403da5fe196cdd34b8b11c2ede3"
+      "bytes": 1708,
+      "sha256": "03de42aa968f35372c6917625c28f6578b0c4bd8ba0db8c091e672524e8eb063"
     },
     "vdw/T7_cube_02.drup": {
-      "bytes": 258559,
-      "sha256": "fcc71b229a84564144c20dc5bcd814174d2af730d7d05cba8566aef05c373134"
+      "bytes": 249585,
+      "sha256": "3410705908f596159c4e5ccf96457c92a8a6129ecda3b49187a9357724d3c5b6"
     },
     "vdw/T7_cube_03.drup": {
-      "bytes": 173287,
-      "sha256": "db552d00a0969f6dbc0118061115818610be7a0176c10161d6650192b44fb89a"
+      "bytes": 166981,
+      "sha256": "ac55b12629a22c14553307aa2df6ca0ebc547db619cd80c0d76fcba542de6998"
     },
     "vdw/T7_cube_04.drup": {
-      "bytes": 46445,
-      "sha256": "250f3737304e2ce1b4de863da8e98a7c03c07edb5f957795f461da279e353a3f"
+      "bytes": 43871,
+      "sha256": "00ba0e74e69972fcb046bba4167e267a8784e1b3976853c2d10fcfcd313d422b"
     },
     "vdw/T7_cube_05.drup": {
-      "bytes": 186147,
-      "sha256": "a18f2185f1a895945868420ace074a93312f789c5a6ef9937fe51d71dc3f7ec0"
+      "bytes": 179233,
+      "sha256": "d2fe0979be5138cfd722ce224e5f132897d6167350139a258130af31a1b45a9c"
     },
     "vdw/T7_cube_06.drup": {
-      "bytes": 74361,
-      "sha256": "077cd119d7d171245321e35f82f1dbd882dcee91b1a4f35399cb9905cb142361"
+      "bytes": 70890,
+      "sha256": "e5a5bddf9cf5954c1fb4e13295b5618ee07550b9a374f280b6b7388aa0d3152e"
     },
     "vdw/T7_cube_07.drup": {
-      "bytes": 80092,
-      "sha256": "d5719626fb9390aae9a4eb488306debabd7fc4d538f01402741c6c997e7197f1"
+      "bytes": 76905,
+      "sha256": "12d3bacd3a667eb4c119f71340100bf1d5a2007b4655fcbc3b65f14183a3caf2"
     },
     "vdw/T7_cube_08.drup": {
-      "bytes": 1840,
-      "sha256": "0985654cb2c6824fd8666a090c5f3349d74776de93315e17f08ddfa7221fc3a7"
+      "bytes": 1708,
+      "sha256": "975f5a26c2ab919b2946303504573dbd88f0e04366a165d55fb1ce7c0c23321b"
     },
     "vdw/T7_cube_09.drup": {
-      "bytes": 178116,
-      "sha256": "64dcc7dc1b6a556134bf7c54c92ac8a99293e18d95194f9c0eb6fc94c6aedfbd"
+      "bytes": 171217,
+      "sha256": "99d92eefe4d4c843e7e2241942d55260e7d49e1a25a513fce961df241b084e91"
     },
     "vdw/T7_cube_10.drup": {
-      "bytes": 217200,
-      "sha256": "54e19e5f8522327d22a1f11ed20e0b4c8b8a0bee1ecaa65678609fdccad97145"
+      "bytes": 209477,
+      "sha256": "0256f1091d23065278f28c2e3c9dd7203dda5bd1507b66ad1b0b178d01cb75cd"
     },
     "vdw/T7_cube_11.drup": {
-      "bytes": 161024,
-      "sha256": "d710dbc7f9027470d9950d4021f08e6a77d388c84e4626ec244bb93d87f08ca9"
+      "bytes": 155177,
+      "sha256": "117d1c4d8ad79b39b3b3ff5b18d0019f9cf96c907d6b8f62061213f1cf2a0e6c"
     },
     "vdw/T7_cube_12.drup": {
-      "bytes": 1868,
-      "sha256": "b59762a2467c77c5194381cca94f3ace513c66ab6b07f71af923f2e870d50f24"
+      "bytes": 1732,
+      "sha256": "2b47fc4fc10621c0b0a83135e252ff149c6f1397d7967ccb46d042dcee1fae15"
     },
     "vdw/T7_cube_13.drup": {
-      "bytes": 226807,
-      "sha256": "86f5f30ee8a99b7133089e1cd51e93932a81cc2160592b9ebd4ec0056a080e38"
+      "bytes": 219510,
+      "sha256": "7958bb35cb5c520d3b7b7eefdb1578527689f2ec122d8d3fdd22bacf52661539"
     },
     "vdw/T7_cube_14.drup": {
-      "bytes": 201247,
-      "sha256": "57013367b16dcd8dfc968d5dd02bea1593e421870b859efe681ee348e21580ff"
+      "bytes": 194391,
+      "sha256": "a5f22fb3ab3a95e13584008fe743e67951bcc666253b71862696c72d3ed50527"
     },
     "vdw/T7_cube_15.drup": {
-      "bytes": 255529,
-      "sha256": "728d6b8954e001ac882c56b8cfdaf0b9386cb5cd82cd880d6cd44f65cd74a65e"
+      "bytes": 247108,
+      "sha256": "a794314ec8afca971a86d5cdbef231ebc8824cc9fe5ac21937b89cc43d076025"
     },
     "vdw/T7_cube_16.drup": {
-      "bytes": 85496,
-      "sha256": "65bff21b6acdd4cb81ca0641eea855c6aded58d62b548bdc4443e2de6c411566"
+      "bytes": 81769,
+      "sha256": "ff12b08bcefd48bc2c3ad1244729d394125b2d9361015f6171bfeb5149409ad0"
     },
     "vdw/T7_cube_17.drup": {
-      "bytes": 403046,
-      "sha256": "e43606b101f6e17bf7f1422adbbf84bbd4dd24340d3ecb810d07d8403b550e78"
+      "bytes": 389388,
+      "sha256": "023e07e1c4c2f51e3cad18139737a66e60c1a04ccf9ba939913434fbf09ab618"
     },
     "vdw/T7_cube_18.drup": {
-      "bytes": 187026,
-      "sha256": "045ef24fe643288f4fed88b528ac87b69232d43fc29c1671b0e381836030e725"
+      "bytes": 180235,
+      "sha256": "7ab133b45ca10caa76688b21267152ca80db35ead4b3cb6cbb281e5071f6a238"
     },
     "vdw/T7_cube_19.drup": {
-      "bytes": 260521,
-      "sha256": "d4bfae42d0e0520c90bcf84be709ac7eb946ddc184dd071fd042d7d09da41f35"
+      "bytes": 251746,
+      "sha256": "152323e82ae34ff7b13cbb0c1801dc1cf0d8aaa159ed85f83115e32fff8ddec4"
     },
     "vdw/T7_cube_20.drup": {
-      "bytes": 87143,
-      "sha256": "be5c7ad3867c3a3ac493fccec67268c9c6112a178fdb38724d8f72edbb33820e"
+      "bytes": 83630,
+      "sha256": "f7e8d7bc2e077025abb4b7e609281cbeb1073412132fd48252f6c51f4079d467"
     },
     "vdw/T7_cube_21.drup": {
-      "bytes": 229901,
-      "sha256": "23e7d4df36e8884a05bb29e38d2f50ec114d137e27442b08d5ef0c505caf998e"
+      "bytes": 222090,
+      "sha256": "6c69fcb73c11520e125548de6e54ccfcd2453e94e08771e8d87675de381dcb6f"
     },
     "vdw/T7_cube_22.drup": {
-      "bytes": 48503,
-      "sha256": "a655c024996ae3b9a2d550f5e339f0624d65f8c42359199a99daba02641421b7"
+      "bytes": 45821,
+      "sha256": "e964c7ad9e8700da0bc98773bae416f9a897b1fe9efa99ed73688fb73135d289"
     },
     "vdw/T7_cube_23.drup": {
-      "bytes": 87020,
-      "sha256": "40ef5278318ecfb16945f95cc57253a3e0e2524a94f2d9025188cd5d3ffce04c"
+      "bytes": 83035,
+      "sha256": "ed51cf5e31f5375a578fb77d6fca265a1f860d255e39c037a05d30c7f63c7279"
     },
     "vdw/T7_cube_24.drup": {
-      "bytes": 1819,
-      "sha256": "2bd80e9cd009796684d8fbb2f91b7e46a65e1bbd11572d8c89d22d75a0558395"
+      "bytes": 1690,
+      "sha256": "b081037a2e56bc9a2eb4babb63db0ab5c057d1454e1d878fc96db3d292e691c1"
     },
     "vdw/T7_cube_25.drup": {
-      "bytes": 166454,
-      "sha256": "1029efea6c42225f9d2922bc347299f768ab824375d97ebd93a97c3f445f2828"
+      "bytes": 160337,
+      "sha256": "6c21aa1a09985b58d9660d0f895a2c914a50efac1fcad3006288785c2d0aa6ad"
     },
     "vdw/T7_cube_26.drup": {
-      "bytes": 424836,
-      "sha256": "263bb8b61276221b09d9de26977f95140ac922a1484311a64552057dddae4690"
+      "bytes": 411597,
+      "sha256": "255e90d20fca733d59ca19b87eea4fc28899cb157aaf35bb2097ff79fde1d704"
     },
     "vdw/T7_cube_27.drup": {
-      "bytes": 86424,
-      "sha256": "49c5d23b6cfb26d4a03eb96cc968e1781238153fcf0b873feb69bedcc2465ff0"
+      "bytes": 82747,
+      "sha256": "4e58af24bcbfb9093d03edc677b1ccfa2b2d1d81ee785763a9fbd9519053169f"
     },
     "vdw/T7_cube_28.drup": {
-      "bytes": 254554,
-      "sha256": "04945332fdc2c08d247625edf45bbf8e517a00025d343e06ffd7603f1faff6c7"
+      "bytes": 246378,
+      "sha256": "5211d3f29d23a3ccfa267ad598fb28e350fe867495e08151b58f9d4f695d4fae"
     },
     "vdw/T7_cube_29.drup": {
-      "bytes": 1819,
-      "sha256": "f182732014f91a12c1d9ab3bbf802e39c27fbbf2013ddfd464937372b66cb493"
+      "bytes": 1690,
+      "sha256": "65a7160b78765eaa440998a55c2c408ba913da4b12238d015d5a878dfe94d273"
     },
     "vdw/T7_cube_30.drup": {
-      "bytes": 504540,
-      "sha256": "c5ba4e9f1f745f4c4edb807693652dac360512da7c8b1f031e3a87d17960975a"
+      "bytes": 488641,
+      "sha256": "a16cb62fd51a576ba905a0e88032ae81c4b158d98840fe8168e15cf4e69bd6ab"
     },
     "vdw/T7_cube_31.drup": {
-      "bytes": 490318,
-      "sha256": "1f153acf8901a9f0b7af4779cea52704e513f8180cdcf33762e52624e21fa74f"
+      "bytes": 475056,
+      "sha256": "4d51eb2b439d8b8b25cbae5a9909a61e6dbbdd037368acfb61353b741ca68508"
     },
     "vdw/T7_cube_32.drup": {
-      "bytes": 438565,
-      "sha256": "c0514eceb6ab705b9aa8b00c228b11085612a060526b2a5cb747b888714665e5"
+      "bytes": 424301,
+      "sha256": "60e802f6f5f322e82a7b1c2e7622ed60da7fd52c175cc830f3405d7f5c1b51f2"
     },
     "vdw/T7_cube_33.drup": {
-      "bytes": 79958,
-      "sha256": "71b6cf24ddc22cb25d425ae31ee82b088c59a667b4067c2b41f82f8578c0edaa"
+      "bytes": 76657,
+      "sha256": "1ab5921a68854deba48f95c5e0506a94ad21d375d01e917c41feed26f2894c2b"
     },
     "vdw/T7_cube_34.drup": {
-      "bytes": 257737,
-      "sha256": "fd3800b67162bee07260fc3317e2dfd163ab5cb4a0c4c4adb153b6b68014b36d"
+      "bytes": 249171,
+      "sha256": "894a6ed49c6b73ed726ca3be271c066206095ed52ee0ba69a53862dd4a377ca5"
     },
     "vdw/T7_cube_35.drup": {
-      "bytes": 81951,
-      "sha256": "10f1e1324aa750c79a52e3c2eac26c400b13df3dcfe39cf27364d9e9b77ea212"
+      "bytes": 78307,
+      "sha256": "98bd023c470171a20cfcce406d11e9b3ff1a0b0263638fb9409606ab313ce8ba"
     },
     "vdw/T7_cube_36.drup": {
-      "bytes": 149577,
-      "sha256": "da80c58f79364e190ed3345a66fd2857b11be7532a43558427f5d31ad4d0de8b"
+      "bytes": 143891,
+      "sha256": "87c3e47a9ceadeeca2e18ad38c642600e11e4993b4a3a34cc4cf6e38365a1e28"
     },
     "vdw/T7_cube_37.drup": {
-      "bytes": 268834,
-      "sha256": "49bca7170235a5217e2642ba85fc6a7b96ab5b9f32b43cd42843c2b740917f94"
+      "bytes": 260177,
+      "sha256": "d6362d8ff034eb82e1ca7785c2bf7c225c3db32c382edb22f2dc74a02c06dd70"
     },
     "vdw/T7_cube_38.drup": {
-      "bytes": 213809,
-      "sha256": "e4a087931b7503d874fed995e237ba10260581465f314d8e059d3616fba9cdce"
+      "bytes": 206479,
+      "sha256": "424b01dcc22109ade4b46e129180f0abf8cf8aff175c28d945cb93f62123440f"
     },
     "vdw/T7_cube_39.drup": {
-      "bytes": 1840,
-      "sha256": "02c5cda664a02f67cc5a15aa46fda40c121ee6780be550155cf2f49c948976b3"
+      "bytes": 1708,
+      "sha256": "29c1efca3c35ea23ff557dfe84d54aa57f266a6c4d836dd2c91b849e1654d5d9"
     },
     "vdw/T7_cube_40.drup": {
-      "bytes": 188940,
-      "sha256": "2d8a639ba202ddb0363966e289e02f794fdcdda950c539177a7810e8d5038f2e"
+      "bytes": 182566,
+      "sha256": "0a7261a220128490368d2b2dd52c4a57846c53dc94874bb9f1c44e0a37ccccef"
     },
     "vdw/T7_cube_41.drup": {
-      "bytes": 231351,
-      "sha256": "e2c2408f46ea0a6081c5f74b1c6ed076979bb1a033578d7369672289a1d33159"
+      "bytes": 223287,
+      "sha256": "7a55afe0d7ecdb669c90fd660e4e90f12188c5fda001e76127a1eae202c2a032"
     },
     "vdw/T7_cube_42.drup": {
-      "bytes": 1840,
-      "sha256": "5168947cc192ee286595ffd693f84e96fff53bfc18e58dbc21dfbd9bb0b4f715"
+      "bytes": 1708,
+      "sha256": "4ab5177a93b40de775009462dd8c8c6169ac589cd61fda3ad55fd7b9c0b3b60d"
     },
     "vdw/T7_cube_43.drup": {
-      "bytes": 201162,
-      "sha256": "6408ec9b943c3989b5cc59cbb40233c7cf582e89a9b2e59d82707919002b1529"
+      "bytes": 193904,
+      "sha256": "2a17fde6f0f74ede9e5afe7119be3caad20e04715ebf5ef3ae5029f4c9cd4e5f"
     },
     "vdw/T7_cube_44.drup": {
-      "bytes": 150503,
-      "sha256": "d1e338972f827e5eddd87a8d431095711cb6ed8a420cf4b5c9aa0af3d1690265"
+      "bytes": 145202,
+      "sha256": "d2c39e4bc65849897e1cb4df82b1a6115538af393acf6dc0e2532e00e48d533a"
     },
     "vdw/T7_cube_45.drup": {
-      "bytes": 1812,
-      "sha256": "bef47204e123e746ea5e2ffc321816b3ae6bfbe448c9054753f109ff178135c3"
+      "bytes": 1684,
+      "sha256": "3cef5aed59ce90a868c7c0d02f0f8960494a1446174c3fb48fa4cf93e8b2436f"
     },
     "vdw/T7_cube_46.drup": {
-      "bytes": 194616,
-      "sha256": "5835bbf61dc2b41c3f7b84f867b4543a6a30d894f654ffa090852de664eb8b91"
+      "bytes": 187788,
+      "sha256": "80bf9037c7f84ccb0849136dc3e159a366a9dfa9299efd75c246dd221b30e6da"
     },
     "vdw/T7_cube_47.drup": {
-      "bytes": 212234,
-      "sha256": "f798189871f5dbc433efa4cd29a947b892cb9eed2583f94cb15b290e32ab3961"
+      "bytes": 204789,
+      "sha256": "1d164e32cc0eacc3cf9001a4ae07a213b562e931f41d1e7d0ca239f91b97c7a9"
     },
     "vdw/T7_cube_48.drup": {
-      "bytes": 1840,
-      "sha256": "81fd8c4bf7c9e47d55e516987d21bfd479fee48b460e0f3be085d6134538c32f"
+      "bytes": 1708,
+      "sha256": "da73e3f58ac8e6dbd828d4cb41e8831a514596f4534d8445b713230c7eb71812"
     },
     "vdw/T7_cube_49.drup": {
-      "bytes": 213349,
-      "sha256": "edf4eab5fa3460735d4ef5ef6c64bb1352b1585dc9890c564ccfca25e2fd30fa"
+      "bytes": 206514,
+      "sha256": "b0b51ce3364a03a1214b6c9940b8173be4e86a8fdd4e75851e542744c7cf6633"
     },
     "vdw/T7_cube_50.drup": {
-      "bytes": 382261,
-      "sha256": "8948496d6124da05a530d4121aac8c906a5871dc83ef021c3d8427e64021442e"
+      "bytes": 369503,
+      "sha256": "e673d989652ddd28a78334dc4bf0c34b3d931b472135cf927f50b317ab52ca38"
     },
     "vdw/T7_cube_51.drup": {
-      "bytes": 248489,
-      "sha256": "7e2ea82b2a9b5036aa449f06a49fe6fe5361960938229782ee6954cc7407bda4"
+      "bytes": 240396,
+      "sha256": "5c91a52da4ce7750778f3e0e59e407ac92c3bba18a386bc8deccf2f19d75fdb5"
     },
     "vdw/T7_cube_52.drup": {
-      "bytes": 200626,
-      "sha256": "08c0e29ac7314826f098af06516630deaf7e175bb9b2d0bf25b4163cb7b2b127"
+      "bytes": 193848,
+      "sha256": "b6cbb3c7c5ccb768a0f795fc6d3a3cfa18091624315ec477028f489b98a9406c"
     },
     "vdw/T7_cube_53.drup": {
-      "bytes": 50664,
-      "sha256": "ab81ddd03bd0ff5b4270d2e1a7da053327bdc52be3c9d572ecd1c3c9d43717b3"
+      "bytes": 47990,
+      "sha256": "c57c37cccca83ab2fd2c63609d713192e51838adbb279a10a80a6691132ec1d9"
     },
     "vdw/T7_cube_54.drup": {
-      "bytes": 229192,
-      "sha256": "eb889287c70f2e27ca98d684ba70288a9613caecfd649760aedb9fb4cc3266bb"
+      "bytes": 221615,
+      "sha256": "8fa9674a407489a5a463f9a1134b7539534e6c39c994ab82376f13bc7e24046f"
     },
     "vdw/T7_cube_55.drup": {
-      "bytes": 185333,
-      "sha256": "eb9308270651be4db2b3f0c93db4a7cd51b27de5aff4f4482d64ec2578134ea6"
+      "bytes": 178469,
+      "sha256": "dad929869de9cf498ab05327ff07592da175064ebb6246c5cc2419494dedcfbe"
     },
     "vdw/T7_cube_56.drup": {
-      "bytes": 413230,
-      "sha256": "c8ff0dd873e451ad179a364864645b84ce25fda848607793d950fda6669a9847"
+      "bytes": 399543,
+      "sha256": "b00d9181c8674fd09bbb82e1d3d0b60ac78463b41a5b384dbaab86509d671e06"
     },
     "vdw/T7_cube_57.drup": {
-      "bytes": 95060,
-      "sha256": "8b306e4cd8fe8e17af7305e95064cb4d888e2da0400b4d70a27f15ec0f9b38cc"
+      "bytes": 91195,
+      "sha256": "ec8d2b38a73c440b337e297f633d12b5efc9411d91beecb15dca9bb1e2923b6e"
     },
     "vdw/T7_cube_58.drup": {
-      "bytes": 197869,
-      "sha256": "08e708779f36a2b75c5dc6967e40f88124d8684e3387102bbf4b5f7a20b50c7b"
+      "bytes": 190879,
+      "sha256": "49cd70641e9b00565e603fcc10713505bbb003ba2bf15dd8b85ce349c15ddda6"
     },
     "vdw/T7_cube_59.drup": {
-      "bytes": 430718,
-      "sha256": "4b9dadfdc10e3fcc2e727aa06eabcd21e29e3f1b7d644c9d4063bcbdb37099d0"
+      "bytes": 417244,
+      "sha256": "52af292b77f79479a25523f4f55609d31d156554a43ed976d2eb76c95256478f"
     },
     "vdw/T7_cube_60.drup": {
-      "bytes": 55617,
-      "sha256": "0f50983f3f3be0befed3254fc3f8c5a2642e739dd9a79773303d878860ef4bac"
+      "bytes": 52748,
+      "sha256": "16001f1de25dc5a61423b175bcaa355b448b793e0b85c9687ec16a072b9d6568"
     },
     "vdw/T7_cube_61.drup": {
-      "bytes": 193845,
-      "sha256": "8e6a29bcc4ca5761e3afae796a59b25b8e9874ef668cb81730adc57fe45bf892"
+      "bytes": 186886,
+      "sha256": "1219616fc3805794434cb8f39a595bffcd41110a538260ea466fe87328a9269c"
     },
     "vdw/T7_cube_62.drup": {
-      "bytes": 287169,
-      "sha256": "cc590607baac3958baff9385b07c61fe63805aef007b9f8d1632821975821ab4"
+      "bytes": 278019,
+      "sha256": "31a62acf5a4b06c82cb4a9cf10fe9efbf3ce38dd19cb03537bd54070f604b347"
     },
     "vdw/T7_cube_63.drup": {
-      "bytes": 1819,
-      "sha256": "46cc57ba136edbc48509630d7d0fe5bfda5a3ecf9989bb0d9ca0ccdb28617b21"
+      "bytes": 1690,
+      "sha256": "484cd69b77508d74d2d7bb40ffa4cc9bee0b8d6dca86e332b5a22472ec73d8b5"
     },
     "vdw/offdiag_r2_N9.drup": {
-      "bytes": 1571,
-      "sha256": "725305edf54b2800c7beba51bff9dcbcc565f9c06002a4fdd808083872088d8b"
+      "bytes": 1417,
+      "sha256": "ed90eb1f1b43474368b8aa19a5e9319d2ac028c879fbc4c6b32d24909b5f96aa"
     },
     "vdw/offdiag_r3_N14.drup": {
-      "bytes": 18160,
-      "sha256": "89b47780040aedbf7fcb1a037c2cd27276cec7e61026068d0bb822158a223efb"
+      "bytes": 17076,
+      "sha256": "7b3eaee67e0b0d5a2337ba666be6450993b957134b788c2f796e5ffc88109a3b"
     },
     "vdw/offdiag_r4_N17.drup": {
-      "bytes": 53205,
-      "sha256": "794feb13519d0f8842eceec6a5c31229975b23313775d98ce0d5d5e0f68d36d4"
+      "bytes": 50716,
+      "sha256": "41534ba4f7529508dbff08548310432d39d47b3307496743d7d0779754e23c85"
     },
     "vdw/offdiag_r5_N20.drup": {
-      "bytes": 131793,
-      "sha256": "b72ffb2838a5f12abdde959fd273a6ea880e0aa8464496eda06803e7894cbbca"
+      "bytes": 126294,
+      "sha256": "8b7c82c6c0418743eeccba86ca7e5029ed83f747be7e64ccfe103b2b259dfea5"
     },
     "vdw/offdiag_r6_N21.drup": {
-      "bytes": 237932,
-      "sha256": "9a3b43908c70451090f8a4d5e94600e0c971f26c7c6e44fa79ed41ca4554a7ed"
+      "bytes": 229209,
+      "sha256": "244160a5dd1537cf68676102aefdfc9ad16da7c76289aa6407bdc30ca5d8042b"
     },
     "vdw/offdiag_r7_N24.drup": {
-      "bytes": 249288,
-      "sha256": "b285687b517cfb51bf3ea34c75a517c901eed6bbbf18517e356e5a0b0384149c"
+      "bytes": 240931,
+      "sha256": "b38557c6fd793ef0d1eb5a3d7a7377eb6438651b808b710db05411d5b42577b6"
     },
     "vdw/offdiag_r8_N25.drup": {
-      "bytes": 859422,
-      "sha256": "f991861d4a4fff2e03efddb56492782d05a2e11be3e73e3fe109f4b5ffc1610b"
+      "bytes": 833342,
+      "sha256": "0a2f4d4ef6e62ce022011939170666d7894c99fb5c85971d3859c54e0578b2b3"
     },
     "vdw/offdiag_r9_N28.drup": {
-      "bytes": 1050345,
-      "sha256": "cc9e05a9ce92d165d9c41183405aa39c0216f09345c0b8e6a6986d7a9c80ac67"
+      "bytes": 1020537,
+      "sha256": "9e250e5f3baf699641e187dbc8faef8b77474b891f3b9d0c2fe0f91c1c9aa250"
     }
   }
 }

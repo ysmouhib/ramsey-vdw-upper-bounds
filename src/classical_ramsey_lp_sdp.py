@@ -1418,7 +1418,7 @@ def main():
 
     if args.mode in ("A", "all"):
         track_a = run_track("TRACK_A_PUBLISHED_DS1_ONLY", TRACK_A_BASE, targets)
-        with open(CERT_DIR / "CERT_RAMSEY_TRACK_A.json", "w", encoding="utf-8") as f:
+        with open(CERT_DIR / "CERT_RAMSEY_TRACK_A.json", "w", encoding="utf-8", newline="\n") as f:
             json.dump(track_a, f, indent=2)
 
     if args.mode in ("B", "all"):
@@ -1430,12 +1430,12 @@ def main():
             [(3, 3, 3, 3, 3), (3, 3, 3, 3, 4), (3, 3, 3, 3, 3, 3)],
         )
         track_b["sensitivity_r3333_le_60"] = sens_60["results"]
-        with open(CERT_DIR / "CERT_RAMSEY_TRACK_B.json", "w", encoding="utf-8") as f:
+        with open(CERT_DIR / "CERT_RAMSEY_TRACK_B.json", "w", encoding="utf-8", newline="\n") as f:
             json.dump(track_b, f, indent=2)
 
     if args.mode in ("excess", "all"):
         excess = audit_2color_excess()
-        with open(CERT_DIR / "CERT_RAMSEY_2COLOR_EXCESS.json", "w", encoding="utf-8") as f:
+        with open(CERT_DIR / "CERT_RAMSEY_2COLOR_EXCESS.json", "w", encoding="utf-8", newline="\n") as f:
             json.dump(excess, f, indent=2)
 
     print(f"\nCompleted mode={args.mode} cleanly.", flush=True)

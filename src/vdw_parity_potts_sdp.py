@@ -630,11 +630,11 @@ def main():
             sos_out = json.load(f)
     else:
         sos_out = certify_all_1d_parity_sos()
-        with open(CERT_DIR / "CERT_1D_GALLAI_PARITY_SOS.json", "w", encoding="utf-8") as f:
+        with open(CERT_DIR / "CERT_1D_GALLAI_PARITY_SOS.json", "w", encoding="utf-8", newline="\n") as f:
             json.dump(sos_out, f, indent=2)
 
     sdp_out = certify_1d_maxcut_sdp(sos_out)
-    with open(CERT_DIR / "CERT_1D_GALLAI_MAXCUT_SDP.json", "w", encoding="utf-8") as f:
+    with open(CERT_DIR / "CERT_1D_GALLAI_MAXCUT_SDP.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(sdp_out, f, indent=2)
     print(f"Saved {CERT_DIR / 'CERT_1D_GALLAI_PARITY_SOS.json'} and {CERT_DIR / 'CERT_1D_GALLAI_MAXCUT_SDP.json'} cleanly.", flush=True)
 

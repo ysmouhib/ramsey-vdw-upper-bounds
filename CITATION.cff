@@ -5,9 +5,10 @@ type: software
 authors:
   - family-names: Mouhib
     given-names: Younes
+    affiliation: "Independent Researcher"
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/ramsey-vdw-upper-bounds"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-01"
 license: MIT
 keywords:

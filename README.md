@@ -1,5 +1,6 @@
 # ramsey-vdw-upper-bounds
 
+[![CI](https://github.com/ysmouhib/ramsey-vdw-upper-bounds/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/ramsey-vdw-upper-bounds/actions/workflows/ci.yml)
 [![Verification](https://img.shields.io/badge/verifier-Python%203.11%2B%20stdlib%20only-brightgreen)](verify_all_upper_bounds.py)
 [![Certificates](https://img.shields.io/badge/certificates-82%20SHA--256%20verified-blue)](certificates/manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -91,7 +92,7 @@ Every 4-point Gallai pattern $S$ carries rational Fejér–Riesz SOS certificate
 
 ### 4. Off-Diagonal Van der Waerden & Disjoint Packing (`CERT_OFFDIAG_VDW.json`)
 
-Exact SAT + standalone `.drup` refutations certify $w(r; 2^{r-2}, 3, 3)$ for $r=2\dots 9$ (`9, 14, 17, 20, 21, 24, 25, 28`) and exact disjoint 3-AP-free collision deficits $2r_3(N) - p_2(N) \ge 2$ (`>= 4` at $r=3, N=14$), alongside $r_3(63)\le 20,\ r_3(65)\le 20,\ r_3(67)\le 20$ UNSAT proofs ($w(29; 38, 3, \dots, 3)$ at $N=65$ hits `BUDGET_REACHED`).
+Exact SAT + standalone `.drup` refutations certify $w(r; 2^{r-2}, 3, 3)$ for $r=2\dots 9$ (`9, 14, 17, 20, 21, 24, 25, 28`) and exact disjoint 3-AP-free collision deficits $2r_3(N) - p_2(N) \ge 2$ (`>= 4` at $r=3, N=14$); CaDiCaL solver status entries also confirm $r_3(63)\le 20,\ r_3(65)\le 20,\ r_3(67)\le 20$ (Dybizbański 2012, without `.drup` archives due to size), while $w(29; 2^{27}, 3, 3)$ at $N=65$ (`target_sum = 65 - 27 = 38`) hits `BUDGET_REACHED` (higher $r=29..31$ bounds are tracked separately in the `upper_bounds_vdw_and_ramsey` SAT package).
 
 ---
 
