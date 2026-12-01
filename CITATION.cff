@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "ramsey-vdw-upper-bounds: Zero-Float Machine-Verified Certificates for Classical Ramsey, Gallai, Rado, and Van der Waerden Upper Bounds"
+message: "If you use the upper bounds, certificates, solvers, or zero-shared-code verifier from this repository, please cite this software."
+type: software
+authors:
+  - family-names: Mouhib
+    given-names: Younes
+    email: "ysmouhib@gmail.com"
+repository-code: "https://github.com/ysmouhib/ramsey-vdw-upper-bounds"
+version: "1.1.0"
+date-released: "2026-12-01"
+license: MIT
+keywords:
+  - Ramsey numbers
+  - multicolor Ramsey numbers
+  - Van der Waerden numbers
+  - Gallai homothety
+  - Rado numbers
+  - Farkas certificate
+  - sum of squares
+  - Fejer-Riesz spectral factorization
+  - flag algebras
+  - semidefinite programming
+  - DRUP proof verification
+abstract: >-
+  Standalone zero-float certificates and exact Farkas/SDP/SOS/DRUP solvers for upper bounds in classical graph Ramsey theory and additive Ramsey theory, audited from scratch by a pure-Python standard-library verifier with zero solver dependencies. Includes unconditional published-baseline and Oct-2026-frontier multicolour classical Ramsey bounds up to R_6(3) <= 1730 / 1718, R_5(3) <= 290 / 287, and R(4,4,4,4) <= 6066 / 5938; zero-float blow-up flag-algebra SDP certificates; RUP-verified Two-Sided Potts 120-degree rainbow forcing (kappa_sym^+- (3,3) <= 139, HJ_sym^+- (3,3) <= 88,107) and restricted-step Rado frames; rational 1D Gallai parity SOS (kappa_G(S,2) <= 21..23, interval bounds <= 2,128..4,573) and Cyclic Z_N Max-Cut SDPs; and DRUP-certified off-diagonal Van der Waerden bounds w(r; 2^(r-2), 3, 3) for r = 2..9.

@@ -1,0 +1,4 @@
+# Runtime solver dependencies (NOT needed for standalone stdlib verification)
+numpy>=1.26.0
+python-sat>=1.8.12
+pytest>=8.0.0

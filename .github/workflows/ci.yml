@@ -1,0 +1,58 @@
+name: Verify Certificates and Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-stdlib-verify:
+    name: Stage 1 & 2 - Path Hygiene & Zero-Dependency Stdlib Verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static check for personal path leaks & verifier stdlib purity
+        run: |
+          python - << 'EOF'
+          import ast, pathlib, re
+          root = pathlib.Path(".")
+          leak_pat = re.compile("[A-Za-z]:" + r"[\\/]Users[\\/][A-Za-z0-9._-]+|/" + "(?:Users|home)/[A-Za-z0-9._-]+/|" + "file:" + "///")
+          for p in root.rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix in {".py", ".md", ".yml", ".yaml", ".toml", ".cff", ".json", ".txt"}:
+                  txt = p.read_text(encoding="utf-8", errors="replace")
+                  assert not leak_pat.search(txt), f"Personal path leak in {p}"
+          tree = ast.parse(pathlib.Path("verify_all_upper_bounds.py").read_text(encoding="utf-8"))
+          allowed = {"__future__", "argparse", "fractions", "hashlib", "itertools", "json", "math", "pathlib", "time"}
+          for node in ast.walk(tree):
+              if isinstance(node, ast.Import):
+                  for alias in node.names:
+                      assert alias.name.split(".")[0] in allowed, f"Forbidden import {alias.name}"
+              elif isinstance(node, ast.ImportFrom):
+                  assert node.module and node.module.split(".")[0] in allowed, f"Forbidden import {node.module}"
+          print("Hygiene and zero-dependency stdlib AST checks PASS.")
+          EOF
+      - name: Run standalone zero-shared-code verifier (pure stdlib, NO pip install)
+        run: python verify_all_upper_bounds.py
+
+  full-test-suite:
+    name: Stage 3 - Pytest Tamper & Verification Suite
+    runs-on: ubuntu-latest
+    needs: hygiene-and-stdlib-verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install solver and test dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run pytest suite
+        run: pytest -v

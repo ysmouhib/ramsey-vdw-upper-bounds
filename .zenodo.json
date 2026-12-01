@@ -1,0 +1,26 @@
+{
+  "title": "ramsey-vdw-upper-bounds: Zero-Float Machine-Verified Certificates for Classical Ramsey, Gallai, Rado, and Van der Waerden Upper Bounds (v1.1.0)",
+  "upload_type": "software",
+  "description": "<p>Standalone zero-float certificates (integer Farkas dual trees, arbitrary-precision Gram/Cholesky–Gershgorin PSD factorizations, rational Fejér–Riesz SOS polynomials, and standalone 2-Watched-Literal DRUP proofs) verified from scratch by a pure-Python standard-library checker with zero external dependencies.</p><ul><li><strong>Multicolour Classical Ramsey (Track A, DS1 Rev. #18 inputs only):</strong> <code>R_6(3) &le; 1730</code> (+108), <code>R_5(3) &le; 290</code> (+17), <code>R(4,4,4,4) &le; 6066</code> (+235), <code>R(3,4,4,4) &le; 1517</code> (+59), <code>R(3,3,4,4) &le; 432</code> (+18), <code>R(3,3,3,4) &le; 146</code> (+3), <code>R(3,5,6) &le; 683</code> (+48), <code>R(4,5,5) &le; 1404</code> (+37).</li><li><strong>Multicolour Classical Ramsey (Track B, Oct 2026 Frontier):</strong> <code>R_6(3) &le; 1718</code>, <code>R_5(3) &le; 287</code>, <code>R(4,4,4,4) &le; 5938</code> (+144 over Dauth), <code>R(3,4,4,4) &le; 1485</code> (+36 over Dauth), <code>R(4,5,5) &le; 1239</code>, <code>R(3,3,4,5) &le; 1016</code>, <code>R(4,4,5) &le; 470</code>.</li><li><strong>1D Gallai Parity SOS &amp; Cyclic Max-Cut SDP:</strong> 6/8 four-point patterns achieve <code>&kappa;<sub>G</sub>(S, 2) &le; 21</code>, all 8 have closed-form interval upper bounds <code>2,128..4,573</code> and Cyclic <code>Z<sub>N</sub></code> Max-Cut SDPs down to <code>N &le; 67</code>.</li><li><strong>Two-Sided Potts RUP/SOS &amp; Off-Diagonal VdW:</strong> Exhaustive <code>S<sub>3</sub></code>-canonical cube-split RUP verification of <code>T<sub>7</sub><sup>(3)&plusmn;</sup> &ge; 5</code> (<code>&kappa;<sub>sym</sub><sup>&plusmn;</sup>(3,3) &le; 139</code>, <code>HJ<sub>sym</sub><sup>&plusmn;</sup>(3,3) &le; 88,107</code>), restricted-step Rado frames paired with exact SAT unconstrained Rado comparisons, and exact DRUP-certified <code>w(r; 2<sup>r-2</sup>, 3, 3)</code> for <code>r = 2..9</code>.</li></ul>",
+  "creators": [
+    {
+      "name": "Mouhib, Younes",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Ramsey numbers",
+    "Van der Waerden numbers",
+    "Gallai homothety",
+    "Rado numbers",
+    "Farkas certificates",
+    "sum of squares",
+    "semidefinite programming",
+    "DRUP verification",
+    "flag algebras"
+  ],
+  "version": "1.1.0",
+  "publication_date": "2026-12-01"
+}

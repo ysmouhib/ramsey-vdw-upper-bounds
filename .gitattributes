@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ps1 text=crlf
+*.bat text=crlf
+*.json text=auto eol=lf
+*.drup text=auto eol=lf
+*.py text=auto eol=lf
+*.md text=auto eol=lf
+*.yml text=auto eol=lf
+*.yaml text=auto eol=lf

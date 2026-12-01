@@ -1,0 +1,251 @@
+{
+  "r45_table1_source": "Angeltveit-McKay arXiv:2409.15709v2 Table 1",
+  "r55_excess_audit": {
+    "49": {
+      "d_range": [
+        24,
+        24
+      ],
+      "min_excess_lb": "0",
+      "refutes_n_by_excess": false,
+      "per_d": [
+        {
+          "d": 24,
+          "m": 24,
+          "ex_lb": "0",
+          "ex_lb_float": 0.0
+        }
+      ]
+    },
+    "48": {
+      "d_range": [
+        23,
+        24
+      ],
+      "min_excess_lb": "-1",
+      "refutes_n_by_excess": false,
+      "per_d": [
+        {
+          "d": 23,
+          "m": 24,
+          "ex_lb": "-1",
+          "ex_lb_float": -1.0
+        },
+        {
+          "d": 24,
+          "m": 23,
+          "ex_lb": "-1",
+          "ex_lb_float": -1.0
+        }
+      ]
+    },
+    "47": {
+      "d_range": [
+        22,
+        24
+      ],
+      "min_excess_lb": "-3",
+      "refutes_n_by_excess": false,
+      "per_d": [
+        {
+          "d": 22,
+          "m": 24,
+          "ex_lb": "-3",
+          "ex_lb_float": -3.0
+        },
+        {
+          "d": 23,
+          "m": 23,
+          "ex_lb": "-5/2",
+          "ex_lb_float": -2.5
+        },
+        {
+          "d": 24,
+          "m": 22,
+          "ex_lb": "-3",
+          "ex_lb_float": -3.0
+        }
+      ]
+    },
+    "46": {
+      "d_range": [
+        21,
+        24
+      ],
+      "min_excess_lb": "-5",
+      "refutes_n_by_excess": false,
+      "per_d": [
+        {
+          "d": 21,
+          "m": 24,
+          "ex_lb": "-5",
+          "ex_lb_float": -5.0
+        },
+        {
+          "d": 22,
+          "m": 23,
+          "ex_lb": "-5",
+          "ex_lb_float": -5.0
+        },
+        {
+          "d": 23,
+          "m": 22,
+          "ex_lb": "-5",
+          "ex_lb_float": -5.0
+        },
+        {
+          "d": 24,
+          "m": 21,
+          "ex_lb": "-5",
+          "ex_lb_float": -5.0
+        }
+      ]
+    }
+  },
+  "r46_table1_census_ub": 41,
+  "two_color_cherry_lp_audit": {
+    "[4, 6]": {
+      "current_ds1_ub": 41,
+      "pre_census_ds1_ub": 41,
+      "input_from_certified_pre": 41,
+      "naive_from_subs": 43,
+      "l1_lp_ub": 41,
+      "status_vs_current_ds1": "matches_current_ds1",
+      "farkas": null
+    },
+    "[4, 7]": {
+      "current_ds1_ub": 58,
+      "pre_census_ds1_ub": 58,
+      "input_from_certified_pre": 58,
+      "naive_from_subs": 64,
+      "l1_lp_ub": 58,
+      "status_vs_current_ds1": "matches_current_ds1",
+      "farkas": null
+    },
+    "[4, 8]": {
+      "current_ds1_ub": 84,
+      "pre_census_ds1_ub": 84,
+      "input_from_certified_pre": 84,
+      "naive_from_subs": 85,
+      "l1_lp_ub": 84,
+      "status_vs_current_ds1": "matches_current_ds1",
+      "farkas": null
+    },
+    "[5, 6]": {
+      "current_ds1_ub": 85,
+      "pre_census_ds1_ub": 85,
+      "input_from_certified_pre": 85,
+      "naive_from_subs": 87,
+      "l1_lp_ub": 85,
+      "status_vs_current_ds1": "matches_current_ds1",
+      "farkas": null
+    },
+    "[5, 7]": {
+      "current_ds1_ub": 133,
+      "pre_census_ds1_ub": 143,
+      "input_from_certified_pre": 143,
+      "naive_from_subs": 143,
+      "l1_lp_ub": 137,
+      "status_vs_current_ds1": "re_improvement_over_pre2024_recurrence_above_census_record",
+      "farkas": {
+        "method": "exact_int_farkas_den_1000000000000",
+        "y_ub_int": [
+          "0",
+          "0",
+          "0",
+          "271061477",
+          "0",
+          "271061477",
+          "0",
+          "0"
+        ],
+        "y_eq_int": [
+          "-999999998470",
+          "54148812",
+          "54148811",
+          "54148811",
+          "-27233115"
+        ],
+        "rhs_dot_int": "-5827810150",
+        "nt_checked": 6,
+        "ntr_checked": 4,
+        "min_rc_tup": "0",
+        "min_rc_tri": "3"
+      }
+    },
+    "[5, 8]": {
+      "current_ds1_ub": 194,
+      "pre_census_ds1_ub": 216,
+      "input_from_certified_pre": 216,
+      "naive_from_subs": 221,
+      "l1_lp_ub": 216,
+      "status_vs_current_ds1": "re_improvement_over_pre2024_recurrence_above_census_record",
+      "farkas": null
+    },
+    "[6, 6]": {
+      "current_ds1_ub": 160,
+      "pre_census_ds1_ub": 160,
+      "input_from_certified_pre": 160,
+      "naive_from_subs": 170,
+      "l1_lp_ub": 160,
+      "status_vs_current_ds1": "matches_current_ds1",
+      "farkas": null
+    },
+    "[6, 7]": {
+      "current_ds1_ub": 273,
+      "pre_census_ds1_ub": 298,
+      "input_from_certified_pre": 298,
+      "naive_from_subs": 297,
+      "l1_lp_ub": 288,
+      "status_vs_current_ds1": "re_improvement_over_pre2024_recurrence_above_census_record",
+      "farkas": {
+        "method": "exact_int_farkas_den_1000000000000",
+        "y_ub_int": [
+          "0",
+          "0",
+          "0",
+          "60858346",
+          "0",
+          "60858346",
+          "0",
+          "0"
+        ],
+        "y_eq_int": [
+          "-999999997902",
+          "12168852",
+          "12168852",
+          "12168852",
+          "-6091470"
+        ],
+        "rhs_dot_int": "-1156288038",
+        "nt_checked": 9,
+        "ntr_checked": 4,
+        "min_rc_tup": "0",
+        "min_rc_tri": "0"
+      }
+    }
+  },
+  "final_2color_table": {
+    "[3, 3]": 6,
+    "[3, 4]": 9,
+    "[3, 5]": 14,
+    "[3, 6]": 18,
+    "[3, 7]": 23,
+    "[3, 8]": 28,
+    "[3, 9]": 36,
+    "[3, 10]": 41,
+    "[3, 11]": 50,
+    "[3, 12]": 59,
+    "[4, 4]": 18,
+    "[4, 5]": 25,
+    "[4, 6]": 41,
+    "[4, 7]": 58,
+    "[4, 8]": 84,
+    "[5, 5]": 46,
+    "[5, 6]": 85,
+    "[5, 7]": 133,
+    "[5, 8]": 194,
+    "[6, 6]": 160,
+    "[6, 7]": 273
+  }
+}
