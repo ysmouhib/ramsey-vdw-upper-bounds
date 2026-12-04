@@ -806,6 +806,29 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
             flush=True,
         )
 
+    # Exact Pair-Correlation Polynomial Dichotomy + One-Sided Simplex-to-Gallai Pullbacks (Paper I arXiv:2612.00469)
+    # 4-point spin dichotomy: x in {-1,+1}^4, sum_{i<j} x_i x_j = ((sum x_i)^2 - 4)/2 in {-2, 0} if |sum x_i| != 4 vs +6 mono.
+    ising_mono_vals = sorted({(sum(x) * sum(x) - 4) // 2 for x in itertools.product((-1, 1), repeat=4) if abs(sum(x)) == 4})
+    ising_nonmono_vals = sorted({(sum(x) * sum(x) - 4) // 2 for x in itertools.product((-1, 1), repeat=4) if abs(sum(x)) < 4})
+    assert ising_mono_vals == [6] and ising_nonmono_vals == [-2, 0]
+    # 3-point Potts 120-deg dichotomy: 2 * Re(sum_{i<j} omega^{c_i - c_j}) = -1 if distinct, 0 if (2,1), +6 if mono?
+    # Check: Re(omega^0)=1, Re(omega^1)=Re(omega^2)=-1/2 => 2*Re = 2 or -1.
+    # Mono (0,0,0): 2*(1+1+1) = +6; (0,0,1): 2*(1 - 1/2 - 1/2) = 0; rainbow (0,1,2): 2*(-1/2 - 1/2 - 1/2) = -3!
+    def _two_potts(c1: int, c2: int, c3: int) -> int:
+        return sum((2 if x == y else -1) for x, y in ((c1, c2), (c1, c3), (c2, c3)))
+    potts_mono_vals = sorted({_two_potts(a, b, c) for a, b, c in itertools.product((0, 1, 2), repeat=3) if a == b == c})
+    potts_nonmono_vals = sorted({_two_potts(a, b, c) for a, b, c in itertools.product((0, 1, 2), repeat=3) if not (a == b == c)})
+    assert potts_mono_vals == [6] and potts_nonmono_vals == [-3, 0]
+
+    hj3_3_ub = 571
+    hj3_4_ub = 21_985_372
+    one_sided_pullbacks = [
+        {"pattern": [0, 1, 6], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 6 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 7], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 2, 7], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 3], "colors": 4, "hj_source": "HJ(3,4)<=21985372 (arXiv:2612.00469)", "hj_ub": hj3_4_ub, "gallai_ub": 3 * hj3_4_ub + 1},
+    ]
+
     return {
         "twosided_potts_best_hj_sym_pm": best_hj_pm,
         "twosided_potts_best_kappa_pm": best_kap_pm,
@@ -813,6 +836,15 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
         "balanced_pair_w3_frames": bp_w3_frames,
         "rado_3color_3term": rado_3color_bounds,
         "rado_2color_4term": rado_4ap_2col,
+        "universal_pullbacks_and_dichotomy": {
+            "pair_correlation_dichotomy": {
+                "ising_4pt_mono": ising_mono_vals,
+                "ising_4pt_nonmono": ising_nonmono_vals,
+                "two_potts_3pt_mono": potts_mono_vals,
+                "two_potts_3pt_nonmono": potts_nonmono_vals,
+            },
+            "one_sided_simplex_pullbacks": one_sided_pullbacks,
+        },
     }
 
 
@@ -843,9 +875,19 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--regen-t6-only", action="store_true")
+    ap.add_argument("--frames-only", action="store_true")
     args = ap.parse_args()
     if args.regen_t6_only:
         regen_t6_only()
+        return
+
+    if args.frames_only:
+        with open(CERT_DIR / "CERT_TWOSIDED_POTTS_SOS.json", "r", encoding="utf-8") as f:
+            sos_info = json.load(f)
+        rado_info = certify_balanced_pair_and_rado_frames(sos_info)
+        with open(CERT_DIR / "CERT_RADO_GALLAI_FRAMES.json", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(rado_info, f, indent=2)
+        print(f"Saved {CERT_DIR / 'CERT_RADO_GALLAI_FRAMES.json'} cleanly (--frames-only).", flush=True)
         return
 
     gad_info = verify_t6_and_t7_drup()

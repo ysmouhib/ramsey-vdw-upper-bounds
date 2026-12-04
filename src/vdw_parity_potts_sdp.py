@@ -12,6 +12,7 @@ vdw_parity_potts_sdp.py --
 """
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import sys
@@ -22,7 +23,13 @@ import numpy as np
 from pysat.solvers import Cadical195
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from core_exact import certify_maxcut_sdp_exact, solve_maxcut_gw_mixing, spectral_factor_trig
+from core_exact import (
+    certify_maxcut_sdp_exact,
+    solve_maxcut_gw_mixing,
+    spectral_factor_trig,
+    totalizer_atmost,
+    verify_rup_lines,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CERT_DIR = ROOT / "certificates" / "vdw"
@@ -619,11 +626,414 @@ def certify_1d_maxcut_sdp(sos_out: dict) -> dict:
     return {"maxcut_sdp_certs": results}
 
 
+def _encode_zerotv_gadget_cnf(
+    S_pts: tuple[int, ...],
+    n_colors: int,
+    m: int,
+    smax: int,
+    max_bonus: int,
+    extra_unit_lits: list[int] | None = None,
+):
+    """Deterministic binary-totalizer CNF for Zero-TV 1D gadgets (Potts rainbow / Ising (2,2)-balanced)."""
+    clauses: list[list[int]] = []
+    if n_colors == 3:
+        _, p, q = S_pts
+        homs = [(u, u + p * s, u + q * s) for s in range(1, min(smax, (m - 1) // q) + 1) for u in range(m - q * s)]
+        C = len(homs)
+
+        def cv(pt: int, col: int) -> int:
+            return 3 * pt + col + 1
+
+        # Symmetry break: c(0)=0 and c(1) in {0,1} by 1<->2 colour swap invariance
+        clauses.extend([[cv(0, 0)], [-cv(0, 1)], [-cv(0, 2)], [-cv(1, 2)]])
+        for i in range(m):
+            clauses.append([cv(i, 0), cv(i, 1), cv(i, 2)])
+            clauses.append([-cv(i, 0), -cv(i, 1)])
+            clauses.append([-cv(i, 0), -cv(i, 2)])
+            clauses.append([-cv(i, 1), -cv(i, 2)])
+        for a, b, c in homs:
+            for col in range(3):
+                clauses.append([-cv(a, col), -cv(b, col), -cv(c, col)])
+        ind_base = 3 * m + 1
+        ind_vars = [ind_base + k for k in range(C)]
+        for k, (a, b, c) in enumerate(homs):
+            rv = ind_vars[k]
+            for c0, c1, c2 in itertools.permutations((0, 1, 2)):
+                clauses.append([-cv(a, c0), -cv(b, c1), -cv(c, c2), rv])
+        top_id = ind_base + C - 1
+    else:
+        _, p1, p2, p3 = S_pts
+        homs = [(u, u + p1 * s, u + p2 * s, u + p3 * s) for s in range(1, min(smax, (m - 1) // p3) + 1) for u in range(m - p3 * s)]
+        C = len(homs)
+        clauses.append([1])
+        for a, b, c, d in homs:
+            va, vb, vc, vd = a + 1, b + 1, c + 1, d + 1
+            clauses.append([va, vb, vc, vd])
+            clauses.append([-va, -vb, -vc, -vd])
+        ind_base = m + 1
+        ind_vars = [ind_base + k for k in range(C)]
+        for k, (a, b, c, d) in enumerate(homs):
+            bv = ind_vars[k]
+            xs = [a + 1, b + 1, c + 1, d + 1]
+            for neg_pair in itertools.combinations(range(4), 2):
+                clauses.append([(xs[i] if i in neg_pair else -xs[i]) for i in range(4)] + [bv])
+        top_id = ind_base + C - 1
+
+    card_cls, top_id = totalizer_atmost(ind_vars, max_bonus, top_id)
+    clauses.extend(card_cls)
+    if extra_unit_lits:
+        for u_lit in extra_unit_lits:
+            clauses.append([u_lit])
+    return homs, clauses
+
+
+def _opt_fourier_zerotv(
+    S_pts: tuple[int, ...],
+    lag_cnt: dict[int, int],
+    denom_scale: float,
+    D: int,
+    S_r: int = 0,
+    iters: int = 360,
+) -> tuple[np.ndarray, np.ndarray]:
+    max_l_r = (S_r * S_pts[-1]) if S_r > 0 else 0
+    K_max = max(D * max(lag_cnt), max_l_r)
+    th = np.linspace(0.0, np.pi, max(2048, 4 * K_max))
+    G_c = np.zeros((D, len(th)), dtype=np.float64)
+    for d in range(1, D + 1):
+        acc = np.zeros_like(th)
+        for L, cnt in lag_cnt.items():
+            acc += cnt * np.cos((d * L) * th)
+        G_c[d - 1] = acc / denom_scale
+
+    G_r = np.zeros((S_r, len(th)), dtype=np.float64)
+    if S_r > 0:
+        single_lags: dict[int, int] = {}
+        for a, b in itertools.combinations(S_pts, 2):
+            single_lags[b - a] = single_lags.get(b - a, 0) + 1
+        for s in range(1, S_r + 1):
+            acc = np.zeros_like(th)
+            for L, cnt in single_lags.items():
+                acc += cnt * np.cos((s * L) * th)
+            G_r[s - 1] = acc / denom_scale
+
+    c = np.array([D + 1 - d for d in range(1, D + 1)], dtype=np.float64)
+    c /= c.sum()
+    r = np.zeros(S_r, dtype=np.float64)
+    best_min, best_c, best_r = -1e9, c.copy(), r.copy()
+    for it in range(iters):
+        beta = 90.0 * (1.0 + it / 40.0)
+        lr = 2.2 / (1.0 + it / 75.0)
+        curve = c @ G_c + (r @ G_r if S_r > 0 else 0.0)
+        mn = float(np.min(curve))
+        if mn > best_min:
+            best_min, best_c, best_r = mn, c.copy(), r.copy()
+        w = np.exp(np.clip(-beta * (curve - mn), -60.0, 0.0))
+        w /= w.sum()
+        gc = G_c @ w
+        c *= np.exp(np.clip(lr * (gc - np.max(gc)), -30.0, 30.0))
+        c /= c.sum()
+        if S_r > 0:
+            gr = G_r @ w
+            r = np.clip(r + (lr * 0.25) * gr, 0.0, 0.5)
+    return best_c, best_r
+
+
+def _sdp_eigh_diag_zerotv(Q: np.ndarray, n_iters: int = 16) -> np.ndarray:
+    N = Q.shape[0]
+    rsum = np.sum(np.abs(Q), axis=1)
+    tot_r = float(rsum.sum())
+    d = 0.85 * (rsum / tot_r) + 0.15 / N
+    best_lam, best_d = tot_r, d.copy()
+    for it in range(n_iters):
+        inv_sq = 1.0 / np.sqrt(d)
+        w, V = np.linalg.eigh(-(Q * inv_sq[:, None]) * inv_sq[None, :])
+        lam = float(w[-1])
+        if lam < best_lam:
+            best_lam, best_d = lam, d.copy()
+        mask = w >= lam - max(2e-3 * lam, 1e-6)
+        v2 = np.maximum(np.mean(V[:, mask] ** 2, axis=1), 1e-12)
+        v2 /= v2.sum()
+        eta = 0.65 / ((1.0 + 0.25 * it) ** 0.75)
+        d = np.maximum((1.0 - eta) * d + eta * v2, 1e-12)
+        d /= d.sum()
+    return best_lam * best_d
+
+
+def certify_1d_zerotv_cholesky_sdp() -> dict:
+    """
+    Zero-float finite-interval 1D Zero-TV Cholesky-Gershgorin SDPs on [0, N)
+    for Potts 3-colour {0,1,2} & {0,1,3} and all 8 2-colour 4-point Gallai patterns,
+    using DRUP-certified gadgets (monolithic or recursive cube split < 7.5 MB) + banded L_band factors.
+    """
+    print("\n=== 3. BANDED ZERO-TV 1D CHOLESKY-GERSHGORIN SDPs ===", flush=True)
+    # (name, S_pts, n_colors, m, smax, b_forced, cand_Ns, d_cap, use_single_slacks)
+    specs = [
+        ("W33_potts", (0, 1, 2),    3, 22, 8, 12, [465, 485],      22, False),
+        ("G3_013",    (0, 1, 3),    3, 28, 7,  8, [1080, 1150],    39, False),
+        ("4AP_0123",  (0, 1, 2, 3), 2, 20, 6, 13, [250, 275],      14, True),
+        ("G_0124",    (0, 1, 2, 4), 2, 24, 5, 13, [330, 355],      14, True),
+        ("G_0125",    (0, 1, 2, 5), 2, 29, 5, 15, [385, 406],      14, True),
+        ("G_0126",    (0, 1, 2, 6), 2, 35, 5, 19, [450, 470],      14, True),
+        ("G_0134",    (0, 1, 3, 4), 2, 24, 5, 14, [325, 360, 379], 14, True),
+        ("G_0145",    (0, 1, 4, 5), 2, 29, 5, 15, [400, 420],      14, True),
+        ("G_0156",    (0, 1, 5, 6), 2, 35, 5, 16, [580, 620],      14, True),
+        ("G_0137",    (0, 1, 3, 7), 2, 41, 5, 21, [585, 605],      14, True),
+    ]
+    certs = []
+    for name, S_pts, n_colors, m, smax, b_forced, cand_Ns, d_cap, use_single in specs:
+        t0 = time.perf_counter()
+        # 1. Certify gadget min_forced via BOTH sharp SAT witness and UNSAT DRUP (monolithic or recursive pivot split)
+        homs, cls_sat = _encode_zerotv_gadget_cnf(S_pts, n_colors, m, smax, b_forced)
+        C = len(homs)
+        with Cadical195(bootstrap_with=cls_sat) as sv_s:
+            assert sv_s.solve(), f"Expected gadget witness SAT for {name} b={b_forced}"
+            mdl = set(sv_s.get_model())
+        if n_colors == 3:
+            witness_col = [next(c for c in range(3) if (3 * i + c + 1) in mdl) for i in range(m)]
+            sym_denom, bonus_den, denom_f, shift, alpha = 6, 2 * C, 3.0 * C, 4.0, 1.1
+        else:
+            witness_col = [1 if (i + 1) in mdl else -1 for i in range(m)]
+            sym_denom, bonus_den, denom_f, shift, alpha = 12, 3 * C, 6.0 * C, 3.0, 1.0
+
+        drup_file = None
+        rup_steps = 0
+        cube_proofs = None
+        pivots = [m // 2, m // 4, (3 * m) // 4, m // 8, (5 * m) // 8]
+        # Ensure pivots never collide with symmetry-broken vertices 0 or 1
+        pivots = [p for p in pivots if p >= 2]
+
+        _, cls_unsat = _encode_zerotv_gadget_cnf(S_pts, n_colors, m, smax, b_forced - 1)
+        solved_mono = False
+        with Cadical195(bootstrap_with=cls_unsat, with_proof=True) as sv_u:
+            sv_u.conf_budget(250_000)
+            r_u = sv_u.solve_limited()
+            if r_u is False:
+                proof = sv_u.get_proof()
+                raw_bytes = ("\n".join(proof) + "\n").encode("utf-8")
+                if len(raw_bytes) <= 7_500_000:
+                    ok_rup, rup_steps = verify_rup_lines(cls_unsat, proof)
+                    assert ok_rup, f"DRUP self-check failed for {name}"
+                    drup_file = f"zerotv_gad_{name}.drup"
+                    (CERT_DIR / drup_file).write_bytes(raw_bytes)
+                    solved_mono = True
+
+        if not solved_mono:
+            cube_proofs = []
+
+            def _split_gadget(prefix: tuple[tuple[int, int], ...], unit_lits: list[int]):
+                nonlocal rup_steps
+                _, cls_c = _encode_zerotv_gadget_cnf(
+                    S_pts, n_colors, m, smax, b_forced - 1, extra_unit_lits=unit_lits
+                )
+                with Cadical195(bootstrap_with=cls_c, with_proof=True) as sv_c:
+                    sv_c.conf_budget(250_000 if len(prefix) < len(pivots) else 5_000_000)
+                    r_c = sv_c.solve_limited()
+                    assert r_c is not True, f"Gadget cube {prefix} unexpectedly SAT for {name}"
+                    if r_c is False:
+                        pr_c = sv_c.get_proof()
+                        raw_c = ("\n".join(pr_c) + "\n").encode("utf-8")
+                        if len(raw_c) <= 7_500_000 or len(prefix) >= len(pivots):
+                            assert len(raw_c) < 9_500_000, f"Cube {name}_{len(cube_proofs)} too large: {len(raw_c)}"
+                            ok_c, st_c = verify_rup_lines(cls_c, pr_c)
+                            assert ok_c
+                            cf_idx = len(cube_proofs)
+                            cf_name = f"zerotv_gad_{name}_cube_{cf_idx}.drup"
+                            (CERT_DIR / cf_name).write_bytes(raw_c)
+                            cube_proofs.append({
+                                "assignments": [[int(pv), int(val)] for pv, val in prefix],
+                                "unit_lits": list(unit_lits),
+                                "drup_file": cf_name,
+                                "rup_steps": st_c,
+                            })
+                            rup_steps += st_c
+                            return
+                pv = pivots[len(prefix)]
+                if n_colors == 3:
+                    for col in (0, 1, 2):
+                        _split_gadget(prefix + ((pv, col),), unit_lits + [3 * pv + col + 1])
+                else:
+                    for val in (0, 1):
+                        lit = (pv + 1) if val == 1 else -(pv + 1)
+                        _split_gadget(prefix + ((pv, val),), unit_lits + [lit])
+
+            # Start split directly at depth 1 (already proved depth 0 exceeded budget/size)
+            pv0 = pivots[0]
+            if n_colors == 3:
+                for col in (0, 1, 2):
+                    _split_gadget(((pv0, col),), [3 * pv0 + col + 1])
+            else:
+                for val in (0, 1):
+                    _split_gadget(((pv0, val),), [(pv0 + 1) if val == 1 else -(pv0 + 1)])
+            print(f"    [{name}] cube split produced {len(cube_proofs)} leaves ({rup_steps} steps)", flush=True)
+
+        lag_cnt: dict[int, int] = {}
+        for vs in homs:
+            for a_i, b_i in itertools.combinations(vs, 2):
+                lag_cnt[b_i - a_i] = lag_cnt.get(b_i - a_i, 0) + 1
+        single_pairs = [(a_i, b_i) for a_i, b_i in itertools.combinations(S_pts, 2)]
+        max_lag_hom = max(vs[-1] - vs[0] for vs in homs)
+        C_DEN, P_DEN = 100_000, 100_000
+        Q_DEN = sym_denom * C * C_DEN * P_DEN
+        bonus_exact = Fraction(b_forced, bonus_den)
+
+        def _attempt_N(N_cand: int):
+            D = min(d_cap, (N_cand - 1) // (m - 1))
+            if D <= 0:
+                return None
+            S_r = min(40, (D * max_lag_hom) // S_pts[-1] + 2, (N_cand - 1) // S_pts[-1]) if use_single else 0
+            c_fl, r_fl = _opt_fourier_zerotv(S_pts, lag_cnt, denom_f, D, S_r=S_r, iters=380)
+            c_int = [max(0, int(round(float(x) * C_DEN))) for x in c_fl]
+            c_int[int(np.argmax(c_int))] += C_DEN - sum(c_int)
+            r_int = [max(0, int(round(float(x) * C_DEN))) for x in r_fl] if S_r > 0 else []
+
+            Q_int = np.zeros((N_cand, N_cand), dtype=np.int64)
+            p_vecs: dict[int, list[int]] = {}
+            d_nz = 0
+            for d in range(1, D + 1):
+                cd = c_int[d - 1]
+                if cd == 0:
+                    continue
+                d_nz = max(d_nz, d)
+                L_u = N_cand - d * (m - 1)
+                u = np.arange(L_u, dtype=np.float64)
+                psi_fl = ((u + shift) * (L_u - 1 - u + shift)) ** alpha
+                psi_fl /= np.sum(psi_fl)
+                p_int = [max(0, int(round(float(x) * P_DEN))) for x in psi_fl]
+                p_int[int(np.argmax(p_int))] += P_DEN - sum(p_int)
+                p_vecs[d] = p_int
+                wb = np.array([cd * x for x in p_int], dtype=np.int64)
+                ui = np.arange(L_u)
+                for vs in homs:
+                    for p0, q0 in itertools.combinations(vs, 2):
+                        Q_int[ui + d * p0, ui + d * q0] += wb
+                        Q_int[ui + d * q0, ui + d * p0] += wb
+
+            p_r_vecs: dict[int, list[int]] = {}
+            s_r_nz = 0
+            for s in range(1, S_r + 1):
+                rs = r_int[s - 1]
+                if rs == 0:
+                    continue
+                s_r_nz = max(s_r_nz, s)
+                L_u = N_cand - s * S_pts[-1]
+                if L_u <= 0:
+                    r_int[s - 1] = 0
+                    continue
+                u = np.arange(L_u, dtype=np.float64)
+                psi_fl = ((u + shift) * (L_u - 1 - u + shift)) ** alpha
+                psi_fl /= np.sum(psi_fl)
+                p_int = [max(0, int(round(float(x) * P_DEN))) for x in psi_fl]
+                p_int[int(np.argmax(p_int))] += P_DEN - sum(p_int)
+                p_r_vecs[s] = p_int
+                wb = np.array([rs * x for x in p_int], dtype=np.int64)
+                ui = np.arange(L_u)
+                for p0, q0 in single_pairs:
+                    Q_int[ui + s * p0, ui + s * q0] += wb
+                    Q_int[ui + s * q0, ui + s * p0] += wb
+
+            Q_fl = Q_int.astype(np.float64) / float(Q_DEN)
+            d_opt = _sdp_eigh_diag_zerotv(Q_fl, n_iters=16)
+            if float(np.sum(d_opt)) >= float(bonus_exact) * 0.999:
+                return None
+
+            d_int = np.array(
+                [max(1, int(round(float(x) * Q_DEN))) for x in (d_opt * 1.0008 + (3e-6 / N_cand))],
+                dtype=np.int64,
+            )
+            M_pd = (np.diag(d_int) + Q_int).astype(np.float64) / float(Q_DEN)
+            try:
+                L_fl = np.linalg.cholesky(M_pd)
+            except np.linalg.LinAlgError:
+                return None
+
+            bw = min(N_cand - 1, max(d_nz * max_lag_hom, s_r_nz * S_pts[-1]))
+            l_den_init = 2_000_000 if N_cand > 800 else 5_000_000
+            for l_den_use in (l_den_init, 10_000_000):
+                l2_use = l_den_use * l_den_use
+                L_int = np.tril(np.rint(L_fl * l_den_use).astype(np.int64))
+                for i in range(N_cand):
+                    if i > bw:
+                        L_int[i, : i - bw] = 0
+                LLT = L_int @ L_int.T
+                tot_err = 0
+                for i in range(N_cand):
+                    di = int(d_int[i])
+                    q_row = Q_int[i]
+                    for j in range(max(0, i - bw), i + 1):
+                        tgt = di if i == j else int(q_row[j])
+                        err = abs(tgt * l2_use - Q_DEN * int(LLT[i, j]))
+                        tot_err += err if i == j else 2 * err
+                tr_cert = Fraction(int(d_int.sum()), Q_DEN) + Fraction(tot_err, Q_DEN * l2_use)
+                if tr_cert < bonus_exact:
+                    L_band = [[str(int(x)) for x in L_int[i, max(0, i - bw) : i + 1]] for i in range(N_cand)]
+                    return {
+                        "name": name,
+                        "S": list(S_pts),
+                        "n_colors": n_colors,
+                        "m": m,
+                        "smax": smax,
+                        "C_homothets": C,
+                        "b_forced": b_forced,
+                        "sharp_witness": witness_col,
+                        "drup_file": drup_file,
+                        "cube_proofs": cube_proofs,
+                        "pivots_used": pivots,
+                        "rup_steps": rup_steps,
+                        "N_sdp": N_cand,
+                        "D": D,
+                        "S_r": S_r,
+                        "bandwidth": bw,
+                        "shift": shift,
+                        "alpha": alpha,
+                        "sym_denom": sym_denom,
+                        "C_DEN": C_DEN,
+                        "P_DEN": P_DEN,
+                        "L_DEN": l_den_use,
+                        "Q_DEN": str(Q_DEN),
+                        "bonus_num": str(bonus_exact.numerator),
+                        "bonus_den": str(bonus_exact.denominator),
+                        "tr_D_cert_num": str(tr_cert.numerator),
+                        "tr_D_cert_den": str(tr_cert.denominator),
+                        "margin_float": float(bonus_exact - tr_cert),
+                        "c_ints": [str(x) for x in c_int],
+                        "r_ints": [str(x) for x in r_int],
+                        "p_ints_by_d": {str(d): [str(x) for x in pv] for d, pv in sorted(p_vecs.items())},
+                        "p_r_ints_by_s": {str(s): [str(x) for x in pv] for s, pv in sorted(p_r_vecs.items())},
+                        "d_num": [str(int(x)) for x in d_int],
+                        "L_band": L_band,
+                    }
+            return None
+
+        win = None
+        for n_try in cand_Ns:
+            win = _attempt_N(n_try)
+            if win is not None:
+                break
+        assert win is not None, f"Zero-TV exact SDP failed on {name} across {cand_Ns}"
+        certs.append(win)
+        dt = time.perf_counter() - t0
+        src_p = drup_file if drup_file else f"{len(cube_proofs)} cubes"
+        print(
+            f"  {name:10s} (col={n_colors}, m={m:2d}, b>={b_forced:2d}, {src_p}, steps={rup_steps}): "
+            f"N_sdp <= {win['N_sdp']:4d} (D={win['D']:2d}, Sr={win['S_r']:2d}, bw={win['bandwidth']:3d}, mgn={win['margin_float']:.3e}) [{dt:.2f}s]",
+            flush=True,
+        )
+    return {"zerotv_sdp_certs": certs}
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--maxcut-only", action="store_true")
+    ap.add_argument("--zerotv-only", action="store_true")
     args = ap.parse_args()
+
+    if args.zerotv_only:
+        ztv = certify_1d_zerotv_cholesky_sdp()
+        out_p = CERT_DIR / "CERT_1D_ZEROTV_CHOLESKY_SDP.json"
+        out_p.write_bytes((json.dumps(ztv, separators=(",", ":")) + "\n").encode("utf-8"))
+        print(f"Saved {out_p} ({out_p.stat().st_size / 1e6:.2f} MB) cleanly (--zerotv-only).", flush=True)
+        return
 
     if args.maxcut_only:
         with open(CERT_DIR / "CERT_1D_GALLAI_PARITY_SOS.json", "r", encoding="utf-8") as f:
@@ -637,6 +1047,12 @@ def main():
     with open(CERT_DIR / "CERT_1D_GALLAI_MAXCUT_SDP.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(sdp_out, f, indent=2)
     print(f"Saved {CERT_DIR / 'CERT_1D_GALLAI_PARITY_SOS.json'} and {CERT_DIR / 'CERT_1D_GALLAI_MAXCUT_SDP.json'} cleanly.", flush=True)
+
+    if not args.maxcut_only:
+        ztv = certify_1d_zerotv_cholesky_sdp()
+        out_p = CERT_DIR / "CERT_1D_ZEROTV_CHOLESKY_SDP.json"
+        out_p.write_bytes((json.dumps(ztv, separators=(",", ":")) + "\n").encode("utf-8"))
+        print(f"Saved {out_p} ({out_p.stat().st_size / 1e6:.2f} MB) cleanly.", flush=True)
 
 
 if __name__ == "__main__":

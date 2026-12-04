@@ -27,6 +27,7 @@ def _run(cmd: list[str], label: str) -> None:
 def main() -> int:
     py = sys.executable
     _run([py, str(ROOT / "src" / "classical_ramsey_lp_sdp.py"), "--mode", "all"], "Classical Ramsey Track A/B & 2-Colour")
+    _run([py, str(ROOT / "src" / "r46_frontier_attack.py")], "R(4,6) Frontier Proof & Obstruction Census")
     _run([py, str(ROOT / "src" / "flag_blowup_sdp.py")], "Blow-up Flag Algebra SDP")
     _run([py, str(ROOT / "src" / "vdw_rado_frames.py")], "Two-Sided Potts RUP/SOS & Rado")
     _run([py, str(ROOT / "src" / "vdw_parity_potts_sdp.py")], "1D Gallai Parity SOS & Cyclic Max-Cut SDP")

@@ -27,18 +27,30 @@ def _copy_certs_to_tmp(tmp_path: Path) -> Path:
 
 def test_full_certificates_pass():
     stats = verifier.verify_all(ROOT)
-    assert stats["manifest_files"] >= 45
+    assert stats["manifest_files"] >= 55
     assert stats["ramsey"]["two_col_r57"] == 137
     assert stats["ramsey"]["two_col_r67"] == 288
+    assert stats["ramsey"]["r335_k56"] == 56
+    assert stats["r46_frontier"]["r46_ub_tau3_verified"] == 41
+    assert stats["r46_frontier"]["exoo_37_unique_verified"] == 37
+    assert stats["r46_frontier"]["k36_min_conflicts"] <= 12
     assert stats["flag_sdp_targets"] == 10
+    assert stats["ramsey_turan_dag_checks"] == 390
+    assert stats["flag_5vertex_sos_targets"] == 9
     assert stats["potts_rado"]["T6_twosided"] == 345668
     assert stats["potts_rado"]["T7_twosided"] == 88107
     assert stats["potts_rado"]["T7_cubes"] >= 25
     assert stats["gallai_1d"]["sos_patterns"] == 8
     assert stats["gallai_1d"]["min_N_sos_patterns"] == 8
     assert stats["gallai_1d"]["maxcut_patterns"] == 8
-    assert stats["offdiag_vdw"]["drup_proofs"] >= 8
-    assert stats["offdiag_vdw"]["collision_deficits"] >= 8
+    assert stats["zerotv_patterns"] == 10
+    assert stats["fused_sos_pullbacks"]["fused_sos"] == 11
+    assert stats["fused_sos_pullbacks"]["pullback_checks"] >= 8
+    assert stats["offdiag_vdw"]["drup_proofs"] >= 9
+    assert stats["offdiag_vdw"]["collision_deficits"] >= 9
+    assert stats["offdiag_vdw"]["r3_70_files"] >= 40
+    assert stats["offdiag_vdw"]["high_r_exact"] == 3
+    assert stats["offdiag_vdw"]["high_r_intervals"] >= 1
 
 
 def test_tamper_manifest_rejected(tmp_path: Path):
@@ -136,3 +148,106 @@ def test_tamper_t7_cube_split_rejected(tmp_path: Path):
     p2.write_text(json.dumps(data2), encoding="utf-8")
     with pytest.raises(AssertionError):
         verifier.verify_twosided_potts_and_rado(certs2 / "vdw")
+
+
+def test_tamper_zerotv_cholesky_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "vdw" / "CERT_1D_ZEROTV_CHOLESKY_SDP.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    old = int(data["zerotv_sdp_certs"][0]["L_band"][0][0])
+    data["zerotv_sdp_certs"][0]["L_band"][0][0] = str(old + 123456)
+    p.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_zerotv_cholesky_sdp(certs / "vdw")
+
+
+def test_tamper_r3_cube_or_drup_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "vdw" / "CERT_OFFDIAG_VDW.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+
+    # 1. Truncate monolithic r_3(50) <= 16 DRUP -> rejected
+    d50 = certs / "vdw" / data["r3_50_refcut_cert"]["drup_file"]
+    d50.write_text(_truncate_before_empty_clause(d50.read_text(encoding="utf-8").splitlines()), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_offdiag_vdw(certs / "vdw")
+
+    # 2. Drop a pair case from r_3(70) <= 20 4-block decomposition -> rejected
+    certs2 = _copy_certs_to_tmp(tmp_path / "r3c2")
+    p2 = certs2 / "vdw" / "CERT_OFFDIAG_VDW.json"
+    data2 = json.loads(p2.read_text(encoding="utf-8"))
+    data2["r3_70_block_cert"]["pair_cases"].pop()
+    data2["r3_70_block_cert"]["num_pair_cases"] -= 1
+    p2.write_text(json.dumps(data2), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_offdiag_vdw(certs2 / "vdw")
+
+
+def test_tamper_r46_frontier_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "ramsey" / "CERT_R46_FRONTIER.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    data["best_k36_near_witness"]["total_conflicts"] = 0
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_r46_frontier(certs / "ramsey")
+
+
+def test_tamper_ramsey_turan_dag_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "ramsey" / "CERT_RAMSEY_TURAN_DAG.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    mutated = False
+    for rec in data["track_b"]["results"]:
+        if rec["method"] in ("L1_Turan_Farkas", "L2_Turan_Farkas_DAG", "L3_Turan_Farkas_DAG"):
+            rec["certified_ub"] = int(rec["certified_ub"]) - 1
+            mutated = True
+            break
+    assert mutated, "No Turan Farkas record found to tamper"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_ramsey_turan_dag(certs / "ramsey")
+
+
+def test_tamper_flag_5vertex_sos_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "ramsey" / "CERT_FLAG_5VERTEX_OVERLAP_SOS.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    first_key = next(iter(data["certificates"]))
+    data["certificates"][first_key]["exact_worst_payoff_num"] = "0"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_flag_5vertex_overlap_sos(certs / "ramsey")
+
+
+def test_tamper_fused_sos_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "vdw" / "CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    data["fused_cepstral_sos_certificates"]["W33_012"]["q_int"][0] = 999999999
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_fused_sos_and_3dcube_pullback(certs / "vdw", check_drups=False)
+
+
+def test_tamper_g0128_cube_cover_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "vdw" / "CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    rec = data["fused_cepstral_sos_certificates"]["G2_0128"]
+    gm = [g for g in rec["gadgets"] if g["kind"] == "sat_win"][0]
+    cubes = list(gm["cube_proofs"][:-1])
+    with pytest.raises(AssertionError):
+        verifier._verify_zerotv_gadget_and_drup(
+            vdw_dir=certs / "vdw",
+            ncol=2,
+            S=tuple(rec["S"]),
+            m=int(gm["m"]),
+            smax=int(gm["smax"]),
+            b_forced=int(gm["b_forced"]),
+            sharp_witness=gm["sharp_witness"],
+            pivots_used=gm["pivots_used"],
+            cube_proofs=cubes,
+            expected_rup_steps=int(gm["rup_steps"]),
+            check_drups=True,
+        )

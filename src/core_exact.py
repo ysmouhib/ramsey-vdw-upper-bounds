@@ -191,21 +191,62 @@ def solve_lp_numpy(
 
         if all(b not in art_set for b in basis):
             A_p2 = A_std[:, :n_std]
+            b_p2 = b_std
             c_p2 = c_std
+            keep_rows = None
+            basis_p2 = basis
         else:
-            A_p2 = A_std
-            c_p2 = np.zeros(A_std.shape[1], dtype=np.float64)
-            c_p2[:n_std] = c_std
+            # Drop redundant zero rows cleanly via pivoted QR on B_good.T
+            non_art_basis = [b for b in basis if b not in art_set]
+            r_keep = len(non_art_basis)
+            if r_keep == 0:
+                return LPResult(True, np.zeros(n_orig), 0.0, "optimal", basis=[], y_std=np.zeros(m))
+            B_good = A_std[:, non_art_basis]
+            keep_rows = []
+            basis_q = np.zeros((r_keep, 0), dtype=np.float64)
+            # Rank-revealing row selection: greedily pick rows maximizing residual norm
+            rem_rows = list(range(m))
+            while len(keep_rows) < r_keep and rem_rows:
+                best_r, best_norm = -1, -1.0
+                for ri in rem_rows:
+                    vec = B_good[ri].copy()
+                    if basis_q.shape[1] > 0:
+                        vec = vec - basis_q @ (basis_q.T @ vec)
+                    nrm = float(np.linalg.norm(vec))
+                    if nrm > best_norm:
+                        best_norm = nrm
+                        best_r = ri
+                        best_vec = vec
+                if best_norm <= 1e-10:
+                    break
+                keep_rows.append(best_r)
+                rem_rows.remove(best_r)
+                basis_q = np.column_stack([basis_q, best_vec / best_norm])
+            if len(keep_rows) < r_keep:
+                return LPResult(False, np.zeros(n_orig), np.inf, "phase2_singular_drop")
+            keep_rows.sort()
+            A_p2 = A_std[keep_rows, :n_std]
+            b_p2 = b_std[keep_rows]
+            c_p2 = c_std
+            basis_p2 = non_art_basis
     else:
         A_p2 = A_std
+        b_p2 = b_std
         c_p2 = c_std
+        keep_rows = None
+        basis_p2 = basis
 
-    ok2, basis, x_p2, y_p2, st2 = _simplex_phase(A_p2, b_std, c_p2, basis, max_iter=max_iter, tol=tol)
+    ok2, basis2, x_p2, y_p2, st2 = _simplex_phase(A_p2, b_p2, c_p2, basis_p2, max_iter=max_iter, tol=tol)
+    if keep_rows is None:
+        y_out = flips * y_p2
+    else:
+        y_out = np.zeros(m, dtype=np.float64)
+        y_out[keep_rows] = flips[keep_rows] * y_p2
     if not ok2:
-        return LPResult(False, np.zeros(n_orig), np.inf, f"phase2_{st2}", basis=basis, y_std=y_p2)
+        return LPResult(False, np.zeros(n_orig), np.inf, f"phase2_{st2}", basis=basis2, y_std=y_out)
 
     x_out = x_p2[:n_orig]
-    return LPResult(True, x_out, float(c @ x_out), "optimal", basis=basis, y_std=y_p2)
+    return LPResult(True, x_out, float(c @ x_out), "optimal", basis=basis2, y_std=y_out)
 
 
 def _to_fraction(val) -> Fraction:

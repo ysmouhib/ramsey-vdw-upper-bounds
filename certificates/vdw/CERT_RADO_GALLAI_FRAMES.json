@@ -330,5 +330,69 @@
       ],
       "unsat_rup_steps": 67
     }
-  ]
+  ],
+  "universal_pullbacks_and_dichotomy": {
+    "pair_correlation_dichotomy": {
+      "ising_4pt_mono": [
+        6
+      ],
+      "ising_4pt_nonmono": [
+        -2,
+        0
+      ],
+      "two_potts_3pt_mono": [
+        6
+      ],
+      "two_potts_3pt_nonmono": [
+        -3,
+        0
+      ]
+    },
+    "one_sided_simplex_pullbacks": [
+      {
+        "pattern": [
+          0,
+          1,
+          6
+        ],
+        "colors": 3,
+        "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)",
+        "hj_ub": 571,
+        "gallai_ub": 3427
+      },
+      {
+        "pattern": [
+          0,
+          1,
+          7
+        ],
+        "colors": 3,
+        "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)",
+        "hj_ub": 571,
+        "gallai_ub": 3998
+      },
+      {
+        "pattern": [
+          0,
+          2,
+          7
+        ],
+        "colors": 3,
+        "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)",
+        "hj_ub": 571,
+        "gallai_ub": 3998
+      },
+      {
+        "pattern": [
+          0,
+          1,
+          3
+        ],
+        "colors": 4,
+        "hj_source": "HJ(3,4)<=21985372 (arXiv:2612.00469)",
+        "hj_ub": 21985372,
+        "gallai_ub": 65956117
+      }
+    ]
+  }
 }

@@ -26,6 +26,7 @@ import json
 import math
 import sys
 import time
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 import numpy as np
@@ -62,9 +63,14 @@ TRACK_A_BASE: dict[tuple[int, ...], int] = {
     (3, 3, 3, 3, 3, 3): 1838,
 }
 
-# Track B adds Milos Tatarevic arXiv:2610.36648 (Oct 2026) + Lachy-Dauth/ramsey-neighbourhood-counting (Oct 2026)
+# Track B adds DS1 Rev #18 Table Ib unpublished [AnM2,AnM3] (2019-2024) + Tatarevic arXiv:2610.36648 (Oct 2026) + Lachy-Dauth (Oct 2026)
 TRACK_B_BASE: dict[tuple[int, ...], int] = {
     **TRACK_A_BASE,
+    # DS1 Rev #18 Table Ib unpublished Angeltveit-McKay bounds [AnM2, AnM3]
+    (4, 6): 40,
+    (4, 8): 79,
+    (5, 8): 193,
+    (6, 7): 270,
     # Tatarevic arXiv:2610.36648 (Oct 2026)
     (3, 3, 3, 3): 61,
     # Lachy-Dauth/ramsey-neighbourhood-counting (Oct 2026)
@@ -107,11 +113,39 @@ def lookup_ub(ks: tuple[int, ...], table: dict[tuple[int, ...], int]) -> int:
     return s + 2
 
 
-def get_groups(ks: tuple[int, ...]) -> list[list[int]]:
-    by_k: dict[int, list[int]] = {}
+def get_groups(ks: tuple[int, ...], stab_colors: tuple[int, ...] | None = None) -> list[list[int]]:
+    """
+    Partition colour indices into symmetry-equivalent groups.
+    When `stab_colors` is given (e.g. a Level-2 sub-LP constraining sum_{b in colors} e_b),
+    return orbits of the setwise stabilizer Stab(stab_colors) <= prod S_{n_k}, never
+    conflating constrained colours with unconstrained equal-k colours.
+    """
+    if stab_colors is None:
+        by_k: dict[int, list[int]] = {}
+        for i, k in enumerate(ks):
+            by_k.setdefault(k, []).append(i)
+        return [by_k[k] for k in sorted(by_k)]
+    sc_set = set(stab_colors)
+    by_k2: dict[tuple[int, int], list[int]] = {}
     for i, k in enumerate(ks):
-        by_k.setdefault(k, []).append(i)
-    return [by_k[k] for k in sorted(by_k)]
+        by_k2.setdefault((k, 1 if i in sc_set else 0), []).append(i)
+    return [by_k2[k] for k in sorted(by_k2)]
+
+
+def _apply_mantel_2col(ks: tuple[int, ...], a: int, b: int, m: int, lb: int, ub: int) -> tuple[int, int]:
+    """
+    Sound 2-colour Mantel tightening on H = N_a(v) of order m when len(ks)==3 and ks[a]==3:
+    N_a(v) has no colour-a edges, leaving a 2-colour (ks[b], ks[oth]) graph on m vertices.
+    If ks[c] == 3, colour c is triangle-free so e_c(H) <= floor(m^2 / 4).
+    """
+    if len(ks) == 3 and ks[a] == 3 and b != a:
+        oth_c = [c for c in range(3) if c != a and c != b][0]
+        tot_m = (m * (m - 1)) // 2
+        if ks[b] == 3:
+            ub = min(ub, (m * m) // 4)
+        if ks[oth_c] == 3:
+            lb = max(lb, tot_m - (m * m) // 4)
+    return lb, ub
 
 
 def get_group_perms(groups: list[list[int]], r: int) -> list[tuple[int, ...]]:
@@ -179,11 +213,13 @@ def build_exact_cherry_system(
     table: dict[tuple[int, ...], int],
     sub_edge_bounds: dict | None = None,
     extra_ub_constraints: list[dict] | None = None,
+    stab_colors: tuple[int, ...] | None = None,
 ):
     """
     Build exact integer LP matrix (A_ub_tup, A_ub_tri, b_ub, A_eq_tup, A_eq_tri, b_eq)
-    over ALL symmetry-reduced degree tuples `tups` and monochromatic-free triangles `tris`.
-    Returns None if trivial vertex sum caps rule out n (trivial infeasible!).
+    over ALL symmetry-reduced degree tuples `tups` and monochromatic-free triangles `tris`
+    using closed-form O(r^2) W-orbit averaging over the setwise stabilizer Stab(stab_colors).
+    Returns trivial_infeasible dict if vertex sum caps rule out n.
     """
     r = len(ks)
     caps = tuple(
@@ -193,13 +229,24 @@ def build_exact_cherry_system(
     if sum(caps) < n - 1:
         return {"trivial_infeasible": "sum_caps_lt_n_minus_1", "caps": caps}
 
-    groups = get_groups(ks)
+    groups = get_groups(ks, stab_colors=stab_colors)
     tups = gen_sym_tuples(n, caps, groups)
     if not tups:
         return {"trivial_infeasible": "empty_degree_tuples", "caps": caps}
 
-    perms = get_group_perms(groups, r)
-    P = len(perms)
+    gid = [0] * r
+    for gi, g in enumerate(groups):
+        for i in g:
+            gid[i] = gi
+    sz = [len(g) for g in groups]
+    ng = len(groups)
+    denoms = (
+        [1]
+        + sz
+        + [s * (s - 1) for s in sz if s >= 2]
+        + [sz[i] * sz[j] for i in range(ng) for j in range(i + 1, ng)]
+    )
+    W = math.lcm(*denoms)
 
     tris = [
         (a, b, c)
@@ -208,12 +255,15 @@ def build_exact_cherry_system(
         for c in range(b, r)
         if not (a == b == c and ks[a] == 3)
     ]
-    # Exact symmetry quotient: collapse triangles into perms-orbits (deduplicates rank-deficient rows!)
-    orbs_map: dict[tuple[int, int, int], int] = {}
+    # Exact closed-form Stab(stab_colors) triangle orbit quotient via per-group multiplicity partition
+    orbs_map: dict[tuple, int] = {}
     tri_orb: dict[tuple[int, int, int], int] = {}
     orb_sizes: list[int] = []
     for t in tris:
-        ok_t = min(tuple(sorted(p[x] for x in t)) for p in perms)
+        per_g: list[list[int]] = [[] for _ in range(ng)]
+        for x in t:
+            per_g[gid[x]].append(x)
+        ok_t = tuple(tuple(sorted(Counter(lst).values())) for lst in per_g)
         if ok_t not in orbs_map:
             orbs_map[ok_t] = len(orbs_map)
             orb_sizes.append(0)
@@ -225,17 +275,27 @@ def build_exact_cherry_system(
     ntr = len(orbs_map)
 
     tp_arr = np.array(tups, dtype=np.int64)  # (nt, r)
-    # Precompute permutation-averaged exact integer moments across perms for all tups
+    g_sum = [np.sum(tp_arr[:, g], axis=1) for g in groups]
+    g_sum2 = [np.sum(tp_arr[:, g] ** 2, axis=1) for g in groups]
+    g_dd1 = [np.sum(tp_arr[:, g] * (tp_arr[:, g] - 1), axis=1) for g in groups]
+
     sum_d = np.zeros((nt, r), dtype=np.int64)
     sum_dd1 = np.zeros((nt, r), dtype=np.int64)
+    for a in range(r):
+        ga = gid[a]
+        mult_a = W // sz[ga]
+        sum_d[:, a] = mult_a * g_sum[ga]
+        sum_dd1[:, a] = mult_a * g_dd1[ga]
+
     sum_dab = np.zeros((nt, r, r), dtype=np.int64)
-    for p in perms:
-        permuted = tp_arr[:, list(p)]
-        sum_d += permuted
-        sum_dd1 += permuted * (permuted - 1)
-        for a in range(r):
-            for b in range(a + 1, r):
-                sum_dab[:, a, b] += permuted[:, a] * permuted[:, b]
+    for a in range(r):
+        ga = gid[a]
+        for b in range(a + 1, r):
+            gb = gid[b]
+            if ga == gb:
+                sum_dab[:, a, b] = (W // (sz[ga] * (sz[ga] - 1))) * (g_sum[ga] ** 2 - g_sum2[ga])
+            else:
+                sum_dab[:, a, b] = (W // (sz[ga] * sz[gb])) * g_sum[ga] * g_sum[gb]
 
     eq_tup_rows: list[np.ndarray] = []
     eq_tri_rows: list[np.ndarray] = []
@@ -251,17 +311,17 @@ def build_exact_cherry_system(
 
     # Row 1: 6 * sum_{oid} orb_sizes[oid] * z_oid = (n-1)*(n-2)
     eq_tup_rows.append(np.zeros(nt, dtype=np.int64))
-    eq_tri_rows.append(np.array([6 * sz for sz in orb_sizes], dtype=np.int64))
+    eq_tri_rows.append(np.array([6 * so for so in orb_sizes], dtype=np.int64))
     eq_rhs.append((n - 1) * (n - 2))
     eq_tags.append("tri_total")
 
-    # Homo-cherry equations (scaled by 2*P, deduplicated over symmetry orbits!)
+    # Homo-cherry equations (scaled by 2*W, deduplicated over symmetry orbits!)
     for a in range(r):
         t_row = np.zeros(ntr, dtype=np.int64)
         for b in range(r):
             key = tuple(sorted((a, a, b)))
             if key in tri_orb:
-                t_row[tri_orb[key]] -= 2 * P * (3 if b == a else 1)
+                t_row[tri_orb[key]] -= 2 * W * (3 if b == a else 1)
         sig = (tuple(sum_dd1[:, a].tolist()), tuple(t_row.tolist()), 0)
         if sig not in seen_eq:
             seen_eq.add(sig)
@@ -270,14 +330,14 @@ def build_exact_cherry_system(
             eq_rhs.append(0)
             eq_tags.append(f"homo_cherry_{a}")
 
-    # Hetero-cherry equations (scaled by P, deduplicated over symmetry orbits!)
+    # Hetero-cherry equations (scaled by W, deduplicated over symmetry orbits!)
     for a in range(r):
         for b in range(a + 1, r):
             t_row = np.zeros(ntr, dtype=np.int64)
             for c in range(r):
                 key = tuple(sorted((a, b, c)))
                 if key in tri_orb:
-                    t_row[tri_orb[key]] -= P * (2 if (c == a or c == b) else 1)
+                    t_row[tri_orb[key]] -= W * (2 if (c == a or c == b) else 1)
             sig = (tuple(sum_dab[:, a, b].tolist()), tuple(t_row.tolist()), 0)
             if sig not in seen_eq:
                 seen_eq.add(sig)
@@ -286,7 +346,7 @@ def build_exact_cherry_system(
                 eq_rhs.append(0)
                 eq_tags.append(f"hetero_cherry_{a}_{b}")
 
-    # Sub-neighbourhood single & pair edge bounds (scaled by P)
+    # Sub-neighbourhood single & pair edge bounds (scaled by W)
     sub_caps: list[list[int]] = []
     for a in range(r):
         sc = []
@@ -318,6 +378,8 @@ def build_exact_cherry_system(
     for a in range(r):
         tot_cap = sum(sub_caps[a])
         m_hi = caps[a]
+        ga = gid[a]
+        mult_g = W // sz[ga]
         for b in range(r):
             if sub_caps[a][b] == 0:
                 continue
@@ -336,30 +398,29 @@ def build_exact_cherry_system(
                 else:
                     ub = (m * min(max(0, m - 1), cap_b)) // 2
                     lb = (m * max(0, (m - 1) - cap_others) + 1) // 2
+                    lb, ub = _apply_mantel_2col(ks, a, b, m, lb, ub)
                 lb_vec[m] = lb
                 ub_vec[m] = ub
 
-            acc_u = np.zeros(nt, dtype=np.int64)
-            acc_l = np.zeros(nt, dtype=np.int64)
-            for p in perms:
-                m_col = tp_arr[:, p[a]]
-                acc_u += ub_vec[m_col]
-                acc_l += lb_vec[m_col]
+            acc_u = mult_g * np.sum(ub_vec[tp_arr[:, groups[ga]]], axis=1)
+            acc_l = mult_g * np.sum(lb_vec[tp_arr[:, groups[ga]]], axis=1)
 
             tr_u = np.zeros(ntr, dtype=np.int64)
-            tr_u[tri_orb[key]] = P * mult
+            tr_u[tri_orb[key]] = W * mult
             tr_l = np.zeros(ntr, dtype=np.int64)
-            tr_l[tri_orb[key]] = -P * mult
+            tr_l[tri_orb[key]] = -W * mult
 
             _add_ub_row(-acc_u, tr_u, 0, {"type": "single_ub", "a": a, "b": b, "level2": used_sub})
             _add_ub_row(acc_l, tr_l, 0, {"type": "single_lb", "a": a, "b": b, "level2": used_sub})
 
     if sub_edge_bounds is not None:
-        for (tag, a, b1, b2, m_dict) in sub_edge_bounds.get("__pairs__", []):
+        for (_tag, a, b1, b2, m_dict) in sub_edge_bounds.get("__pairs__", []):
             key1 = tuple(sorted((a, a, b1)))
             key2 = tuple(sorted((a, a, b2)))
             if key1 not in tri_orb or key2 not in tri_orb:
                 continue
+            ga = gid[a]
+            mult_g = W // sz[ga]
             m1 = 3 if b1 == a else 1
             m2 = 3 if b2 == a else 1
             m_hi = caps[a]
@@ -369,24 +430,20 @@ def build_exact_cherry_system(
                 lb, ub = m_dict[m]
                 lb_vec[m] = lb
                 ub_vec[m] = ub
-            acc_u = np.zeros(nt, dtype=np.int64)
-            acc_l = np.zeros(nt, dtype=np.int64)
-            for p in perms:
-                m_col = tp_arr[:, p[a]]
-                acc_u += ub_vec[m_col]
-                acc_l += lb_vec[m_col]
+            acc_u = mult_g * np.sum(ub_vec[tp_arr[:, groups[ga]]], axis=1)
+            acc_l = mult_g * np.sum(lb_vec[tp_arr[:, groups[ga]]], axis=1)
             tr_u = np.zeros(ntr, dtype=np.int64)
-            tr_u[tri_orb[key1]] += P * m1
-            tr_u[tri_orb[key2]] += P * m2
+            tr_u[tri_orb[key1]] += W * m1
+            tr_u[tri_orb[key2]] += W * m2
             tr_l = np.zeros(ntr, dtype=np.int64)
-            tr_l[tri_orb[key1]] -= P * m1
-            tr_l[tri_orb[key2]] -= P * m2
+            tr_l[tri_orb[key1]] -= W * m1
+            tr_l[tri_orb[key2]] -= W * m2
             _add_ub_row(-acc_u, tr_u, 0, {"type": "pair_ub", "a": a, "b1": b1, "b2": b2, "level2": True})
             _add_ub_row(acc_l, tr_l, 0, {"type": "pair_lb", "a": a, "b1": b1, "b2": b2, "level2": True})
 
     if extra_ub_constraints:
         # Each constraint: {"colors": [c1, ...], "sign": +1 or -1, "rhs_two_e": bound}
-        # Represents sign * sum_{b in colors} P * (2*e_b) <= sign * P * rhs_two_e
+        # Represents sign * sum_{b in colors} W * (2*e_b) <= sign * W * rhs_two_e
         for ec in extra_ub_constraints:
             cols_s = ec["colors"]
             sgn = int(ec["sign"])
@@ -396,7 +453,7 @@ def build_exact_cherry_system(
                 row_t += sgn * n * sum_d[:, b]
             ub_tup_rows.append(row_t)
             ub_tri_rows.append(np.zeros(ntr, dtype=np.int64))
-            ub_rhs.append(sgn * P * rhs_two_e)
+            ub_rhs.append(sgn * W * rhs_two_e)
             ub_tags.append({"type": "edge_bound_cut", "colors": cols_s, "sign": sgn, "rhs_two_e": rhs_two_e})
 
     return {
@@ -405,7 +462,7 @@ def build_exact_cherry_system(
         "n": n,
         "caps": caps,
         "groups": groups,
-        "perms": perms,
+        "W": W,
         "nt": nt,
         "ntr": ntr,
         "tris": sorted(orbs_map.keys()),
@@ -655,13 +712,13 @@ def min_max_obj_lp(sys_data: dict, colors: list[int], maximize: bool = False) ->
     nt = sys_data["nt"]
     ntr = sys_data["ntr"]
     n = sys_data["n"]
-    P = len(sys_data["perms"])
+    W = sys_data["W"]
     sum_d = sys_data["sum_d"]
 
-    # Two times average edge count per tuple = n * sum_d / P
+    # Two times average edge count per tuple = n * sum_d / W
     obj_tup_f = np.zeros(nt, dtype=np.float64)
     for b in colors:
-        obj_tup_f += (n / float(P)) * sum_d[:, b].astype(np.float64)
+        obj_tup_f += (n / float(W)) * sum_d[:, b].astype(np.float64)
     if maximize:
         obj_tup_f = -obj_tup_f
 
@@ -765,17 +822,21 @@ def certify_sub_edge_bound(
     else:
         lbc_hint, ubc_hint = None, None
 
-    sys_base = build_exact_cherry_system(sub_ks, m, table)
+    sys_base = build_exact_cherry_system(sub_ks, m, table, stab_colors=tuple(colors))
     if sys_base["trivial_infeasible"] is not None:
         res_t = (10**9, -10**9, None, None)
+        sub_cert_cache[key] = res_t
+        return res_t
+    if sys_base["nt"] > 15000:
+        res_t = (lb_naive, ub_naive, None, None)
         sub_cert_cache[key] = res_t
         return res_t
 
     if lbc_hint is not None and lbc_hint > 10**8:
         feas_chk, fcert, _ = _solve_cherry_cg_and_certify(sys_base, certify_farkas=True)
         if (not feas_chk) and (fcert is not None):
-            infeas_wrap_lb = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "bound_type": "infeasible_order", "bound_val": 10**9, "farkas": fcert}
-            infeas_wrap_ub = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "bound_type": "infeasible_order", "bound_val": -(10**9), "farkas": fcert}
+            infeas_wrap_lb = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "stab_colors": list(colors), "bound_type": "infeasible_order", "bound_val": 10**9, "farkas": fcert}
+            infeas_wrap_ub = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "stab_colors": list(colors), "bound_type": "infeasible_order", "bound_val": -(10**9), "farkas": fcert}
             res_t = (10**9, -(10**9), infeas_wrap_lb, infeas_wrap_ub)
         else:
             res_t = (lb_naive, ub_naive, None, None)
@@ -793,8 +854,8 @@ def certify_sub_edge_bound(
         if not ok_min or two_emin is None:
             feas_chk, fcert, _ = _solve_cherry_cg_and_certify(sys_base, certify_farkas=True)
             if (not feas_chk) and (fcert is not None):
-                infeas_wrap_lb = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "bound_type": "infeasible_order", "bound_val": 10**9, "farkas": fcert}
-                infeas_wrap_ub = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "bound_type": "infeasible_order", "bound_val": -(10**9), "farkas": fcert}
+                infeas_wrap_lb = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "stab_colors": list(colors), "bound_type": "infeasible_order", "bound_val": 10**9, "farkas": fcert}
+                infeas_wrap_ub = {"sub_ks": list(sub_ks), "m": m, "colors": colors, "stab_colors": list(colors), "bound_type": "infeasible_order", "bound_val": -(10**9), "farkas": fcert}
                 res_t = (10**9, -(10**9), infeas_wrap_lb, infeas_wrap_ub)
             else:
                 res_t = (lb_naive, ub_naive, None, None)
@@ -816,7 +877,11 @@ def certify_sub_edge_bound(
     while lb_cand > lb_naive and tries_lb < 4:
         tries_lb += 1
         sys_lb = build_exact_cherry_system(
-            sub_ks, m, table, extra_ub_constraints=[{"colors": colors, "sign": +1, "rhs_two_e": 2 * (lb_cand - 1)}]
+            sub_ks,
+            m,
+            table,
+            extra_ub_constraints=[{"colors": colors, "sign": +1, "rhs_two_e": 2 * (lb_cand - 1)}],
+            stab_colors=tuple(colors),
         )
         feas, fcert, _ = _solve_cherry_cg_and_certify(sys_lb, certify_farkas=True)
         if (not feas) and (fcert is not None):
@@ -825,6 +890,7 @@ def certify_sub_edge_bound(
                 "sub_ks": list(sub_ks),
                 "m": m,
                 "colors": colors,
+                "stab_colors": list(colors),
                 "bound_type": "lower",
                 "bound_val": lb_cert,
                 "cut_rhs_two_e": 2 * (lb_cert - 1),
@@ -839,7 +905,11 @@ def certify_sub_edge_bound(
     while ub_cand < ub_naive and tries_ub < 4:
         tries_ub += 1
         sys_ub = build_exact_cherry_system(
-            sub_ks, m, table, extra_ub_constraints=[{"colors": colors, "sign": -1, "rhs_two_e": 2 * (ub_cand + 1)}]
+            sub_ks,
+            m,
+            table,
+            extra_ub_constraints=[{"colors": colors, "sign": -1, "rhs_two_e": 2 * (ub_cand + 1)}],
+            stab_colors=tuple(colors),
         )
         feas, fcert, _ = _solve_cherry_cg_and_certify(sys_ub, certify_farkas=True)
         if (not feas) and (fcert is not None):
@@ -848,6 +918,7 @@ def certify_sub_edge_bound(
                 "sub_ks": list(sub_ks),
                 "m": m,
                 "colors": colors,
+                "stab_colors": list(colors),
                 "bound_type": "upper",
                 "bound_val": ub_cert,
                 "cut_rhs_two_e": 2 * (ub_cand + 1),
@@ -921,6 +992,7 @@ def build_sub_bounds_from_cert_list(
             for m in range(0, m_hi + 1):
                 lb = (m * max(0, (m - 1) - co) + 1) // 2
                 ub = (m * min(max(0, m - 1), cb)) // 2
+                lb, ub = _apply_mantel_2col(ks, a, b, m, lb, ub)
                 k_lo = (sub_ks, m, (idx_b,), "lower")
                 k_up = (sub_ks, m, (idx_b,), "upper")
                 if k_lo in cert_map:
@@ -970,13 +1042,14 @@ def build_level2_sub_bounds_certified(
     used_sub_certs: dict[str, dict] = {}
     is_5col_asym = (len(ks) == 5 and len(get_groups(ks)) >= 2)
     is_6col_sym = (len(ks) == 6 and len(get_groups(ks)) == 1)
+    is_7col_sym = (len(ks) >= 7)
     is_asym_large = (len(ks) == 4 and len(get_groups(ks)) >= 2 and n_target > 600)
 
     for a in range(r):
         m_hi = caps[a]
         m_min_reach = max(1, (n_target - 1) - (tot_caps - caps[a]))
         span_m = (
-            4 if is_5col_asym
+            4 if (is_5col_asym or is_7col_sym)
             else (5 if is_6col_sym
             else (6 if is_asym_large
             else (8 if m_hi > 400 else 16)))
@@ -1008,7 +1081,8 @@ def build_level2_sub_bounds_certified(
                 cb = sub_caps[idx_b]
                 co = tot_sc - cb
                 for m in range(0, m_hi + 1):
-                    sub_bounds[(a, b, m)] = ((m * max(0, (m - 1) - co) + 1) // 2, (m * min(max(0, m - 1), cb)) // 2)
+                    lb_n, ub_n = _apply_mantel_2col(ks, a, b, m, (m * max(0, (m - 1) - co) + 1) // 2, (m * min(max(0, m - 1), cb)) // 2)
+                    sub_bounds[(a, b, m)] = (lb_n, ub_n)
             continue
 
         for b in active_orig:
@@ -1016,10 +1090,12 @@ def build_level2_sub_bounds_certified(
             cb = sub_caps[idx_b]
             co = tot_sc - cb
             for m in range(0, m_lo):
-                sub_bounds[(a, b, m)] = ((m * max(0, (m - 1) - co) + 1) // 2, (m * min(max(0, m - 1), cb)) // 2)
+                lb_n, ub_n = _apply_mantel_2col(ks, a, b, m, (m * max(0, (m - 1) - co) + 1) // 2, (m * min(max(0, m - 1), cb)) // 2)
+                sub_bounds[(a, b, m)] = (lb_n, ub_n)
             for m in range(m_lo, m_hi + 1):
-                lb_naive = (m * max(0, (m - 1) - co) + 1) // 2
-                ub_naive = (m * min(max(0, m - 1), cb)) // 2
+                lb_naive, ub_naive = _apply_mantel_2col(
+                    ks, a, b, m, (m * max(0, (m - 1) - co) + 1) // 2, (m * min(max(0, m - 1), cb)) // 2
+                )
                 lbc, ubc, lfc, ufc = certify_sub_edge_bound(
                     sub_ks, m, [idx_b], lb_naive, ub_naive, table, sub_cert_cache
                 )
@@ -1031,7 +1107,7 @@ def build_level2_sub_bounds_certified(
                     ckey = f"single_{sub_ks}_{m}_{idx_b}_ub"
                     used_sub_certs[ckey] = ufc
 
-        if sub_r >= 3:
+        if sub_r >= 3 and r <= 5:
             for i1 in range(len(active_orig)):
                 for i2 in range(i1 + 1, len(active_orig)):
                     b1, b2 = active_orig[i1], active_orig[i2]
@@ -1073,12 +1149,21 @@ def solve_target_l1_and_l2(
     cap_top = min(naive_ub, sum(caps_cur) + 2)
     groups = get_groups(ks)
     is_5col_asym = (len(ks) == 5 and len(groups) >= 2)
-    is_6col_sym = (len(ks) >= 6 and len(groups) == 1)
+    is_6col_sym = (len(ks) == 6 and len(groups) == 1)
+    is_7col_sym = (len(ks) >= 7)
     is_4col_asym_large = (len(ks) == 4 and len(groups) >= 2 and cap_top > 600)
 
     # --- Level 1 binary search ---
-    lo_b = max(10, cap_top - (18 if is_5col_asym else (220 if is_6col_sym else (45 if is_4col_asym_large else 300))))
-    nt_cap = 5000 if (is_5col_asym or is_4col_asym_large) else 18000
+    lo_b = max(
+        10,
+        cap_top - (
+            18 if is_5col_asym
+            else (45 if is_7col_sym
+            else (180 if is_6col_sym
+            else (60 if is_4col_asym_large else 260)))
+        ),
+    )
+    nt_cap = 15000 if (is_5col_asym or is_4col_asym_large) else (22000 if is_7col_sym else 18000)
     step = 4
     cur = cap_top
     l1_feas_n = lo_b - 1
@@ -1098,6 +1183,9 @@ def solve_target_l1_and_l2(
     while lo_s < hi_s:
         mid = (lo_s + hi_s) // 2
         sd = build_exact_cherry_system(ks, mid, table_cur)
+        if sd.get("trivial_infeasible") is None and sd["nt"] > nt_cap:
+            lo_s = mid + 1
+            continue
         feas, _, _ = _solve_cherry_cg_and_certify(sd, certify_farkas=False)
         if feas:
             lo_s = mid + 1
@@ -1109,8 +1197,13 @@ def solve_target_l1_and_l2(
     l2_ub = l1_ub
     sub_bounds_win = None
     used_subs_win: dict = {}
-    if (len(ks) >= 4 or (len(ks) == 3 and sum(ks) >= 13) or ks in ((5, 7), (5, 8), (6, 6), (6, 7))) and ks != (3, 3, 4, 5):
-        w_l2 = 8 if is_5col_asym else (16 if is_6col_sym else (12 if is_4col_asym_large else (20 if ks == (4, 4, 4, 4) else 40)))
+    if len(ks) >= 4 or (len(ks) == 3 and sum(ks) >= 13) or ks in ((5, 7), (5, 8), (6, 6), (6, 7)):
+        w_l2 = (
+            6 if is_7col_sym
+            else (8 if is_5col_asym
+            else (12 if is_6col_sym
+            else (12 if is_4col_asym_large else (20 if ks == (4, 4, 4, 4) else 32))))
+        )
         sb, sub_certs_all = build_level2_sub_bounds_certified(
             ks, max(10, l1_ub - (w_l2 + 4)), table_cur, sub_cert_cache
         )
@@ -1118,6 +1211,9 @@ def solve_target_l1_and_l2(
         while lo2 < hi2:
             mid2 = (lo2 + hi2) // 2
             sd2 = build_exact_cherry_system(ks, mid2, table_cur, sub_edge_bounds=sb)
+            if sd2.get("trivial_infeasible") is None and sd2["nt"] > nt_cap:
+                lo2 = mid2 + 1
+                continue
             feas2, _, _ = _solve_cherry_cg_and_certify(sd2, certify_farkas=False)
             if feas2:
                 lo2 = mid2 + 1
@@ -1390,11 +1486,60 @@ def audit_2color_excess() -> dict:
             flush=True,
         )
 
+    # Exact algebraic K_56 rigidity for R(3, 3, 5) (zero uniqueness lookup needed):
+    N56 = 56
+    d_R, d_B, d_G = 13, 13, 29
+    assert d_R + d_B + d_G == N56 - 1
+    E_R = N56 * d_R // 2
+    E_B = N56 * d_B // 2
+    E_G = N56 * d_G // 2
+    assert E_R + E_B + E_G == N56 * (N56 - 1) // 2
+    # In N_R(v) of order 13 (Blue/Green (3,5)-graph): R(2,5)-1=4, R(3,4)-1=8, 4+8=12 => 4-regular Blue!
+    e_B_NR = d_R * 4 // 2
+    e_G_NR = d_R * (d_R - 1) // 2 - e_B_NR
+    T_RRB = N56 * e_B_NR
+    T_BBR = T_RRB
+    T_RRG = N56 * e_G_NR
+    T_BBG = T_RRG
+    # Homo R check: sum C(d_R,2) = 3*0 + T_RRB + T_RRG
+    assert N56 * (d_R * (d_R - 1) // 2) == T_RRB + T_RRG
+    # Hetero RB check: sum d_R*d_B = 2*T_RRB + 2*T_BBR + T_RBG
+    T_RBG = N56 * d_R * d_B - 2 * T_RRB - 2 * T_BBR
+    # Hetero RG check: sum d_R*d_G = 2*T_RRG + T_RBG + 2*T_GGR
+    rhs_ggr = N56 * d_R * d_G - 2 * T_RRG - T_RBG
+    assert rhs_ggr % 2 == 0
+    T_GGR = rhs_ggr // 2
+    T_GGB = T_GGR
+    # Homo G check: sum C(d_G,2) = T_GGR + T_GGB + 3*T_GGG
+    rhs_ggg = N56 * (d_G * (d_G - 1) // 2) - T_GGR - T_GGB
+    assert rhs_ggg % 3 == 0
+    T_GGG = rhs_ggg // 3
+    r335_rigidity = {
+        "N": N56,
+        "forced_degree_triple": [d_R, d_B, d_G],
+        "global_edges": {"R": E_R, "B": E_B, "G": E_G},
+        "pointwise_NR_edges": {"R": 0, "B": e_B_NR, "G": e_G_NR},
+        "forced_global_triangles": {
+            "RRR": 0, "BBB": 0, "RRB": T_RRB, "BBR": T_BBR,
+            "RRG": T_RRG, "BBG": T_BBG, "RBG": T_RBG,
+            "GGR": T_GGR, "GGB": T_GGB, "GGG": T_GGG,
+        },
+        "avg_NG_edges": {"R": T_GGR // N56, "B": T_GGB // N56, "G": 3 * T_GGG // N56},
+        "avg_cross_NR_NB_edges": {"R": 2 * T_RRB // N56, "B": 2 * T_BBR // N56, "G": T_RBG // N56},
+    }
+    print(f"  K_56 R(3,3,5) exact rigidity: degs={r335_rigidity['forced_degree_triple']}, T_RBG={T_RBG}, avg_NG={r335_rigidity['avg_NG_edges']}", flush=True)
+
     return {
         "r45_table1_source": "Angeltveit-McKay arXiv:2409.15709v2 Table 1",
         "r55_excess_audit": r55_checks,
         "r46_table1_census_ub": r46_t1_best,
+        "ds1_rev18_table1a_r46_ub": 41,
+        "ds1_rev18_table1b_r46_ub": 40,
+        "ds1_rev18_table1b_unpublished": {
+            "[4, 6]": 40, "[4, 8]": 79, "[5, 8]": 193, "[6, 7]": 270,
+        },
         "two_color_cherry_lp_audit": two_col_l1,
+        "r335_k56_rigidity": r335_rigidity,
         "final_2color_table": {str(list(k)): v for k, v in sorted(TRACK_A_BASE.items()) if len(k) == 2},
     }
 
@@ -1408,12 +1553,13 @@ def main():
     targets = [
         # 3-colour targets (ordered by sum(ks))
         (3, 3, 5), (3, 4, 4), (3, 3, 6), (3, 3, 7), (3, 4, 5), (4, 4, 4),
-        (3, 4, 6), (3, 5, 5), (4, 4, 5), (3, 5, 6), (4, 5, 5),
+        (3, 4, 6), (3, 5, 5), (4, 4, 5), (3, 5, 6), (4, 4, 6), (4, 5, 5), (3, 6, 6),
         # 4-colour targets
         (3, 3, 3, 4), (3, 3, 4, 4), (3, 3, 3, 5), (3, 3, 3, 6), (3, 4, 4, 4),
-        (3, 3, 4, 5), (4, 4, 4, 4),
-        # 5- & 6-colour targets
-        (3, 3, 3, 3, 3), (3, 3, 3, 3, 4), (3, 3, 3, 3, 3, 3),
+        (3, 3, 4, 5), (3, 3, 4, 6), (3, 4, 4, 5), (4, 4, 4, 4),
+        # 5-, 6-, and 7-colour targets
+        (3, 3, 3, 3, 3), (3, 3, 3, 3, 4), (3, 3, 3, 4, 4),
+        (3, 3, 3, 3, 3, 3), (3, 3, 3, 3, 3, 3, 3),
     ]
 
     if args.mode in ("A", "all"):
@@ -1427,7 +1573,7 @@ def main():
         sens_60 = run_track(
             "TRACK_B_SENSITIVITY_R4_3_EQ_60",
             t_sens_in,
-            [(3, 3, 3, 3, 3), (3, 3, 3, 3, 4), (3, 3, 3, 3, 3, 3)],
+            [(3, 3, 3, 3, 3), (3, 3, 3, 3, 4), (3, 3, 3, 4, 4), (3, 3, 3, 3, 3, 3), (3, 3, 3, 3, 3, 3, 3)],
         )
         track_b["sensitivity_r3333_le_60"] = sens_60["results"]
         with open(CERT_DIR / "CERT_RAMSEY_TRACK_B.json", "w", encoding="utf-8", newline="\n") as f:

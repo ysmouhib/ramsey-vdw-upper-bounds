@@ -1,5 +1,5 @@
 {
-  "method": "Totalizer-encoded Disjoint 3-AP-Free Set Packing in CaDiCaL 1.9.5 with standalone 2WL DRUP",
+  "method": "Totalizer-encoded Disjoint 3-AP-Free Set Packing, Reflection-Cut DRUP & 4-Block Composition r_3(70)<=20 in CaDiCaL 1.9.5",
   "calibrations": [
     {
       "r": 2,
@@ -19,6 +19,7 @@
         7
       ],
       "sum_sizes": 8,
+      "sym_break_swap": false,
       "elapsed_s": 0.0
     },
     {
@@ -29,6 +30,7 @@
       "drup_file": "offdiag_r2_N9.drup",
       "rup_steps": 139,
       "size_bytes": 1417,
+      "sym_break_swap": false,
       "elapsed_s": 0.01
     },
     {
@@ -53,7 +55,8 @@
         13
       ],
       "sum_sizes": 12,
-      "elapsed_s": 0.0
+      "sym_break_swap": false,
+      "elapsed_s": 0.01
     },
     {
       "r": 3,
@@ -63,6 +66,7 @@
       "drup_file": "offdiag_r3_N14.drup",
       "rup_steps": 599,
       "size_bytes": 17076,
+      "sym_break_swap": false,
       "elapsed_s": 0.01
     },
     {
@@ -89,6 +93,7 @@
         16
       ],
       "sum_sizes": 14,
+      "sym_break_swap": false,
       "elapsed_s": 0.0
     },
     {
@@ -99,7 +104,8 @@
       "drup_file": "offdiag_r4_N17.drup",
       "rup_steps": 1557,
       "size_bytes": 50716,
-      "elapsed_s": 0.02
+      "sym_break_swap": false,
+      "elapsed_s": 0.03
     },
     {
       "r": 5,
@@ -127,6 +133,7 @@
         19
       ],
       "sum_sizes": 16,
+      "sym_break_swap": false,
       "elapsed_s": 0.01
     },
     {
@@ -137,7 +144,8 @@
       "drup_file": "offdiag_r5_N20.drup",
       "rup_steps": 2798,
       "size_bytes": 126294,
-      "elapsed_s": 0.04
+      "sym_break_swap": false,
+      "elapsed_s": 0.05
     },
     {
       "r": 6,
@@ -165,6 +173,7 @@
         20
       ],
       "sum_sizes": 16,
+      "sym_break_swap": false,
       "elapsed_s": 0.01
     },
     {
@@ -175,7 +184,8 @@
       "drup_file": "offdiag_r6_N21.drup",
       "rup_steps": 4599,
       "size_bytes": 229209,
-      "elapsed_s": 0.06
+      "sym_break_swap": false,
+      "elapsed_s": 0.09
     },
     {
       "r": 7,
@@ -205,7 +215,8 @@
         23
       ],
       "sum_sizes": 18,
-      "elapsed_s": 0.04
+      "sym_break_swap": false,
+      "elapsed_s": 0.06
     },
     {
       "r": 7,
@@ -215,7 +226,8 @@
       "drup_file": "offdiag_r7_N24.drup",
       "rup_steps": 4802,
       "size_bytes": 240931,
-      "elapsed_s": 0.09
+      "sym_break_swap": false,
+      "elapsed_s": 0.19
     },
     {
       "r": 8,
@@ -245,7 +257,8 @@
         24
       ],
       "sum_sizes": 18,
-      "elapsed_s": 0.05
+      "sym_break_swap": false,
+      "elapsed_s": 0.1
     },
     {
       "r": 8,
@@ -255,7 +268,8 @@
       "drup_file": "offdiag_r8_N25.drup",
       "rup_steps": 14402,
       "size_bytes": 833342,
-      "elapsed_s": 0.28
+      "sym_break_swap": false,
+      "elapsed_s": 0.72
     },
     {
       "r": 9,
@@ -287,7 +301,8 @@
         27
       ],
       "sum_sizes": 20,
-      "elapsed_s": 0.07
+      "sym_break_swap": false,
+      "elapsed_s": 0.11
     },
     {
       "r": 9,
@@ -297,7 +312,54 @@
       "drup_file": "offdiag_r9_N28.drup",
       "rup_steps": 17382,
       "size_bytes": 1020537,
-      "elapsed_s": 0.39
+      "sym_break_swap": false,
+      "elapsed_s": 0.58
+    },
+    {
+      "r": 10,
+      "N": 30,
+      "target_sum": 22,
+      "status": "SAT",
+      "witness_A": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        12,
+        20,
+        22,
+        26,
+        27,
+        29
+      ],
+      "witness_B": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        19,
+        21,
+        24,
+        25,
+        28,
+        30
+      ],
+      "sum_sizes": 22,
+      "sym_break_swap": true,
+      "elapsed_s": 0.3
+    },
+    {
+      "r": 10,
+      "N": 31,
+      "target_sum": 23,
+      "status": "UNSAT",
+      "drup_file": "offdiag_r10_N31.drup",
+      "rup_steps": 15911,
+      "size_bytes": 936179,
+      "sym_break_swap": true,
+      "elapsed_s": 0.45
     }
   ],
   "collision_deficits": [
@@ -364,6 +426,14 @@
       "two_r3": 22,
       "disjoint_packing_ub": 20,
       "collision_deficit_lb": 2
+    },
+    {
+      "r": 10,
+      "exact_w": 31,
+      "r3_at_N": 12,
+      "two_r3": 24,
+      "disjoint_packing_ub": 22,
+      "collision_deficit_lb": 2
     }
   ],
   "r3_extremal_checks": [
@@ -373,7 +443,7 @@
       "status": "UNSAT",
       "counterexample_len": null,
       "witness": null,
-      "elapsed_s": 4.8
+      "elapsed_s": 7.13
     },
     {
       "N": 65,
@@ -381,7 +451,7 @@
       "status": "UNSAT",
       "counterexample_len": null,
       "witness": null,
-      "elapsed_s": 15.54
+      "elapsed_s": 19.3
     },
     {
       "N": 67,
@@ -389,7 +459,715 @@
       "status": "UNSAT",
       "counterexample_len": null,
       "witness": null,
-      "elapsed_s": 39.23
+      "elapsed_s": 43.0
+    },
+    {
+      "N": 68,
+      "tested_ub": 19,
+      "status": "SAT",
+      "counterexample_len": 20,
+      "witness": [
+        1,
+        2,
+        5,
+        6,
+        12,
+        15,
+        17,
+        20,
+        21,
+        26,
+        43,
+        48,
+        49,
+        52,
+        54,
+        57,
+        63,
+        64,
+        67,
+        68
+      ],
+      "elapsed_s": 0.03
+    },
+    {
+      "N": 71,
+      "tested_ub": 20,
+      "status": "SAT",
+      "counterexample_len": 21,
+      "witness": [
+        1,
+        3,
+        4,
+        8,
+        9,
+        18,
+        19,
+        23,
+        24,
+        26,
+        31,
+        41,
+        46,
+        50,
+        52,
+        55,
+        62,
+        65,
+        67,
+        70,
+        71
+      ],
+      "elapsed_s": 17.98
+    },
+    {
+      "N": 74,
+      "tested_ub": 21,
+      "status": "SAT",
+      "counterexample_len": 22,
+      "witness": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        14,
+        20,
+        22,
+        23,
+        25,
+        29,
+        46,
+        50,
+        52,
+        53,
+        55,
+        61,
+        65,
+        66,
+        68,
+        73,
+        74
+      ],
+      "elapsed_s": 0.1
+    }
+  ],
+  "r3_50_refcut_cert": {
+    "N": 50,
+    "k_ub": 16,
+    "half_h": 25,
+    "b_half_ub": 8,
+    "drup_file": "r3_N50_le16.drup",
+    "rup_steps": 24120,
+    "size_bytes": 1672772,
+    "elapsed_s": 28.91
+  },
+  "r3_70_block_cert": {
+    "N": 70,
+    "k_ub": 20,
+    "half_h": 35,
+    "b_half_ub": 10,
+    "blocks": [
+      [
+        1,
+        17
+      ],
+      [
+        18,
+        35
+      ],
+      [
+        36,
+        53
+      ],
+      [
+        54,
+        70
+      ]
+    ],
+    "base_lemmas": [
+      {
+        "L": 18,
+        "u": 8,
+        "drup_file": "r3_base_L18_le8.drup",
+        "rup_steps": 223,
+        "size_bytes": 3210
+      },
+      {
+        "L": 35,
+        "u": 13,
+        "drup_file": "r3_base_L35_le13.drup",
+        "rup_steps": 3564,
+        "size_bytes": 183368
+      },
+      {
+        "L": 36,
+        "u": 14,
+        "drup_file": "r3_base_L36_le14.drup",
+        "rup_steps": 2761,
+        "size_bytes": 131984
+      }
+    ],
+    "num_pair_cases": 24,
+    "pair_cases": [
+      {
+        "c1": 0,
+        "c2": 8,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p0_8.drup",
+        "rup_steps": 719,
+        "size_bytes": 22963
+      },
+      {
+        "c1": 1,
+        "c2": 7,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p1_7.drup",
+        "rup_steps": 8351,
+        "size_bytes": 503115
+      },
+      {
+        "c1": 1,
+        "c2": 8,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p1_8.drup",
+        "rup_steps": 1712,
+        "size_bytes": 56839
+      },
+      {
+        "c1": 2,
+        "c2": 6,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p2_6.drup",
+        "rup_steps": 9705,
+        "size_bytes": 570002
+      },
+      {
+        "c1": 2,
+        "c2": 7,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p2_7.drup",
+        "rup_steps": 13668,
+        "size_bytes": 820125
+      },
+      {
+        "c1": 2,
+        "c2": 8,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p2_8.drup",
+        "rup_steps": 2169,
+        "size_bytes": 81924
+      },
+      {
+        "c1": 3,
+        "c2": 5,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p3_5.drup",
+        "rup_steps": 9635,
+        "size_bytes": 550381
+      },
+      {
+        "c1": 3,
+        "c2": 6,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p3_6.drup",
+        "rup_steps": 23511,
+        "size_bytes": 1647005
+      },
+      {
+        "c1": 3,
+        "c2": 7,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p3_7.drup",
+        "rup_steps": 27237,
+        "size_bytes": 1941327
+      },
+      {
+        "c1": 4,
+        "c2": 4,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p4_4.drup",
+        "rup_steps": 9610,
+        "size_bytes": 565468
+      },
+      {
+        "c1": 4,
+        "c2": 5,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p4_5.drup",
+        "rup_steps": 20817,
+        "size_bytes": 1518555
+      },
+      {
+        "c1": 4,
+        "c2": 6,
+        "mode": "split_c3_c4",
+        "subcases": [
+          {
+            "c3": 3,
+            "c4": 8,
+            "drup_file": "r3_N70_le20_t4_6_3_8.drup",
+            "rup_steps": 1843,
+            "size_bytes": 71952
+          },
+          {
+            "c3": 4,
+            "c4": 7,
+            "drup_file": "r3_N70_le20_t4_6_4_7.drup",
+            "rup_steps": 13433,
+            "size_bytes": 895349
+          },
+          {
+            "c3": 5,
+            "c4": 6,
+            "drup_file": "r3_N70_le20_t4_6_5_6.drup",
+            "rup_steps": 41380,
+            "size_bytes": 2995337
+          },
+          {
+            "c3": 6,
+            "c4": 5,
+            "drup_file": "r3_N70_le20_t4_6_6_5.drup",
+            "rup_steps": 16140,
+            "size_bytes": 1029417
+          },
+          {
+            "c3": 7,
+            "c4": 4,
+            "drup_file": "r3_N70_le20_t4_6_7_4.drup",
+            "rup_steps": 7336,
+            "size_bytes": 428478
+          },
+          {
+            "c3": 8,
+            "c4": 3,
+            "drup_file": "r3_N70_le20_t4_6_8_3.drup",
+            "rup_steps": 765,
+            "size_bytes": 23513
+          }
+        ]
+      },
+      {
+        "c1": 5,
+        "c2": 3,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p5_3.drup",
+        "rup_steps": 10731,
+        "size_bytes": 723392
+      },
+      {
+        "c1": 5,
+        "c2": 4,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p5_4.drup",
+        "rup_steps": 26560,
+        "size_bytes": 1911247
+      },
+      {
+        "c1": 5,
+        "c2": 5,
+        "mode": "split_c3_c4",
+        "subcases": [
+          {
+            "c3": 3,
+            "c4": 8,
+            "drup_file": "r3_N70_le20_t5_5_3_8.drup",
+            "rup_steps": 2285,
+            "size_bytes": 107234
+          },
+          {
+            "c3": 4,
+            "c4": 7,
+            "drup_file": "r3_N70_le20_t5_5_4_7.drup",
+            "rup_steps": 14132,
+            "size_bytes": 947868
+          },
+          {
+            "c3": 5,
+            "c4": 6,
+            "drup_file": "r3_N70_le20_t5_5_5_6.drup",
+            "rup_steps": 42186,
+            "size_bytes": 3196793
+          },
+          {
+            "c3": 6,
+            "c4": 5,
+            "drup_file": "r3_N70_le20_t5_5_6_5.drup",
+            "rup_steps": 29553,
+            "size_bytes": 2043688
+          },
+          {
+            "c3": 7,
+            "c4": 4,
+            "drup_file": "r3_N70_le20_t5_5_7_4.drup",
+            "rup_steps": 8581,
+            "size_bytes": 536726
+          },
+          {
+            "c3": 8,
+            "c4": 3,
+            "drup_file": "r3_N70_le20_t5_5_8_3.drup",
+            "rup_steps": 672,
+            "size_bytes": 20130
+          }
+        ]
+      },
+      {
+        "c1": 6,
+        "c2": 2,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p6_2.drup",
+        "rup_steps": 9805,
+        "size_bytes": 616955
+      },
+      {
+        "c1": 6,
+        "c2": 3,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p6_3.drup",
+        "rup_steps": 23145,
+        "size_bytes": 1820674
+      },
+      {
+        "c1": 6,
+        "c2": 4,
+        "mode": "split_c3_c4",
+        "subcases": [
+          {
+            "c3": 3,
+            "c4": 8,
+            "drup_file": "r3_N70_le20_t6_4_3_8.drup",
+            "rup_steps": 1352,
+            "size_bytes": 63780
+          },
+          {
+            "c3": 4,
+            "c4": 7,
+            "drup_file": "r3_N70_le20_t6_4_4_7.drup",
+            "rup_steps": 13139,
+            "size_bytes": 904980
+          },
+          {
+            "c3": 5,
+            "c4": 6,
+            "drup_file": "r3_N70_le20_t6_4_5_6.drup",
+            "rup_steps": 47201,
+            "size_bytes": 3605786
+          },
+          {
+            "c3": 6,
+            "c4": 5,
+            "drup_file": "r3_N70_le20_t6_4_6_5.drup",
+            "rup_steps": 42696,
+            "size_bytes": 3098878
+          },
+          {
+            "c3": 7,
+            "c4": 4,
+            "drup_file": "r3_N70_le20_t6_4_7_4.drup",
+            "rup_steps": 11928,
+            "size_bytes": 763599
+          },
+          {
+            "c3": 8,
+            "c4": 3,
+            "drup_file": "r3_N70_le20_t6_4_8_3.drup",
+            "rup_steps": 935,
+            "size_bytes": 27971
+          }
+        ]
+      },
+      {
+        "c1": 7,
+        "c2": 1,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p7_1.drup",
+        "rup_steps": 9679,
+        "size_bytes": 629241
+      },
+      {
+        "c1": 7,
+        "c2": 2,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p7_2.drup",
+        "rup_steps": 24328,
+        "size_bytes": 1862257
+      },
+      {
+        "c1": 7,
+        "c2": 3,
+        "mode": "split_c3_c4",
+        "subcases": [
+          {
+            "c3": 3,
+            "c4": 8,
+            "drup_file": "r3_N70_le20_t7_3_3_8.drup",
+            "rup_steps": 1162,
+            "size_bytes": 33066
+          },
+          {
+            "c3": 4,
+            "c4": 7,
+            "drup_file": "r3_N70_le20_t7_3_4_7.drup",
+            "rup_steps": 11965,
+            "size_bytes": 789709
+          },
+          {
+            "c3": 5,
+            "c4": 6,
+            "drup_file": "r3_N70_le20_t7_3_5_6.drup",
+            "rup_steps": 41917,
+            "size_bytes": 3093803
+          },
+          {
+            "c3": 6,
+            "c4": 5,
+            "drup_file": "r3_N70_le20_t7_3_6_5.drup",
+            "rup_steps": 34209,
+            "size_bytes": 2446060
+          },
+          {
+            "c3": 7,
+            "c4": 4,
+            "drup_file": "r3_N70_le20_t7_3_7_4.drup",
+            "rup_steps": 14475,
+            "size_bytes": 944089
+          },
+          {
+            "c3": 8,
+            "c4": 3,
+            "drup_file": "r3_N70_le20_t7_3_8_3.drup",
+            "rup_steps": 2497,
+            "size_bytes": 102983
+          }
+        ]
+      },
+      {
+        "c1": 8,
+        "c2": 0,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p8_0.drup",
+        "rup_steps": 9784,
+        "size_bytes": 538316
+      },
+      {
+        "c1": 8,
+        "c2": 1,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p8_1.drup",
+        "rup_steps": 30246,
+        "size_bytes": 2240631
+      },
+      {
+        "c1": 8,
+        "c2": 2,
+        "mode": "envelope",
+        "drup_file": "r3_N70_le20_p8_2.drup",
+        "rup_steps": 14062,
+        "size_bytes": 989731
+      }
+    ],
+    "total_drup_files": 47,
+    "total_rup_steps": 693804,
+    "elapsed_s": 1132.47
+  },
+  "exact_high_r_offdiag": [
+    {
+      "r": 19,
+      "exact_w": 50,
+      "N_sat": 49,
+      "r3_ub_used": 16,
+      "witness_A": [
+        6,
+        7,
+        9,
+        10,
+        16,
+        17,
+        19,
+        20,
+        35,
+        36,
+        38,
+        39,
+        45,
+        46,
+        48,
+        49
+      ],
+      "witness_B": [
+        1,
+        2,
+        4,
+        5,
+        11,
+        12,
+        14,
+        15,
+        30,
+        31,
+        33,
+        34,
+        40,
+        41,
+        43,
+        44
+      ],
+      "cert_ref": "r3_50_refcut_cert"
+    },
+    {
+      "r": 30,
+      "exact_w": 69,
+      "N_sat": 68,
+      "r3_ub_used": 20,
+      "witness_A": [
+        3,
+        5,
+        10,
+        11,
+        13,
+        18,
+        22,
+        24,
+        28,
+        29,
+        42,
+        44,
+        49,
+        50,
+        52,
+        57,
+        61,
+        63,
+        67,
+        68
+      ],
+      "witness_B": [
+        1,
+        2,
+        6,
+        8,
+        12,
+        17,
+        19,
+        20,
+        25,
+        27,
+        40,
+        41,
+        45,
+        47,
+        51,
+        56,
+        58,
+        59,
+        64,
+        66
+      ],
+      "cert_ref": "r3_70_block_cert"
+    },
+    {
+      "r": 31,
+      "exact_w": 70,
+      "N_sat": 69,
+      "r3_ub_used": 20,
+      "witness_A": [
+        3,
+        5,
+        10,
+        11,
+        13,
+        18,
+        22,
+        24,
+        28,
+        29,
+        42,
+        44,
+        49,
+        50,
+        52,
+        57,
+        61,
+        63,
+        67,
+        68
+      ],
+      "witness_B": [
+        1,
+        2,
+        6,
+        8,
+        12,
+        17,
+        19,
+        20,
+        25,
+        27,
+        40,
+        41,
+        45,
+        47,
+        51,
+        56,
+        58,
+        59,
+        64,
+        66
+      ],
+      "cert_ref": "r3_70_block_cert"
+    }
+  ],
+  "high_r_intervals": [
+    {
+      "r": 29,
+      "w_lb": 66,
+      "w_ub": 68,
+      "N_sat": 65,
+      "r3_ub_used": 20,
+      "witness_A": [
+        1,
+        5,
+        11,
+        12,
+        15,
+        16,
+        22,
+        24,
+        38,
+        40,
+        41,
+        45,
+        46,
+        48,
+        53,
+        57,
+        59,
+        62,
+        63
+      ],
+      "witness_B": [
+        3,
+        4,
+        7,
+        9,
+        13,
+        18,
+        20,
+        21,
+        25,
+        26,
+        28,
+        42,
+        44,
+        50,
+        51,
+        54,
+        55,
+        61,
+        65
+      ],
+      "cert_ref": "r3_70_block_cert"
     }
   ],
   "frontier_checks": [
@@ -399,7 +1177,8 @@
       "target_sum": 38,
       "status": "BUDGET_REACHED",
       "confl_budget": 150000,
-      "elapsed_s": 9.03
+      "sym_break_swap": false,
+      "elapsed_s": 12.41
     }
   ]
 }

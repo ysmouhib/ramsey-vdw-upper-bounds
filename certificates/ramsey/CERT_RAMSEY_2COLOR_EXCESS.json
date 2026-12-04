@@ -103,6 +103,14 @@
     }
   },
   "r46_table1_census_ub": 41,
+  "ds1_rev18_table1a_r46_ub": 41,
+  "ds1_rev18_table1b_r46_ub": 40,
+  "ds1_rev18_table1b_unpublished": {
+    "[4, 6]": 40,
+    "[4, 8]": 79,
+    "[5, 8]": 193,
+    "[6, 7]": 270
+  },
   "two_color_cherry_lp_audit": {
     "[4, 6]": {
       "current_ds1_ub": 41,
@@ -223,6 +231,46 @@
         "min_rc_tup": "0",
         "min_rc_tri": "0"
       }
+    }
+  },
+  "r335_k56_rigidity": {
+    "N": 56,
+    "forced_degree_triple": [
+      13,
+      13,
+      29
+    ],
+    "global_edges": {
+      "R": 364,
+      "B": 364,
+      "G": 812
+    },
+    "pointwise_NR_edges": {
+      "R": 0,
+      "B": 26,
+      "G": 52
+    },
+    "forced_global_triangles": {
+      "RRR": 0,
+      "BBB": 0,
+      "RRB": 1456,
+      "BBR": 1456,
+      "RRG": 2912,
+      "BBG": 2912,
+      "RBG": 3640,
+      "GGR": 5824,
+      "GGB": 5824,
+      "GGG": 3696
+    },
+    "avg_NG_edges": {
+      "R": 104,
+      "B": 104,
+      "G": 198
+    },
+    "avg_cross_NR_NB_edges": {
+      "R": 52,
+      "B": 52,
+      "G": 65
     }
   },
   "final_2color_table": {

@@ -1,37 +1,47 @@
 # Research Discovery Log & Negative Findings Ledger
 
-Living record of verified breakthroughs, algorithmic root causes, negative results, and scaling cliffs observed during development of `ramsey-vdw-upper-bounds`.
+Living record of verified breakthroughs, algorithmic root causes, negative results, and soundness corrections established during development of `ramsey-vdw-upper-bounds`.
 
 ---
 
 ## Major Positive Discoveries
 
-1. **Multicolour Propagation Gap in `Lachy-Dauth` & DS1 Rev. #18:**
-   While neighbourhood counting with full 2-colour $(3,k)$ and $(4,k)$ edge censuses dominates on 3-colour numbers (`R(3,3,6)<=86`, `R(3,4,5)<=137`, `R(4,4,4)<=198`), neither DS1 Rev. #18 nor Dauth ran a symmetry-quotient Level-1 / recursive Level-2 Cherry–Triangle LP on 4-, 5-, and 6-colour targets.
-   - **Track A (DS1 #18 only):** $R_6(3) \le 1730$ (`+108`), $R_5(3) \le 290$ (`+17`), $R(4,4,4,4) \le 6066$ (`+235`), $R(3,4,4,4) \le 1517$ (`+59`), $R(3,3,4,4) \le 432$ (`+18`), $R(3,3,3,4) \le 146$ (`+3`).
-   - **Track B (Tatarević + Dauth):** $R_6(3) \le 1718$ (`+120` vs DS1), $R_5(3) \le 287$ (`+20` vs DS1, invariant under `R_4(3)<=60` because `d_a <= 59` edge bounds in `(3,3,3,3)` are already governed by `R(3,3,3)=17`), $R(4,4,4,4) \le 5938$ (`+144` over Dauth `6082`), $R(3,4,4,4) \le 1485$ (`+36` over Dauth `1521`).
+1. **Multicolour Propagation Gap Across 4-, 5-, 6-, and 7-Colour Ramsey Numbers:**
+   Using closed-form $O(r^2)$ group-moment $W$-orbit Cherry–Triangle LPs with zero external edge censuses (Mantel's theorem only on 2-colour subgraphs), strict gains are certified on `18` Track A targets (`R(4,4,4,4)<=6102`, `R(3,3,4,4)<=433` — even beating Dauth's `442` using DS1 inputs only!) and `13` strict new Track B frontier records (`R(4,4,4,4)<=5978` breaking `6000`, `R(3,4,4,5)<=4006`, `R(3,3,4,6)<=2062`, `R(3,4,4,4)<=1495`, `R(4,5,5)<=1240`, `R(3,6,6)<=1384`, `R_5(3)<=302`, `R(3,3,3,3,4)<=895`, `R(3,3,3,4,4)<=3086`, `R_6(3)<=1808`, `R_7(3)<=12650`), plus exact **$K_{56}$ rigidity for $R(3,3,5)$**.
 
-2. **Triangle-Variable Column Scaling (`z_scale`) Eliminates Simplex Basis Singularity:**
-   Raw integer Cherry–Triangle matrices mix `prob_norm` (`b=1`) with `tri_total` (`b=(n-1)(n-2) ~ 3.6e7`) and `z_oid` values $\sim 10^7$ vs $x_j \sim 10^{-2}$, triggering `phase1_singular_basis` / `phase2_singular_basis` on `(4,4,4,4)` (`n=6068`) and `(3,4,4,4)`. Scaling only the float solve via $z = ((n-1)(n-2))\tilde{z}$ plus $L_\infty$ row normalization (and mapping `y_std` back cleanly before exact integer Farkas rounding) completely eliminated singular-basis failures across all 21 targets while preserving exact integer Farkas checking.
+2. **Pivoted QR + Phase-II Dual Sign Fix & `z_scale` Conditioning (`src/core_exact.py`):**
+   Dropping rank-deficient equality rows via pivoted QR, scattering duals back (`y_out`), and mapping Phase-II flips (`y_std = flips * y_p2`) combined with triangle-variable scaling $z = ((n-1)(n-2))\tilde{z}$ yielded an `11x–28x` Level-2 speedup and eliminated `singular_basis` failures across all 27 targets.
 
-3. **Breaking the Dyadic Fourier Obstruction $\theta = \pi / 2^r$ in 1D Gallai Parity SOS:**
-   Adding nonnegative single-homothet slacks $r_1,\dots,r_{2D} \ge 0$ (zero dilation expansion beyond $2D$) cleanly annihilates the $\theta = \pi/2^r$ obstruction across all 8 four-point patterns `S`, pushing `6/8` patterns down to $\kappa_G(S,2) \le 21$ and slashing analytical interval bounds $N_{\mathrm{SOS}}^*(S)$ to `2,128..4,573` (over `130x` tighter on 4-AP via larger-$D$ certificates `D=17`).
+3. **Pair-Correlation Dichotomy, Single-Homothet Zero-TV SDPs, and Dyadic Obstruction Breaking:**
+   - The pair-correlation identity $P(k,r) = (k-1)((r-1)k - 2r)$ isolates $(4,2)$ and $(3,3)$ as the exact zero-sum pair-correlation regimes.
+   - Adding nonnegative single-homothet slacks ($r_s \ge 0$, capped at `0.5` in the finite-interval Banded Zero-TV Cholesky–Gershgorin SDP) both annihilates $\theta = \pi / 2^r$ in infinite-domain 1D Gallai Parity SOS ($\kappa_G \le 21..23$, $N_{\mathrm{SOS}}^* \le 2{,}128..4{,}573$) and certifies `10` zero-TV finite-interval bounds directly on $[1..N]$ (`W(3;3)<=465`, `G_3({0,1,3})<=1080`, `W(4;2)<=275`, ..., `G_2({0,1,3,7})<=585`).
 
-4. **Off-Diagonal VdW Collision Deficit ($2r_3(N) - p_2(N) \ge 2$):**
-   Bijecting $(2^{r-2}, 3, 3)$-$r$-colourings onto disjoint 3-AP-free packings $|A| + |B| \ge N - (r-2)$ yields fast exact `.drup` proofs through $r = 9$ (`28`), revealing an exact disjoint-packing collision penalty of $\ge 2$ (and `4` at $r=3, N=14$) strictly tightening over the doubled single-set ceiling $2 r_3(N)$.
+4. **Off-Diagonal VdW Collision Deficits & Zero-Collision Plateau Exactness:**
+   Exact DRUP proofs settle $w(r; 2^{r-2}, 3, 3) = 9, 14, 17, 20, 21, 24, 25, 28, 31$ (`r = 2..10`, collision deficits $\ge 2..4$). Combining antipalindromic disjoint 3-AP-free packings with standalone reflection-cut ($r_3(50)\le 16$) and 4-block composition ($r_3(70)\le 20$) DRUP proofs proves exact **$w(19; 2^{17}, 3, 3) = 50$**, **$w(30; 2^{28}, 3, 3) = 69$**, **$w(31; 2^{29}, 3, 3) = 70$**, and **$66 \le w(29; 2^{27}, 3, 3) \le 68$**.
+
+5. **Dual-Sided $R(4,6)$ Frontier: $K_4$-Free Tetrahedral Identity & $K_{36}$ Obstruction Atlas (`CERT_R46_FRONTIER.json`):**
+   - Proved the exact graph identity $\sum_v \tau_3(v) = 0$ for every $K_4$-free graph $G$, where $\tau_3(v) = t_3(F_v^-) + (d(v) - 2 - \frac{n-3}{3}) e(F_v^+) - \sum_{w\in F_v^+} \binom{\deg_{F_v^+}(w)}{2}$.
+   - Pairing $\tau_3(v)$ with Angeltveit–McKay edge-excess $\mathrm{ex}_2(v)$ via $W_c(v) = c\,\mathrm{ex}_2(v) + \tau_3(v)$ yields a **zero-$\mathcal{R}(3,6)$-census, zero-SAT** proof of $R(4,6)\le 42$ (`W_36>=206, W_40>=230`) and $R(4,6)\le 41$ (`W_36>=1, W_40>=3` at `d=17, e_+=42, e_-=102`; `W_48>=4`) using only $\Delta(F_v^+)\le 5$ convexity, $e_{\min}(3,5,d)$ DP, Table 1 $(4,5)$-edge bounds, and the unique $(4,5,23;101)$ graph ($t_3=96$).
+   - RTX 4060 CUDA PTX Method-B search halved the best known $K_{36}$ near-witness conflict count from `25 (15, 10)` down to **`12` (`12` Red $K_4$, `0` Blue $K_6$, `E_R=262`, `BlueK4=1960`)**, while all `37` Exoo $(4,6,35)$ graphs (`BlueK4=1694..1810, BlueP4=10780..11060`) were verified (`sum_ex2 = sum_tau3 = 0`).
+
+- On the VdW / Gallai / Rado side, `CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json` consolidates `11` sound fused dyadic-slack rational Fejér–Riesz SOS certificates (`W33_012` + 10 `G2_*` patterns, with DRUP-verified `G_0127` and 125-cube `G_0128`) and simplex/cube/Rado pullbacks (`kappa_gal(S,3) <= 137`, `CR_grid(4,2) <= 38`, `W(5,3) <= 6,480,307,420,528,375,041`), while explicitly excluding two candidate 3-colour gadgets (`G3_013 [m=24, bf=6]` and `G3_014 [m=28, bf=5]`) that failed independent CaDiCaL UNSAT auditing (`sat=True`).
 
 ---
 
-## Negative Findings, Literature Corrections & Scaling Cliffs
+## Negative Findings, Critical Soundness Corrections & Scaling Cliffs
 
-1. **2-Colour $R(5,7)$ and $R(6,7)$ Census Check (CRITICAL LITERATURE CORRECTION):**
-   Pure degree-cap Cherry-L1 recovers $R(5,7)\le 137$ (`+6` over pre-2024 `143`) and $R(6,7)\le 288$ (`+10` over pre-2024 `298`), AND injecting full Angeltveit–McKay Table 1 `(4,5)` edge counts still stops at $R(4,6)\le 41$. However, updated survey tables already establish **$R(5,7)\le 133$** and **$R(6,7)\le 273$** via edge-extremal $(4,5)$/$(5,5)$ census analysis; hence our 2-colour Cherry-L1 bounds are re-improvements over naive recurrence, **not** new frontier records.
+1. **Setwise-Stabilizer Soundness Fix for Level-2 Sub-LPs:**
+   Early prototype sub-LP symmetry collapsed all colours sharing $k_j = k$ into a single orbit when bounding $\sum_{i\in C} e_i(H)$ for $C \subsetneq \{j : k_j = k\}$, which was unsound whenever constraints broke symmetry between $C$ and $\{k_j=k\}\setminus C$. Restricting canonicalization strictly to $\mathrm{Stab}(\text{stab\_colors})$ restored 100% soundness (changing `R(3,3,4,4)` to `433` and `R(4,4,4,4)` to `5978`).
 
-2. **Joint Moving-Target `(q, c, r)` Divergence in 1D Fejér–Riesz Optimization:**
-   Updating $(c, r)$ inside the `q` Adam loop with unnormalized gradient steps (`R_max=30.0`) destabilized spectral convergence (worsening 4-AP from $D=11$ to $D=15$ and stalling `G_0124`). Holding `(c_ints, r_ints)` fixed after stabilized `solve_trig_saddle_1d(..., R_max=20.0)` restored clean convergence and pushed `4` additional patterns to `D=11` ($\kappa_G \le 21$).
+2. **Elimination of Unverified 2-Colour Lookup Entry `e(3,6,14) <= 22`:**
+   Direct SAT check verified that $G_{12} \sqcup K_2$ (with $G_{12}$ having 20 edges on 12 vertices) forms a valid 21-edge $(3,6,14)$-graph, falsifying `22`. All `EMIN_2_PUB` lookup tables were permanently removed in favour of standalone Mantel's theorem ($\le \lfloor m^2/4\rfloor$).
 
-3. **Unscaled Open-Interval Max-Cut SDP vs Cyclic $\mathbb{Z}_N$ Lifting:**
-   Attempting direct 1D Max-Cut SDP on open $[0..N-1]$ fails below $N \sim 10^4$ because boundary triangles miss $\Theta(K)$ lags while forcing constant asymptotic slack. Lifting strictly positive `(c_ints, r_ints)` cleanly to circulant matrices on $\mathbb{Z}_N$ ($N \ge 2 D S_3 + 1$) certifies finite cyclic thresholds $N_{\mathrm{cyc,SDP}} \in [67, 155]$.
+3. **Disjoint-Half Reflection Cut at Odd $N$ (`h = N // 2`, NOT `(N + 1) // 2`):**
+   On odd $N$ (e.g. $N=69$), a subset $S$ with midpoint $35 \in S$ and $10$ elements on each side has $11$ elements in *both* overlapping halves $[1..35]$ and $[35..69]$. Requiring $h = \lfloor N/2 \rfloor$ strictly disjoint halves makes $|S \cap [1..h]| \le \lfloor (k+1)/2 \rfloor$ 100% sound. Also verified empirically via SAT/OEIS `A065825` that $r_3(66) = 20$ (not $19$), making single-set doubling give $w(29) \le 68$ rather than $66$.
 
-4. **SAT Scaling Cliff at $w(29; 2^{27}, 3, 3), N=65$:**
-   Direct joint packing $(|A|+|B|\ge 38)$ on `[1..65]` saturates CaDiCaL at 150k–1.5M conflicts, whereas single-set `r_3(63..69) <= 20` settles in `4.8s..104s` and proves $w(r; 2^{r-2}, 3, 3) \le r + 39$ cleanly for $24 \le r \le 30$.
+4. **2-Colour $R(5,7)$ / $R(6,7)$ & Monolithic $r_3(70)$ Scaling Cliff:**
+   Pure Cherry-L1 bounds (`137, 288`) do not beat census-based DS1 (`133, 273`). Monolithic reflection-cut DRUPs exceed `29 MB` by $N=69,70$, whereas a 4-block composition split (`B1..B4` with base lemmas `r_3(18)<=8, r_3(35)<=13, r_3(36)<=14`) keeps every `.drup` file $\le 3.61\text{ MB}$.
+
+5. **$R(4,6)$ $n=40$ Zero-Excess Saddle & Exhaustive Local/Symmetric $K_{36}$ UNSAT Barriers:**
+   - Although $W_c(v) = c\,\mathrm{ex}_2(v) + \tau_3(v)$ cleanly eliminates $n=42$ and $n=41$ with zero $\mathcal{R}(3,6)$ census, at $n=40$ exact zero-excess saddles $(d, e_+, e_-) = (16, 40, 104)$ ($\tau_3^{\mathrm{DP}} = -115/3$) and $(17, 42, 93)$ ($\tau_3^{\mathrm{DP}} = -14$) block pure degree-DP separation, explaining why $[AnM2]$ ($R(4,6)\le 40$) requires subgraph-structure enumeration.
+   - On the lower-bound side, $K_{36}$ is exhaustively **UNSAT** across `Poly_1x36` (18 orbits), `Poly_2x18` (36 orbits), `Z17_2plus2x17` (38 orbits), `Z35_1plus35` (18 orbits), all $37$ `k=0` extensions, all $1{,}295$ `k=1` single-vertex replacements, all $37$ Seidel-switching + 1-extension envelopes ($2^{69}$ candidates/graph), and all $595$ `k=2` replacements of `G35[0]` (`0` new $(4,6,35)$ graphs via LNS-SAT in `127s`), leaving $36 \le R(4,6) \le 40$ open.

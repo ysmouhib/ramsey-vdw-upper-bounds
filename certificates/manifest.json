@@ -1,21 +1,33 @@
 {
   "schema": "ramsey-vdw-upper-bounds/certificates-manifest/v1",
   "files": {
+    "ramsey/CERT_FLAG_5VERTEX_OVERLAP_SOS.json": {
+      "bytes": 59385,
+      "sha256": "161e9bea94f37efe568e455891275f7818c7926ce275726faf2d509431de93c6"
+    },
     "ramsey/CERT_FLAG_BLOWUP_SDP.json": {
       "bytes": 38095,
       "sha256": "6f23f1e2060f48e8c4f47d496635e0dc4063b69af24e9d5b7d186fb4d1caba4e"
     },
+    "ramsey/CERT_R46_FRONTIER.json": {
+      "bytes": 17480,
+      "sha256": "b332feabf31e9e96a9ede3fd93841deea4fa6caea3e537f847fa305626f9c541"
+    },
     "ramsey/CERT_RAMSEY_2COLOR_EXCESS.json": {
-      "bytes": 5495,
-      "sha256": "298a328717726f836fa984608ae9474e1383f36005a0c5c960b4a83a327f8912"
+      "bytes": 6321,
+      "sha256": "71e38617512b9931cdb27cad3651b25a74568beb97a002c85e79382cea5be1f4"
     },
     "ramsey/CERT_RAMSEY_TRACK_A.json": {
-      "bytes": 124557,
-      "sha256": "6a92b03a5ade85c5a007c01a650b8ee7de34d5f2c56d5d61a0d844c891f91fdc"
+      "bytes": 105931,
+      "sha256": "8f58a795e1de758594c93a36cbdbdb961cc76b2e2f5191c61aeca2af48c33ddd"
     },
     "ramsey/CERT_RAMSEY_TRACK_B.json": {
-      "bytes": 120032,
-      "sha256": "1c040b1ac8a9a0512457197b686a217347340e3ee52c6c93f0a976e08c934b3b"
+      "bytes": 29181,
+      "sha256": "01d2b57354a0a6d87a1e2df712c7df4bb35bedaf5e75e010bd3f58ac9ce04b78"
+    },
+    "ramsey/CERT_RAMSEY_TURAN_DAG.json": {
+      "bytes": 632680,
+      "sha256": "f795e6fa79330da94ad28b5a1e252f50f050cbcc045d07afe82bacd19d598e02"
     },
     "vdw/CERT_1D_GALLAI_MAXCUT_SDP.json": {
       "bytes": 1633462,
@@ -25,13 +37,21 @@
       "bytes": 80810,
       "sha256": "f72b94a6c34a616c1bc45b1a1e051bf3bf4a9d866912268f2305db9fdaf9af92"
     },
+    "vdw/CERT_1D_ZEROTV_CHOLESKY_SDP.json": {
+      "bytes": 9096123,
+      "sha256": "7ef48f916c61876ab432966defc6a170596bce745bcbab42e972ff5a0a892f35"
+    },
+    "vdw/CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json": {
+      "bytes": 136100,
+      "sha256": "c578e40f0b0ac6fab378cc21dfc3214120c50fd1d6db94519f2de1bd357eb337"
+    },
     "vdw/CERT_OFFDIAG_VDW.json": {
-      "bytes": 6693,
-      "sha256": "4e05004efd4783b3a17ec2d3870823f9f823c9faf0dbaf38c3f939cfe3e57dd8"
+      "bytes": 21582,
+      "sha256": "284ac0253e11af991a12dc313dc8df636881a0f3d1429d8472061eb8a9f53516"
     },
     "vdw/CERT_RADO_GALLAI_FRAMES.json": {
-      "bytes": 5104,
-      "sha256": "14a83073fbd7f0643eef6260b6803d87bd3577313fdb9b5a5b2636a8480c426d"
+      "bytes": 6314,
+      "sha256": "cacfe13e8d708551b04453a4f5d1600a1ec4449997a530143eb334177743afa1"
     },
     "vdw/CERT_TWOSIDED_POTTS_SOS.json": {
       "bytes": 63837,
@@ -297,6 +317,10 @@
       "bytes": 1690,
       "sha256": "484cd69b77508d74d2d7bb40ffa4cc9bee0b8d6dca86e332b5a22472ec73d8b5"
     },
+    "vdw/offdiag_r10_N31.drup": {
+      "bytes": 936179,
+      "sha256": "ca5c4fba92b6eb6cd5cdfb3a5616a479d0f1a96424f05dcbf642ab1e32d32701"
+    },
     "vdw/offdiag_r2_N9.drup": {
       "bytes": 1417,
       "sha256": "ed90eb1f1b43474368b8aa19a5e9319d2ac028c879fbc4c6b32d24909b5f96aa"
@@ -328,6 +352,742 @@
     "vdw/offdiag_r9_N28.drup": {
       "bytes": 1020537,
       "sha256": "9e250e5f3baf699641e187dbc8faef8b77474b891f3b9d0c2fe0f91c1c9aa250"
+    },
+    "vdw/r3_N50_le16.drup": {
+      "bytes": 1672772,
+      "sha256": "25b8fc7f988c83a53b3ed928dc56d564e6ef7348c87828e177cf5ee271486aac"
+    },
+    "vdw/r3_N70_le20_p0_8.drup": {
+      "bytes": 22963,
+      "sha256": "21799a37d0b8dd874ae1541a2f1a17ffae27e5af53ac21c1790810286623c82a"
+    },
+    "vdw/r3_N70_le20_p1_7.drup": {
+      "bytes": 503115,
+      "sha256": "117b8f3b11847cfd6a7463d365991546ef08c5b8dc80540572c00a6a19721961"
+    },
+    "vdw/r3_N70_le20_p1_8.drup": {
+      "bytes": 56839,
+      "sha256": "a3b620ee0938fb4e2e9e661e0ebcb4605309ee439dd16fda1bbd50107b30065f"
+    },
+    "vdw/r3_N70_le20_p2_6.drup": {
+      "bytes": 570002,
+      "sha256": "8dedb351c5c25c487d748af7058efc10af674459c53c05c11f468f996f3ee18f"
+    },
+    "vdw/r3_N70_le20_p2_7.drup": {
+      "bytes": 820125,
+      "sha256": "aed177235b71264115719d4bd5cb70c6322a01e363cc85583518120f423a9b2e"
+    },
+    "vdw/r3_N70_le20_p2_8.drup": {
+      "bytes": 81924,
+      "sha256": "eeed20e05f812ef1d8e71cbaa2095c8e7e64bde726df0404d26e2b4feb23efbb"
+    },
+    "vdw/r3_N70_le20_p3_5.drup": {
+      "bytes": 550381,
+      "sha256": "a36008284541ce0431b4d40dc76d430e7fc9a6caeeeb3eeb0719a411bb8a8295"
+    },
+    "vdw/r3_N70_le20_p3_6.drup": {
+      "bytes": 1647005,
+      "sha256": "c57ea81fc67b7e47e8c4a93c698932db9100b12f767b6bf87239d437751c6a5b"
+    },
+    "vdw/r3_N70_le20_p3_7.drup": {
+      "bytes": 1941327,
+      "sha256": "ce86522c00e217fd28ef32efc7d10d95485db8771beb295d748a5429d62f3630"
+    },
+    "vdw/r3_N70_le20_p4_4.drup": {
+      "bytes": 565468,
+      "sha256": "489172b49609cd942c31856f0d20c3f7b317db415594e98721a304bbc97123ce"
+    },
+    "vdw/r3_N70_le20_p4_5.drup": {
+      "bytes": 1518555,
+      "sha256": "5abbfc4dd27ce2b41df424be47eb7486f567970748c36aba556fe937ab347e87"
+    },
+    "vdw/r3_N70_le20_p5_3.drup": {
+      "bytes": 723392,
+      "sha256": "486c74c1634fe56aa0e4db99dc90ce23d29a5d339bd2d536e0501fae47b32509"
+    },
+    "vdw/r3_N70_le20_p5_4.drup": {
+      "bytes": 1911247,
+      "sha256": "a08dd36632b5bd4b633334038398b01997f16b82b57a480e896d3e6711adfc87"
+    },
+    "vdw/r3_N70_le20_p6_2.drup": {
+      "bytes": 616955,
+      "sha256": "8240751d1d5ff241c06c8bbfdc85de900d49b124bebad3fbf5a3d21ec3ef1791"
+    },
+    "vdw/r3_N70_le20_p6_3.drup": {
+      "bytes": 1820674,
+      "sha256": "85a11d658d821654a52982bc8ba867c5aba1f36d8d8406158e26066907ad9a7f"
+    },
+    "vdw/r3_N70_le20_p7_1.drup": {
+      "bytes": 629241,
+      "sha256": "22c946c0bdfb2042018b94450212738f38653354f4ed8199d6ed5077e590d0d7"
+    },
+    "vdw/r3_N70_le20_p7_2.drup": {
+      "bytes": 1862257,
+      "sha256": "98b536fc350b3d0c974c7a5142d8d29ddead3c676c17049085ac4a1edbb57eb5"
+    },
+    "vdw/r3_N70_le20_p8_0.drup": {
+      "bytes": 538316,
+      "sha256": "99ef69c8d70a38db365612164e2fc0936600d8aed154a92d859c22dd8a69b986"
+    },
+    "vdw/r3_N70_le20_p8_1.drup": {
+      "bytes": 2240631,
+      "sha256": "f9bd775fce80da3b9f7d92fa78be5e7b012837dc82098503bfd477f93cc93a9d"
+    },
+    "vdw/r3_N70_le20_p8_2.drup": {
+      "bytes": 989731,
+      "sha256": "b7f91e4279315ca7c467c0832609dcd98d7c9e57f129425ca2806e8f85e168d7"
+    },
+    "vdw/r3_N70_le20_t4_6_3_8.drup": {
+      "bytes": 71952,
+      "sha256": "2e016f014d01bcdc0360aa4e317a5ddd9ed4d06710bf6ac515cd7c242e3863fd"
+    },
+    "vdw/r3_N70_le20_t4_6_4_7.drup": {
+      "bytes": 895349,
+      "sha256": "66c9205840b9993bce10b1024c5c77c8152c2c89b8ec192c72f46be246821efa"
+    },
+    "vdw/r3_N70_le20_t4_6_5_6.drup": {
+      "bytes": 2995337,
+      "sha256": "3fa5f612e685a6ecd6d3fa3d48b53c33415c05545af17eee548d6aa0512d1e16"
+    },
+    "vdw/r3_N70_le20_t4_6_6_5.drup": {
+      "bytes": 1029417,
+      "sha256": "47f8d1e4864670bcc7303d0f7217fc2795ce8ebc3dca3264dc95ac232e36e548"
+    },
+    "vdw/r3_N70_le20_t4_6_7_4.drup": {
+      "bytes": 428478,
+      "sha256": "879e352fadfb09cfb27128f2e3e23aa1aaa62d6ddc153c7a628286ff1a0ae450"
+    },
+    "vdw/r3_N70_le20_t4_6_8_3.drup": {
+      "bytes": 23513,
+      "sha256": "5184e2551c42c03d1cc474f924635af34b7cc155b139a69fa7de803f013cffdb"
+    },
+    "vdw/r3_N70_le20_t5_5_3_8.drup": {
+      "bytes": 107234,
+      "sha256": "2b766bd449152e829e7521c5b0349fbcb0553885002d6a26e44dcfb84e4e3169"
+    },
+    "vdw/r3_N70_le20_t5_5_4_7.drup": {
+      "bytes": 947868,
+      "sha256": "c4f3f77f30cb4d350b900c8b0960a64e74f2db63d16ade4dcde54a8d5196baf4"
+    },
+    "vdw/r3_N70_le20_t5_5_5_6.drup": {
+      "bytes": 3196793,
+      "sha256": "982a9c9fedd40d656f8eb0ff004b66b1e864ea2eac61a1bb60c7361ecce742a3"
+    },
+    "vdw/r3_N70_le20_t5_5_6_5.drup": {
+      "bytes": 2043688,
+      "sha256": "d68fb9f557bece6c45c2f871ffb4c93769fb86c03263ed33e018f38d205ab5e5"
+    },
+    "vdw/r3_N70_le20_t5_5_7_4.drup": {
+      "bytes": 536726,
+      "sha256": "afa64aa443004e7b8ac0f3baf3d2e6f387a84d9cc5bfd6f1f5a66490472edb52"
+    },
+    "vdw/r3_N70_le20_t5_5_8_3.drup": {
+      "bytes": 20130,
+      "sha256": "97e8459593dc363f26ff1bd231171718bcd3ca629fc19f2994f67f8ea5019373"
+    },
+    "vdw/r3_N70_le20_t6_4_3_8.drup": {
+      "bytes": 63780,
+      "sha256": "7308767bda1ba8bfe4b77ac0c2840ae0f3cc0c30b584b35d4fa75bb7e826b0bf"
+    },
+    "vdw/r3_N70_le20_t6_4_4_7.drup": {
+      "bytes": 904980,
+      "sha256": "d7546467d176e9d38015f1aabf00ecf05b1649396829f665d7a91f06e3731559"
+    },
+    "vdw/r3_N70_le20_t6_4_5_6.drup": {
+      "bytes": 3605786,
+      "sha256": "cf6496201e33a394524b49186f9cc6e8c0251f5f8f74fd04e4590dfef9141a2f"
+    },
+    "vdw/r3_N70_le20_t6_4_6_5.drup": {
+      "bytes": 3098878,
+      "sha256": "587aeec4edb05504da7498c0e233d78ae2bf0379459730060e489e6a97223192"
+    },
+    "vdw/r3_N70_le20_t6_4_7_4.drup": {
+      "bytes": 763599,
+      "sha256": "6977bf008681d7801a71910259e884c2e990a7ce9da2054c9ff0b0070c13a533"
+    },
+    "vdw/r3_N70_le20_t6_4_8_3.drup": {
+      "bytes": 27971,
+      "sha256": "f978905521c7bdbc25feebed09b51fc4d93768483aaafaa4571457b09431f0b2"
+    },
+    "vdw/r3_N70_le20_t7_3_3_8.drup": {
+      "bytes": 33066,
+      "sha256": "3ddd8a63b925dc756d005790d663a8accf22d95d4a81149c8751536ad22ed3f3"
+    },
+    "vdw/r3_N70_le20_t7_3_4_7.drup": {
+      "bytes": 789709,
+      "sha256": "f2d1287110750c5d756113773bcfbcc064e85ce31c392477146d7197fc55d6c8"
+    },
+    "vdw/r3_N70_le20_t7_3_5_6.drup": {
+      "bytes": 3093803,
+      "sha256": "c53aa6329217f675640c79a5ffb8994658884bdd98014f160bdfa7bd34487580"
+    },
+    "vdw/r3_N70_le20_t7_3_6_5.drup": {
+      "bytes": 2446060,
+      "sha256": "ba3d4e84983e5748b0ba1e413f2c87dc57b1584b77b64b4e7acbab19a4e992b9"
+    },
+    "vdw/r3_N70_le20_t7_3_7_4.drup": {
+      "bytes": 944089,
+      "sha256": "41f33f4c71b88f5fb56756bace8067b84404213c74ea0dbfdfa3a7f9913ea49c"
+    },
+    "vdw/r3_N70_le20_t7_3_8_3.drup": {
+      "bytes": 102983,
+      "sha256": "68cc606b92d24b3e11e38f8bc1bd6f723009737d408ebdf08381367294c4b7be"
+    },
+    "vdw/r3_base_L18_le8.drup": {
+      "bytes": 3210,
+      "sha256": "8999760096bb798e7ed21c29b01ef6bf2f84e60bd2b7fe94eea9ac13107ec112"
+    },
+    "vdw/r3_base_L35_le13.drup": {
+      "bytes": 183368,
+      "sha256": "0ee203a61c79e0b4d39644c9b44ca9d4615e1138241d0ba5cd8d4fe5ac2d4ef8"
+    },
+    "vdw/r3_base_L36_le14.drup": {
+      "bytes": 131984,
+      "sha256": "fb81aa07da65843beeecd45075615ac9f30b838d839a7712d9e5802e2fb29401"
+    },
+    "vdw/zerotv_gad_4AP_0123.drup": {
+      "bytes": 22572,
+      "sha256": "f74061b10d845480f2586add848b0188ea7357d71af46a31d92aea1142282c03"
+    },
+    "vdw/zerotv_gad_G3_013.drup": {
+      "bytes": 5600879,
+      "sha256": "27f18d3e8abfc1da795c23bb44ebee22f1acc1890561d1f7fc7e00ad93cab61a"
+    },
+    "vdw/zerotv_gad_G_0124.drup": {
+      "bytes": 118367,
+      "sha256": "f9a62f593e699048fefdef2affef60e98fe485dba5c16d08dfaf0c75ba997ed9"
+    },
+    "vdw/zerotv_gad_G_0125.drup": {
+      "bytes": 160380,
+      "sha256": "a6d7e16d52539dd0347330ffff938d06c581127f586db28d74601fb75d8c7b12"
+    },
+    "vdw/zerotv_gad_G_0126.drup": {
+      "bytes": 1166974,
+      "sha256": "b24091b0589c526f53dd6cddb1c0e9aefe15ce45c61fabb2bdfd95ac00b184dc"
+    },
+    "vdw/zerotv_gad_G_0127.drup": {
+      "bytes": 3866240,
+      "sha256": "df1920749421585afb7644ed7f70b48908684a71e4ac74502330bfe9b9612e07"
+    },
+    "vdw/zerotv_gad_G_0128_cube_0.drup": {
+      "bytes": 69935,
+      "sha256": "bbb3f827e1b761819a9d725593fdcf0b38ab1ce32ab2ff1e3764ce3e3e20b991"
+    },
+    "vdw/zerotv_gad_G_0128_cube_1.drup": {
+      "bytes": 69702,
+      "sha256": "88b6c4c393c2ad96b27f1bdb7355f597dc0ef7ee60f6cf7cc861e35929b505d9"
+    },
+    "vdw/zerotv_gad_G_0128_cube_10.drup": {
+      "bytes": 25364,
+      "sha256": "773d1c1389878678f4f0b39c5c084a1776530eb69f9c2949a793ffdbcaffd32b"
+    },
+    "vdw/zerotv_gad_G_0128_cube_100.drup": {
+      "bytes": 197889,
+      "sha256": "6e1c9875d31026f3b770ad3917c474b539b35bb108bede3235339f7f4a33bd72"
+    },
+    "vdw/zerotv_gad_G_0128_cube_101.drup": {
+      "bytes": 265066,
+      "sha256": "2b8f17b9af7a5be6447285520b1c6ce461778d74e35d0fb1d5e313806d34b5f2"
+    },
+    "vdw/zerotv_gad_G_0128_cube_102.drup": {
+      "bytes": 69631,
+      "sha256": "3d222455f417669a5a357afccab94fe1b68873cf1fd3738bdeb71be9d0d8c370"
+    },
+    "vdw/zerotv_gad_G_0128_cube_103.drup": {
+      "bytes": 155470,
+      "sha256": "7cf642e74b8d6a45071599b5eb04c39667758186989b8dc60a3a3eed9316cad2"
+    },
+    "vdw/zerotv_gad_G_0128_cube_104.drup": {
+      "bytes": 319013,
+      "sha256": "362ae6fa5a6d2dda31771494e165537c28bf8178281e5805d8a77fd05899c942"
+    },
+    "vdw/zerotv_gad_G_0128_cube_105.drup": {
+      "bytes": 89322,
+      "sha256": "d9090b2c8466389150f6814d75d2a0d85ac8690108a50edcfe2ced02579c892f"
+    },
+    "vdw/zerotv_gad_G_0128_cube_106.drup": {
+      "bytes": 93180,
+      "sha256": "2947e192fd4ca2ba926c186a699da5c39f3763713ab648dcd9645c4e268f6dbd"
+    },
+    "vdw/zerotv_gad_G_0128_cube_107.drup": {
+      "bytes": 194251,
+      "sha256": "e42926bac5a5012dddd6c9ee8a9312e916a85e7fe1565c435af72ad003a952dc"
+    },
+    "vdw/zerotv_gad_G_0128_cube_108.drup": {
+      "bytes": 94529,
+      "sha256": "02277bc18237bec672e3511f2569f1062099484191808af4d2c716ed6960b7f6"
+    },
+    "vdw/zerotv_gad_G_0128_cube_109.drup": {
+      "bytes": 69673,
+      "sha256": "13ad1d805b163257c11ef2042e8897d0918ae2ba12e828eb1efeaf83f29d602f"
+    },
+    "vdw/zerotv_gad_G_0128_cube_11.drup": {
+      "bytes": 89351,
+      "sha256": "e75c0d30f33d59b46852ac3cbf91abe52251f577b802748236405ebac12106df"
+    },
+    "vdw/zerotv_gad_G_0128_cube_110.drup": {
+      "bytes": 69766,
+      "sha256": "ae07663f723663b2c90aab159f4ebf3511fd0d2c8c9f7c8dda41fefc49e71b67"
+    },
+    "vdw/zerotv_gad_G_0128_cube_111.drup": {
+      "bytes": 144870,
+      "sha256": "63a9f189506de2ed1610160da810c0f38c1ea398a16939cc638cb8fb4142aa64"
+    },
+    "vdw/zerotv_gad_G_0128_cube_112.drup": {
+      "bytes": 152135,
+      "sha256": "424f0fa4040157c997effb6030448cd6e33aefef6aac8b26a0b06fab4a4820bf"
+    },
+    "vdw/zerotv_gad_G_0128_cube_113.drup": {
+      "bytes": 178485,
+      "sha256": "61ee4fea2685ec08b77d08a5f2f81adc1af27ace11490940d111b28297df47d5"
+    },
+    "vdw/zerotv_gad_G_0128_cube_114.drup": {
+      "bytes": 95015,
+      "sha256": "31edfdcee055324f2de074fa601e159317c8d6d7a135b5e7fe5b133af4d9ac06"
+    },
+    "vdw/zerotv_gad_G_0128_cube_115.drup": {
+      "bytes": 91845,
+      "sha256": "84580ccf17ed8da673139317e1426b3f4e857e3a112ffbf221406a0d8c51e43d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_116.drup": {
+      "bytes": 25116,
+      "sha256": "5c122f651a9ff2e8c1b4a3f07c2232a5ce6e8a439cd7b539afc568fcc8929120"
+    },
+    "vdw/zerotv_gad_G_0128_cube_117.drup": {
+      "bytes": 56924,
+      "sha256": "2b58b9bbec5fc9133e4643e623f59f480bb20b3ff6034f01da9c74e4ce83c47b"
+    },
+    "vdw/zerotv_gad_G_0128_cube_118.drup": {
+      "bytes": 81368,
+      "sha256": "0a339ba25e1be0e9b217c6de4f661bcc093ef1b13a6667ea09b71b258fed026f"
+    },
+    "vdw/zerotv_gad_G_0128_cube_119.drup": {
+      "bytes": 69965,
+      "sha256": "8e253876b16328f1dd632645e375e7101614314725fae729191ae9f41b31c6ce"
+    },
+    "vdw/zerotv_gad_G_0128_cube_12.drup": {
+      "bytes": 105752,
+      "sha256": "ff7c0f73eaa1a82e437a5513b16b0bc23bfb430cf21d5f565ea6a9c69867d0b6"
+    },
+    "vdw/zerotv_gad_G_0128_cube_120.drup": {
+      "bytes": 51073,
+      "sha256": "9c3b84d432235714275f92e5e4557d0b10032d011b10d25a1839c895c4a3d8de"
+    },
+    "vdw/zerotv_gad_G_0128_cube_121.drup": {
+      "bytes": 69601,
+      "sha256": "222cc12c9a24951b9765fd99d5519896b41bd286d24d48f69c817885f579bbad"
+    },
+    "vdw/zerotv_gad_G_0128_cube_122.drup": {
+      "bytes": 69593,
+      "sha256": "56431b1f2f59951ae6089179d4f6ab9ebee0b1f39021b003dfdebe791ebe2b01"
+    },
+    "vdw/zerotv_gad_G_0128_cube_123.drup": {
+      "bytes": 69723,
+      "sha256": "536ee52460461cee40bfebca59042b945cfe40dc19b7fb1e3b303e168eada2ac"
+    },
+    "vdw/zerotv_gad_G_0128_cube_124.drup": {
+      "bytes": 69951,
+      "sha256": "b85ad605214f70f354b49809c176902e8d64695a0b13c5efcc6aa96807664340"
+    },
+    "vdw/zerotv_gad_G_0128_cube_13.drup": {
+      "bytes": 436470,
+      "sha256": "794392e0fc9e32dcbdc8a4d3153194a362061f858417b28c2b96ad2e0c0f9c7e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_14.drup": {
+      "bytes": 280328,
+      "sha256": "540bacabc3d35c1dea039b300eda24fce34b92ad226d02ea7c62a4d97a6133e4"
+    },
+    "vdw/zerotv_gad_G_0128_cube_15.drup": {
+      "bytes": 287850,
+      "sha256": "a6d17ef2512df7cdd857ee39d130e92ed7b2d219dfd3965715692d3ffffab117"
+    },
+    "vdw/zerotv_gad_G_0128_cube_16.drup": {
+      "bytes": 69758,
+      "sha256": "6e762cde99ff1129263bc388b065d20116e6cf4e171b98782cf786f6a730cc3d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_17.drup": {
+      "bytes": 69677,
+      "sha256": "331dce2556c7bcd61316271946b1343df423c6360a3ee45b4e11463c29110b12"
+    },
+    "vdw/zerotv_gad_G_0128_cube_18.drup": {
+      "bytes": 102869,
+      "sha256": "ffab9d3a09f4c276b5e482eff07cf42605bc16829fae91576568a871b19ecf0f"
+    },
+    "vdw/zerotv_gad_G_0128_cube_19.drup": {
+      "bytes": 78373,
+      "sha256": "28a60c263c83453d3fe48597e131eb41bdefb0b6e90d152eea3b739e7c6fa022"
+    },
+    "vdw/zerotv_gad_G_0128_cube_2.drup": {
+      "bytes": 69572,
+      "sha256": "3bf362568ad5001938f3dbe8271cc7393e797abe5e0eee9410cec50a4970e228"
+    },
+    "vdw/zerotv_gad_G_0128_cube_20.drup": {
+      "bytes": 104386,
+      "sha256": "7248c5c96c99a5b3d22987e77049d46eef4f1f0ac077e8f42053b2f9c0296ddc"
+    },
+    "vdw/zerotv_gad_G_0128_cube_21.drup": {
+      "bytes": 85718,
+      "sha256": "e310fc2d4176cfc6803011a39023b8d73849dced14b832e1c888ac25a76d865e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_22.drup": {
+      "bytes": 378430,
+      "sha256": "8da1f31273573219c3fcdf1a8fa259aeb83046d21825a0e260375214fa4e9c0d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_23.drup": {
+      "bytes": 94733,
+      "sha256": "4289bc0265ad27e76d25be54f2c709de4c56f632719150944c23414578b1dfdc"
+    },
+    "vdw/zerotv_gad_G_0128_cube_24.drup": {
+      "bytes": 69637,
+      "sha256": "d7154b4b6ac1b576eae001f0c6be78997bbe70c6ef73be5cce12b0c537afd65e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_25.drup": {
+      "bytes": 144489,
+      "sha256": "6466dbbac9419b4ed770ca994ef8a7934a7985b66910a072ca3259b8dad702c1"
+    },
+    "vdw/zerotv_gad_G_0128_cube_26.drup": {
+      "bytes": 161375,
+      "sha256": "8055c4b367a199ce041d4192bdd10a111439d04c3e75c79eca923645c10c3f1b"
+    },
+    "vdw/zerotv_gad_G_0128_cube_27.drup": {
+      "bytes": 339373,
+      "sha256": "9900caaeff6bb420281ff210b2b933150eae5cb6e6d9f9297d4a34511cdc5a20"
+    },
+    "vdw/zerotv_gad_G_0128_cube_28.drup": {
+      "bytes": 245950,
+      "sha256": "2227e3bfe557345fb3faf9a8ae84b3841ca13a76370d434d37381436a4a57d34"
+    },
+    "vdw/zerotv_gad_G_0128_cube_29.drup": {
+      "bytes": 322050,
+      "sha256": "bf3471cc85a5045e08eba85147b2afb53b1d3a1c3b87095cf895587b32fade91"
+    },
+    "vdw/zerotv_gad_G_0128_cube_3.drup": {
+      "bytes": 69586,
+      "sha256": "771099af45f3c222f29340c914b6060d5c9cfd23d4e36cb58a4fbc7fc4db19c6"
+    },
+    "vdw/zerotv_gad_G_0128_cube_30.drup": {
+      "bytes": 677512,
+      "sha256": "4a49ac4b86d507aa1935d1cb90ac8b2ee0e7a4536dcd0181d39d6aded3e9e585"
+    },
+    "vdw/zerotv_gad_G_0128_cube_31.drup": {
+      "bytes": 107432,
+      "sha256": "5d0eeab2b2cc95364077c2a902381f6e8ddf12942d29f7de09edaa59730f3a8c"
+    },
+    "vdw/zerotv_gad_G_0128_cube_32.drup": {
+      "bytes": 21550,
+      "sha256": "28e3ff7cd1cb2e9b7796e87315e4c027f81859d3c914c31b43ff6bc878ff16c1"
+    },
+    "vdw/zerotv_gad_G_0128_cube_33.drup": {
+      "bytes": 88939,
+      "sha256": "0ea0181333f4ff90b8c22e7a85d98cc976c16ed55ec27e10f576d613942a3c27"
+    },
+    "vdw/zerotv_gad_G_0128_cube_34.drup": {
+      "bytes": 45748,
+      "sha256": "dcbf9ed731354229d96fc590b53658f1c0dd60f71265dad36320807dd416468a"
+    },
+    "vdw/zerotv_gad_G_0128_cube_35.drup": {
+      "bytes": 84032,
+      "sha256": "846330b5352317c0c11512c9dd9590afc3ef4d161da3c4f397e059f4ee3febec"
+    },
+    "vdw/zerotv_gad_G_0128_cube_36.drup": {
+      "bytes": 169386,
+      "sha256": "fb6a986fbb544ca0e84ac4d112adc18c7325b46f3973ad483675a9739ef101e8"
+    },
+    "vdw/zerotv_gad_G_0128_cube_37.drup": {
+      "bytes": 215117,
+      "sha256": "3fc82b8ade389d081ab253e5e87929e25bd97984bcc4484e4701f6bcd8b68c2a"
+    },
+    "vdw/zerotv_gad_G_0128_cube_38.drup": {
+      "bytes": 224807,
+      "sha256": "9728c96fd616e2bbe82153aa28e54fbb1d1cdbd821cf6bfff58955497a0f563d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_39.drup": {
+      "bytes": 63933,
+      "sha256": "b7f50fbe46ab3fd9aeb8422c8f688ac87766b7816207e40dcc7eb41921af15bc"
+    },
+    "vdw/zerotv_gad_G_0128_cube_4.drup": {
+      "bytes": 93316,
+      "sha256": "f840addd863872e92251ffa36b99c3a51cdf1f4d446e9d46ac23ff069aabb5c1"
+    },
+    "vdw/zerotv_gad_G_0128_cube_40.drup": {
+      "bytes": 26855,
+      "sha256": "d599cbbafafd8d87d6dc429c1ea2e544495f87644c59759211de710b275e9830"
+    },
+    "vdw/zerotv_gad_G_0128_cube_41.drup": {
+      "bytes": 240258,
+      "sha256": "cc5766a62edac2706805c4fde474e3d6616af9221d5c0762a32c0e9f0e7190de"
+    },
+    "vdw/zerotv_gad_G_0128_cube_42.drup": {
+      "bytes": 28020,
+      "sha256": "a08656ad1435749b804d87291f426469804fdb0ec05bb65facd341192427affe"
+    },
+    "vdw/zerotv_gad_G_0128_cube_43.drup": {
+      "bytes": 220617,
+      "sha256": "12cc3374dc3eef4e884a4692a9399bc45d7a877ccef9f90ed22b7b82680cf4b7"
+    },
+    "vdw/zerotv_gad_G_0128_cube_44.drup": {
+      "bytes": 179901,
+      "sha256": "c979ff84693e06090a495691037540a43e719bfe6aaac6d2b3529b9dbd615b25"
+    },
+    "vdw/zerotv_gad_G_0128_cube_45.drup": {
+      "bytes": 593940,
+      "sha256": "d857c47833cea12002baed50df27cda04dbce46057e75953da20fcef837c24e3"
+    },
+    "vdw/zerotv_gad_G_0128_cube_46.drup": {
+      "bytes": 92415,
+      "sha256": "ce6a0dfa0c5e8a64b1f837a1a46f91849325bbf47d2c6abeb3c47d8614276403"
+    },
+    "vdw/zerotv_gad_G_0128_cube_47.drup": {
+      "bytes": 99613,
+      "sha256": "6fce90d8294c712e23941f8902032e56a7d9615daeae4044ffe46953429447ec"
+    },
+    "vdw/zerotv_gad_G_0128_cube_48.drup": {
+      "bytes": 57138,
+      "sha256": "ba023e252a1ea1e698e8afb5b79a1eeedd908c717e8048ef015ca8356b89bb46"
+    },
+    "vdw/zerotv_gad_G_0128_cube_49.drup": {
+      "bytes": 357030,
+      "sha256": "e7af37a610b0aa407c0feca3b971bc916b7e440496516bfc22a367e35adc7c8d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_5.drup": {
+      "bytes": 120788,
+      "sha256": "83416a8d91a1963a56f4931059c1b56eb3a37086a8d26c162d928f8de3f8483e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_50.drup": {
+      "bytes": 183806,
+      "sha256": "72eab26746ef1ab15f5dd4f70435fa5fb37a37ab4cf215e6bf4ffa3d2fdbc523"
+    },
+    "vdw/zerotv_gad_G_0128_cube_51.drup": {
+      "bytes": 277366,
+      "sha256": "8347a10e48d28714b90a23b33bea28ab09bc4236b87c01559847c95c0e1d27c7"
+    },
+    "vdw/zerotv_gad_G_0128_cube_52.drup": {
+      "bytes": 607402,
+      "sha256": "b01aea63f20c39a7ad05b7fb50f6f3055d79d50979ba8da53bf3f95d3ee24e9c"
+    },
+    "vdw/zerotv_gad_G_0128_cube_53.drup": {
+      "bytes": 508058,
+      "sha256": "333a1d0a7233cd8d9bcb25826a4d963bc26b3c725e29eaa010e90ae1ff5a21a1"
+    },
+    "vdw/zerotv_gad_G_0128_cube_54.drup": {
+      "bytes": 328598,
+      "sha256": "02bffa205474fa15a2c531473e17954e44985951af2d63949909ca9fe359be92"
+    },
+    "vdw/zerotv_gad_G_0128_cube_55.drup": {
+      "bytes": 100211,
+      "sha256": "d5f442f8151f9f20c655d1d253af9ccb7dc8536a6e659bb4d61704664ea69fe4"
+    },
+    "vdw/zerotv_gad_G_0128_cube_56.drup": {
+      "bytes": 86513,
+      "sha256": "bb207c7ce6f86094e3a8d8e63462696a74ac86f747a52d7160e417b559397752"
+    },
+    "vdw/zerotv_gad_G_0128_cube_57.drup": {
+      "bytes": 390934,
+      "sha256": "2f6c4996fcafa7dd33d68b3417475d5bae13a6516fc6b49974c372abcc7d8a3d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_58.drup": {
+      "bytes": 107400,
+      "sha256": "60745616c5ad59a30a4a33c1b96b1d89e6644943c05540b5129ff7d74f12c35a"
+    },
+    "vdw/zerotv_gad_G_0128_cube_59.drup": {
+      "bytes": 105735,
+      "sha256": "9590c7a92c003c85ce239d243f6ea94ca8afbc36cfd81f11f2df873ab3f42733"
+    },
+    "vdw/zerotv_gad_G_0128_cube_6.drup": {
+      "bytes": 115241,
+      "sha256": "323c5ead009580610be7229c892b4d6e643e2f479f641379ad905e8f1a9f0133"
+    },
+    "vdw/zerotv_gad_G_0128_cube_60.drup": {
+      "bytes": 250145,
+      "sha256": "ed0858bae1e14114e019de00b7bc417f33af13e2335f6f68725b19eff83f694c"
+    },
+    "vdw/zerotv_gad_G_0128_cube_61.drup": {
+      "bytes": 166142,
+      "sha256": "457e17332799f11dcfcffc9b13a6c962f1b046b40e47faab1df2302e4fb71274"
+    },
+    "vdw/zerotv_gad_G_0128_cube_62.drup": {
+      "bytes": 81908,
+      "sha256": "d1e45da551fca2f19d77954863b4e5f7fa93cb96a978f94f007b9bb3a75ef1da"
+    },
+    "vdw/zerotv_gad_G_0128_cube_63.drup": {
+      "bytes": 24727,
+      "sha256": "b2df0e80adac7760456dffefc50560b4f28fe7d761fea5a9480560d07eb14d04"
+    },
+    "vdw/zerotv_gad_G_0128_cube_64.drup": {
+      "bytes": 101677,
+      "sha256": "3374b1ae6ef5b039a4cb9412024ba8e949cbc8519b4c27aee940ea15fb9f6d14"
+    },
+    "vdw/zerotv_gad_G_0128_cube_65.drup": {
+      "bytes": 172113,
+      "sha256": "36cda528aebe4aebb8aeb5320031766ab4855f351d2b5b952d7ea89d57158fa5"
+    },
+    "vdw/zerotv_gad_G_0128_cube_66.drup": {
+      "bytes": 264116,
+      "sha256": "ee0cdd4fd0ebd4f95b4652d72e35ee7ca319e105e7bf25217b2f741fbf9a37f9"
+    },
+    "vdw/zerotv_gad_G_0128_cube_67.drup": {
+      "bytes": 101825,
+      "sha256": "bc48c546f6912efec83de02d84088a86a507a90d2e167e4d5898f08bb37cdb6d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_68.drup": {
+      "bytes": 107359,
+      "sha256": "3cd2a673d5905af0108e16d8ae92c2be4f04fd8698de77ff36e0edb26ef15a58"
+    },
+    "vdw/zerotv_gad_G_0128_cube_69.drup": {
+      "bytes": 195550,
+      "sha256": "c10d7f02b1f154b1fe829728c7b11cba618fe2c35e59f3f973f9050e72b2ccec"
+    },
+    "vdw/zerotv_gad_G_0128_cube_7.drup": {
+      "bytes": 98921,
+      "sha256": "256c6c4a03b3c2b9f2b9de56dd89ecef8c3ecc3706aa8e8857c390cf76c89198"
+    },
+    "vdw/zerotv_gad_G_0128_cube_70.drup": {
+      "bytes": 82259,
+      "sha256": "ef2a943b35e424feb418a808048bf1028db1fea23c083471cad37d760b72334e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_71.drup": {
+      "bytes": 105863,
+      "sha256": "d7117a4e353dabd10c28d4c79a07406cfed24a294725372e170bd5d4ffe73a1c"
+    },
+    "vdw/zerotv_gad_G_0128_cube_72.drup": {
+      "bytes": 386794,
+      "sha256": "b782f1ea643c95281647f303b55cb19610a13711e2503fc28f82f9856b7df4dd"
+    },
+    "vdw/zerotv_gad_G_0128_cube_73.drup": {
+      "bytes": 417396,
+      "sha256": "776e84ab579182843d6746941befb0e62c8092c1cc0981b8d8b25420ba988b3a"
+    },
+    "vdw/zerotv_gad_G_0128_cube_74.drup": {
+      "bytes": 675158,
+      "sha256": "c1889d8bb09a1c2093080391a4cbb830ce287b11e90e65a55fbd4d50d817864b"
+    },
+    "vdw/zerotv_gad_G_0128_cube_75.drup": {
+      "bytes": 440351,
+      "sha256": "50d7cb86ee26f30c13bac42cc003e8339d914585e71c349994eb4ebcb706eabb"
+    },
+    "vdw/zerotv_gad_G_0128_cube_76.drup": {
+      "bytes": 252989,
+      "sha256": "603df72565f9e926ef4fe399efcfdfb84d8ed779235047c3c52a2a773ede3e2e"
+    },
+    "vdw/zerotv_gad_G_0128_cube_77.drup": {
+      "bytes": 263210,
+      "sha256": "8f8dc467b2a998f9cd23ff2b78d294a903ba0e8617552f417b26110618c19c15"
+    },
+    "vdw/zerotv_gad_G_0128_cube_78.drup": {
+      "bytes": 74793,
+      "sha256": "dff77767ff886254d17480e8a1d124ba3cc0d1ae55b2e99891afdf3c653e5003"
+    },
+    "vdw/zerotv_gad_G_0128_cube_79.drup": {
+      "bytes": 64800,
+      "sha256": "71d333283caff8f8bc2450ac015ece392075242a01f629482c10f0e46e6f3ca2"
+    },
+    "vdw/zerotv_gad_G_0128_cube_8.drup": {
+      "bytes": 69630,
+      "sha256": "69344d4e95c63710de00836ef0de09c25d3b8a0142e2e5486adddaac0a2e3635"
+    },
+    "vdw/zerotv_gad_G_0128_cube_80.drup": {
+      "bytes": 48751,
+      "sha256": "958f5b1d21f02f3cdee7a03fe9b3830f7deb4c8a64fbbf4d3a26735c48564f09"
+    },
+    "vdw/zerotv_gad_G_0128_cube_81.drup": {
+      "bytes": 146818,
+      "sha256": "6fb6b253a23b073b6574c5f763ac8bb462febf2362c383497b7736608f3f7ae5"
+    },
+    "vdw/zerotv_gad_G_0128_cube_82.drup": {
+      "bytes": 99396,
+      "sha256": "21befd02afafb90c0b169e0c3ffd0e21300cda65628594002bab047073f3ac2d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_83.drup": {
+      "bytes": 99404,
+      "sha256": "759d5e95e962e0603deda56e3f0bae824c671b911477dcc966cc1e1da779d46d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_84.drup": {
+      "bytes": 25413,
+      "sha256": "8b2a6434bec95f68f448d98932b7820185b1be3d542666c257ae6f0962581063"
+    },
+    "vdw/zerotv_gad_G_0128_cube_85.drup": {
+      "bytes": 156683,
+      "sha256": "6f03849d3fb3e05615f30e28391be96c3ad50d8132b0e886c68070fdb578905d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_86.drup": {
+      "bytes": 75403,
+      "sha256": "4672ff17678f26bdef5d6025fd4bda829a8c2b66f5ff61d94287be0c39c667d5"
+    },
+    "vdw/zerotv_gad_G_0128_cube_87.drup": {
+      "bytes": 54862,
+      "sha256": "9c8aeea5485dd7d8cec32061061e96c64078b0b21550810456c0c1f547d3bb29"
+    },
+    "vdw/zerotv_gad_G_0128_cube_88.drup": {
+      "bytes": 121628,
+      "sha256": "663069e373c4d9e50e53b5bd7c723c6d85c488e2f47b7cc855542b426c25c2aa"
+    },
+    "vdw/zerotv_gad_G_0128_cube_89.drup": {
+      "bytes": 93413,
+      "sha256": "dd51cea7b3f5d18e110936b78da68b539fd4b5d495ebec11ad564eabe6b4412a"
+    },
+    "vdw/zerotv_gad_G_0128_cube_9.drup": {
+      "bytes": 113899,
+      "sha256": "c797bbe8e1e2488669b2e7da7d6fcf719f8c1e97dae75cf92f2e1a89728e91c1"
+    },
+    "vdw/zerotv_gad_G_0128_cube_90.drup": {
+      "bytes": 101070,
+      "sha256": "80116ff7a3580af48655f8baf4ae08c6bf1d46dfb96fb4e09951a0818be49907"
+    },
+    "vdw/zerotv_gad_G_0128_cube_91.drup": {
+      "bytes": 119386,
+      "sha256": "5f1da1e842989aaf10eacd0fbee52f198470fe715757dd61410f3b0f7411a9c2"
+    },
+    "vdw/zerotv_gad_G_0128_cube_92.drup": {
+      "bytes": 57824,
+      "sha256": "d2b4f43330942729f19512ce420ace80bc196648a8b0fc5cad4d3cea3f8f62d5"
+    },
+    "vdw/zerotv_gad_G_0128_cube_93.drup": {
+      "bytes": 173826,
+      "sha256": "33e293ac9e9baf06234dafc922cf5af2f8f699ac7b6274f57a16e5c23dba4670"
+    },
+    "vdw/zerotv_gad_G_0128_cube_94.drup": {
+      "bytes": 65800,
+      "sha256": "5f65bcb532aac3235693cd92fdeb11881795631749f81dded4ac80a4e904f890"
+    },
+    "vdw/zerotv_gad_G_0128_cube_95.drup": {
+      "bytes": 110200,
+      "sha256": "4a5ebc1e03ac7835813a56763bb76ae0fea3f5afd20867f3538a71f2ff0889b0"
+    },
+    "vdw/zerotv_gad_G_0128_cube_96.drup": {
+      "bytes": 762401,
+      "sha256": "ad1af43f5cd24a4e7b65cf1490381d7eabef2a88e426287690505aceae7c4add"
+    },
+    "vdw/zerotv_gad_G_0128_cube_97.drup": {
+      "bytes": 300333,
+      "sha256": "04f9f80609ddd7e138ccfe52a7510cbd2c20632725aaac6806661c9f48952d0d"
+    },
+    "vdw/zerotv_gad_G_0128_cube_98.drup": {
+      "bytes": 245684,
+      "sha256": "dbd09d1a2aa88229e5ee98f1b3166a90640889ed7aaccc146b7c3b622b5c7d1f"
+    },
+    "vdw/zerotv_gad_G_0128_cube_99.drup": {
+      "bytes": 481703,
+      "sha256": "68bf07bc808b69c75943fd190f98d909f5f398e7e2c27534adcc022bfda46a54"
+    },
+    "vdw/zerotv_gad_G_0134.drup": {
+      "bytes": 114585,
+      "sha256": "930bd445068b09e14a7715a45ce77067fdca0c74504ed8b70740a11ef606448f"
+    },
+    "vdw/zerotv_gad_G_0137.drup": {
+      "bytes": 3268413,
+      "sha256": "2617a6a080aed00bee0468ffdebd4e6c978376740672c4fd325824caa468d8cf"
+    },
+    "vdw/zerotv_gad_G_0145.drup": {
+      "bytes": 212606,
+      "sha256": "f520a8d1840ad26f10e4d869006b9b0e857c9efa780ff05c87783fb59b781476"
+    },
+    "vdw/zerotv_gad_G_0156.drup": {
+      "bytes": 1749864,
+      "sha256": "6d0802557dda351a936cca4f54a40d6f6219f03463570ef64a73d9862b0be3ed"
+    },
+    "vdw/zerotv_gad_W33_potts.drup": {
+      "bytes": 828221,
+      "sha256": "bfee4d59fc7dd42b74321d5acbe7e680b7f8925f8c9f596903e78c2c97a4890b"
     }
   }
 }
