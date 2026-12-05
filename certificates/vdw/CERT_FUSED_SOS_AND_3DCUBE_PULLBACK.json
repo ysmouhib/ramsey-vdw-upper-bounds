@@ -6720,9 +6720,9 @@
       "previous_round1_universal": 464
     },
     "cube_grid_corner_CR_grid_4_2": {
-      "source_simplex_theorem": "HJ_sym(4, 2) <= 37 (arXiv:2612.00469 / hj-vdw-reproducibility v2.10.1, 3D S_4-block Zero-TV Cholesky)",
-      "embedding": "Delta_37^(3) = {(x,y,z) >= 0 : x+y+z <= 37} subseteq [0, 37]^3 = [38]^3",
-      "bound": 38,
+      "source_simplex_theorem": "HJ_sym(4, 2) <= 36 (hj-vdw-reproducibility v2.14.0, 3D S_4-block odd-parity Cholesky)",
+      "embedding": "Delta_36^(3) = {(x,y,z) >= 0 : x+y+z <= 36} subseteq [0, 36]^3 = [37]^3",
+      "bound": 37,
       "previous_1d_slice_bound": 49
     },
     "rado_4term_2color_pullbacks": [
@@ -6734,8 +6734,8 @@
           1
         ],
         "c": 3,
-        "hj_sym_4_2": 37,
-        "rado_ub": 112,
+        "hj_sym_4_2": 36,
+        "rado_ub": 109,
         "v111_ub": 145
       },
       {
@@ -6746,8 +6746,8 @@
           2
         ],
         "c": 5,
-        "hj_sym_4_2": 37,
-        "rado_ub": 186,
+        "hj_sym_4_2": 36,
+        "rado_ub": 181,
         "v111_ub": 241
       }
     ],
@@ -6755,9 +6755,9 @@
       {
         "name": "W(3, 3)",
         "r": 3,
-        "hj_sym_3_r": 571,
-        "pullback_ub": 1143,
-        "note": "W(3,3) <= 2*HJ_sym(3,3)+1 = 1143 (improved directly to <= 465 by CERT_1D_ZEROTV_CHOLESKY_SDP.json)"
+        "hj_sym_3_r": 376,
+        "pullback_ub": 753,
+        "note": "W(3,3) <= 2*HJ_sym(3,3)+1 = 753 from hj-vdw-reproducibility v2.14.0 (improved directly to <= 465 by CERT_1D_ZEROTV_CHOLESKY_SDP.json)"
       },
       {
         "name": "W(4, 3)",
@@ -6778,8 +6778,8 @@
       {
         "equation": "x + y = 2*z (W(3,3) 1D Zero-TV SDP)",
         "c": 2,
-        "hj_sym_3_3": 571,
-        "simplex_pullback_ub": 1143,
+        "hj_sym_3_3": 376,
+        "simplex_pullback_ub": 753,
         "rado_ub": 465,
         "v111_ub": 176215,
         "source": "CERT_1D_ZEROTV_CHOLESKY_SDP.json (W33_potts)"
@@ -6787,27 +6787,28 @@
       {
         "equation": "x + 2*y = 3*z (G_3({0,1,3}) 1D Zero-TV SDP)",
         "c": 3,
-        "hj_sym_3_3": 571,
-        "simplex_pullback_ub": 1714,
+        "hj_sym_3_3": 376,
+        "simplex_pullback_ub": 1129,
         "rado_ub": 1080,
         "v111_ub": 264322,
         "source": "CERT_1D_ZEROTV_CHOLESKY_SDP.json (G3_013)"
       },
       {
-        "equation": "x + 3*y = 4*z (Simplex Pullback 4*571+1)",
+        "equation": "x + 3*y = 4*z (Simplex Pullback 4*376+1)",
         "c": 4,
-        "hj_sym_3_3": 571,
-        "rado_ub": 2285,
+        "hj_sym_3_3": 376,
+        "rado_ub": 1505,
         "v111_ub": 352429,
-        "source": "Simplex pullback from HJ_sym(3,3) <= 571"
+        "source": "Simplex pullback from HJ_sym(3,3) <= 376 (hj-vdw-reproducibility v2.14.0)"
       },
       {
-        "equation": "2*x + 3*y = 5*z (Simplex Pullback 5*571+1; exact G_3({0,2,5})=77 in vdw-exact-research v1.1.0)",
+        "equation": "2*x + 3*y = 5*z (Simplex Pullback 5*376+1; exact G_3({0,2,5})=77 in vdw-exact-research v1.1.0)",
         "c": 5,
-        "hj_sym_3_3": 571,
-        "rado_ub": 2856,
+        "hj_sym_3_3": 376,
+        "simplex_pullback_ub": 1881,
+        "rado_ub": 1881,
         "v111_ub": 440536,
-        "source": "Simplex pullback from HJ_sym(3,3) <= 571 (exact G_3({0,2,5})=77 in vdw-exact-research)"
+        "source": "Simplex pullback from HJ_sym(3,3) <= 376 (hj-vdw-reproducibility v2.14.0; exact G_3({0,2,5})=77 in vdw-exact-research)"
       }
     ]
   }

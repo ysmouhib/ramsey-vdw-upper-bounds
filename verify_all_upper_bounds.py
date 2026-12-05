@@ -2811,7 +2811,7 @@ def verify_fused_sos_and_3dcube_pullback(
     pb = c["simplex_to_cube_and_rado_pullbacks"]
     pb_checks = 0
     assert int(pb["universal_3color_kappa_gal_ub"]["universal_bound"]) == 137
-    assert int(pb["cube_grid_corner_CR_grid_4_2"]["bound"]) == 37 + 1
+    assert int(pb["cube_grid_corner_CR_grid_4_2"]["bound"]) == 36 + 1
     pb_checks += 2
     for r4 in pb["rado_4term_2color_pullbacks"]:
         assert sum(int(w) for w in r4["weights"]) == int(r4["c"])

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ysmouhib/ramsey-vdw-upper-bounds/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/ramsey-vdw-upper-bounds/actions/workflows/ci.yml)
 [![Verification](https://img.shields.io/badge/verifier-Python%203.11%2B%20stdlib%20only-brightgreen)](verify_all_upper_bounds.py)
-[![Certificates](https://img.shields.io/badge/certificates-143%20SHA--256%20verified-blue)](certificates/manifest.json)
+[![Certificates](https://img.shields.io/badge/certificates-272%20SHA--256%20verified-blue)](certificates/manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Zero-float machine-checkable upper-bound certificates for **multicolour classical Ramsey numbers**, **one-sided & two-sided Potts/Gallai pullbacks and Rado thresholds**, **1D Banded Zero-TV Cholesky–Gershgorin SDPs**, and **off-diagonal Van der Waerden disjoint packing**—verifiable end-to-end using **only the Python standard library**.
@@ -17,7 +17,7 @@ Verification requires **no** third-party libraries (`numpy`, `pysat`, and solver
 git clone https://github.com/ysmouhib/ramsey-vdw-upper-bounds.git
 cd ramsey-vdw-upper-bounds
 
-# Verify all 143 certificate files (Farkas dual trees, rational Cholesky-Gershgorin SDPs, 2WL DRUP proofs, SAT witnesses)
+# Verify all 272 certificate files (Farkas dual trees, rational Cholesky-Gershgorin SDPs, 2WL DRUP proofs, SAT witnesses)
 python verify_all_upper_bounds.py
 
 # Optional subset modes (also bundled inside Paper A / Paper B anc/ directories):
@@ -72,10 +72,10 @@ Under the hypothetical sensitivity case $R_4(3)\le 60$: $R_5(3)\le \mathbf{297}$
 ### 2. Pair-Correlation Dichotomy, Pullbacks & Two-Sided Potts (`CERT_TWOSIDED_POTTS_SOS.json`, `CERT_RADO_GALLAI_FRAMES.json`)
 
 - **Pair-Correlation Polynomial Dichotomy:** $(k-1)((r-1)k - 2r) \le 0 \iff k \le 2 + \frac{2}{r-1}$, isolating Ising $(4,2)$ (`+6` vs `{-2,0}`) and Potts $(3,3)$ (`+6` vs `{-3,0}`) as the exact zero-sum boundary pairs.
-- **One-Sided Pullbacks & 11 Sound Fused Cepstral SOS Certificates (`CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json`):** `kappa_gal(S,3) <= 137`, `CR_grid(4,2) <= 38`, 4-term Rado pullbacks `112, 186`, frame pullbacks ($W(3,3)\le 1{,}143$, $W(4,3)\le 43{,}970{,}745$, $W(5,3)\le 6{,}480{,}307{,}420{,}528{,}375{,}041$), plus `11` sound fused dyadic-slack Fejér–Riesz rational SOS bounds (`W33_012` $\kappa_{\mathrm{gal}}\le 39$ and `10` `G2_*` patterns $\kappa_{\mathrm{gal}}\le 15..18$, with standalone 2WL DRUP proofs including `G_0127` and 125-cube `G_0128`; unsound `G3_013 [m=24, bf=6]` and `G3_014 [m=28, bf=5]` excluded after CaDiCaL audit), alongside `arXiv:2612.00469` pullbacks $G_3(\{0,1,6\})\le 3{,}427$, $G_3(\{0,1,7\})\le 3{,}998$, $G_3(\{0,2,7\})\le 3{,}998$, $G_4(\{0,1,3\})\le 65{,}956{,}117$.
+- **One-Sided Pullbacks & 11 Sound Fused Cepstral SOS Certificates (`CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json`):** From `hj-vdw-reproducibility v2.14.0` ($\mathrm{HJ}_{\mathrm{sym}}(4,2)\le 36$, $\mathrm{HJ}_{\mathrm{sym}}(3,3)\le 376$): `kappa_gal(S,3) <= 137`, `CR_grid(4,2) <= 37`, 4-term Rado pullbacks `109, 181`, 3-term 3-colour Rado pullbacks ($x+3y=4z\le 1{,}505$, $2x+3y=5z\le 1{,}881$), frame pullbacks ($W(3,3)\le 753$ pullback / $\le 465$ direct, $W(4,3)\le 43{,}970{,}745$, $W(5,3)\le 6{,}480{,}307{,}420{,}528{,}375{,}041$), plus `11` sound fused dyadic-slack Fejér–Riesz rational SOS bounds (`W33_012` $\kappa_{\mathrm{gal}}\le 39$ and `10` `G2_*` patterns $\kappa_{\mathrm{gal}}\le 15..18$, with standalone 2WL DRUP proofs including `G_0127` and 125-cube `G_0128`; unsound `G3_013 [m=24, bf=6]` and `G3_014 [m=28, bf=5]` excluded after CaDiCaL audit), alongside one-sided simplex pullbacks $G_3(\{0,1,6\})\le 2{,}257$, $G_3(\{0,1,7\})\le 2{,}633$, $G_3(\{0,2,7\})\le 2{,}633$, $G_4(\{0,1,3\})\le 65{,}956{,}117$.
 - **Two-Sided Potts Simplex $T_m^{(3)\pm}$:** $T_6^{(3)\pm}\ge 2$ (`3,717`-step RUP $\implies \kappa_{\mathrm{sym}}^\pm\le 221, \mathrm{HJ}_{\mathrm{sym}}^\pm\le 345{,}668$) and $T_7^{(3)\pm}\ge 5$ (`64`-leaf $S_3$-canonical cube DRUP, `202,458` steps, rational SOS $D=20 \implies \kappa_{\mathrm{sym}}^\pm(3,3)\le \mathbf{139},\ \mathrm{HJ}_{\mathrm{sym}}^\pm(3,3)\le \mathbf{88{,}107}$).
-- **Restricted-Step ($s\le 139$) vs. Exact Unconstrained Distinct Rado Numbers on $[1..N]$:**
-  `x+y=2z`: $\le 176{,}215$ vs **`27`**; `x+2y=3z`: $\le 264{,}322$ vs **`29`**; `x+3y=4z`: $\le 352{,}429$ vs **`54`**; `2x+3y=5z`: $\le 440{,}536$ vs **`48`**; 2-colour 4-term: `x1+x2+x3=3*x4` $\le 145$ vs **`21`**, `x1+2*x2+2*x3=5*x4` $\le 241$ vs **`14`**.
+- **Simplex-Restricted & Restricted-Step ($s\le 139$) vs. Exact Unconstrained Distinct Rado Numbers on $[1..N]$:**
+  `x+y=2z`: $\le 753$ (two-sided $\le 176{,}215$) vs **`27`**; `x+2y=3z`: $\le 1{,}129$ (two-sided $\le 264{,}322$) vs **`29`**; `x+3y=4z`: $\le 1{,}505$ (two-sided $\le 352{,}429$) vs **`54`**; `2x+3y=5z`: $\le 1{,}881$ (two-sided $\le 440{,}536$) vs **`48`**; 2-colour 4-term: `x1+x2+x3=3*x4` $\le 109$ vs **`21`**, `x1+2*x2+2*x3=5*x4` $\le 181$ vs **`14`**.
 
 ---
 
