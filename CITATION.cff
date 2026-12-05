@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/ysmouhib/ramsey-vdw-upper-bounds"
 version: "1.3.0"
 date-released: "2026-12-05"
+doi: "10.5281/zenodo.24862350"
 license: MIT
 keywords:
   - Ramsey numbers

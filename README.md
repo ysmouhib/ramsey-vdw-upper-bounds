@@ -4,6 +4,7 @@
 [![Verification](https://img.shields.io/badge/verifier-Python%203.11%2B%20stdlib%20only-brightgreen)](verify_all_upper_bounds.py)
 [![Certificates](https://img.shields.io/badge/certificates-272%20SHA--256%20verified-blue)](certificates/manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24862350.svg)](https://doi.org/10.5281/zenodo.24862350)
 
 Zero-float machine-checkable upper-bound certificates for **multicolour classical Ramsey numbers**, **one-sided & two-sided Potts/Gallai pullbacks and Rado thresholds**, **1D Banded Zero-TV Cholesky–Gershgorin SDPs**, and **off-diagonal Van der Waerden disjoint packing**—verifiable end-to-end using **only the Python standard library**.
 
@@ -117,4 +118,4 @@ Under the hypothetical sensitivity case $R_4(3)\le 60$: $R_5(3)\le \mathbf{297}$
 
 ## Citation & License
 
-Released under the [MIT License](LICENSE). Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
+Released under the [MIT License](LICENSE). Permanent Zenodo Concept DOI: [`10.5281/zenodo.24862350`](https://doi.org/10.5281/zenodo.24862350) (`v1.3.0`: [`10.5281/zenodo.24862351`](https://doi.org/10.5281/zenodo.24862351)). Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
