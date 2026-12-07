@@ -117,7 +117,7 @@ theorem w30_w31_witness_valid :
 /-- 5. 3D Simplex-to-Cube Corner Pullback:
     Every 4-point corner `(v1,v2,v3), (v1+s,v2,v3), (v1,v2+s,v3), (v1,v2,v3+s)` of `Delta_N^(3)`
     (`v1 + v2 + v3 + s <= N`, `s >= 1`) lies inside the 3D cube `[0, N]^3` (`= [N + 1]^3`),
-    proving `CR_grid(4, r) <= HJ_sym(4, r) + 1` (in particular `CR_grid(4, 2) <= 37 + 1 = 38`). -/
+    proving `CR_grid(4, r) <= HJ_sym(4, r) + 1` (in particular `CR_grid(4, 2) <= 36 + 1 = 37`). -/
 theorem simplex3d_to_cube_bound (v1 v2 v3 s N : Nat) (hsum : v1 + v2 + v3 + s ≤ N) :
     v1 + s ≤ N ∧ v2 + s ≤ N ∧ v3 + s ≤ N := by
   omega

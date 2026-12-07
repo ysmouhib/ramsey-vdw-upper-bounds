@@ -356,9 +356,9 @@
           6
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=376 (hj-vdw-reproducibility v2.14.0)",
-        "hj_ub": 376,
-        "gallai_ub": 2257
+        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
+        "hj_ub": 332,
+        "gallai_ub": 1993
       },
       {
         "pattern": [
@@ -367,9 +367,9 @@
           7
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=376 (hj-vdw-reproducibility v2.14.0)",
-        "hj_ub": 376,
-        "gallai_ub": 2633
+        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
+        "hj_ub": 332,
+        "gallai_ub": 2325
       },
       {
         "pattern": [
@@ -378,9 +378,9 @@
           7
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=376 (hj-vdw-reproducibility v2.14.0)",
-        "hj_ub": 376,
-        "gallai_ub": 2633
+        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
+        "hj_ub": 332,
+        "gallai_ub": 2325
       },
       {
         "pattern": [

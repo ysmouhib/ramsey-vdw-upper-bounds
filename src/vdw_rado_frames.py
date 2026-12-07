@@ -788,13 +788,13 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
         ("x1 + 2*x2 + 2*x3 = 5*x4", [1, 2, 2], 5, [0, 5, 3, 1]),
     ]:
         unc_4 = exact_unconstrained_distinct_rado(a_vec, c_rhs, 2)
-        n_ub4 = c_rhs * 48 + 1
+        n_ub4 = c_rhs * 36 + 1
         item = {
             "equation": eq_name,
             "a": a_vec,
             "c": c_rhs,
             "weights": w_vec,
-            "hj_sym_4_2": 48,
+            "hj_sym_4_2": 36,
             "rado_ub": n_ub4,
             "restricted_step_rado_ub": n_ub4,
             **unc_4,
@@ -802,7 +802,7 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
         rado_4ap_2col.append(item)
         print(
             f"  2-colour 4-term Rado ({eq_name}): exact_unconstr={unc_4['unconstrained_distinct_rado_exact']} "
-            f"(sharp N={unc_4['sharp_witness_N']}), restricted-step (from HJ_sym(4,2)<=48) <= {n_ub4}",
+            f"(sharp N={unc_4['sharp_witness_N']}), restricted-step (from HJ_sym(4,2)<=36) <= {n_ub4}",
             flush=True,
         )
 
@@ -820,12 +820,12 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
     potts_nonmono_vals = sorted({_two_potts(a, b, c) for a, b, c in itertools.product((0, 1, 2), repeat=3) if not (a == b == c)})
     assert potts_mono_vals == [6] and potts_nonmono_vals == [-3, 0]
 
-    hj3_3_ub = 571
+    hj3_3_ub = 332
     hj3_4_ub = 21_985_372
     one_sided_pullbacks = [
-        {"pattern": [0, 1, 6], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 6 * hj3_3_ub + 1},
-        {"pattern": [0, 1, 7], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
-        {"pattern": [0, 2, 7], "colors": 3, "hj_source": "HJ(3,3)<=571 (arXiv:2612.00469)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 6], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 6 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 2, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
         {"pattern": [0, 1, 3], "colors": 4, "hj_source": "HJ(3,4)<=21985372 (arXiv:2612.00469)", "hj_ub": hj3_4_ub, "gallai_ub": 3 * hj3_4_ub + 1},
     ]
 

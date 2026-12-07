@@ -42,8 +42,8 @@
       "sha256": "7ef48f916c61876ab432966defc6a170596bce745bcbab42e972ff5a0a892f35"
     },
     "vdw/CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json": {
-      "bytes": 136219,
-      "sha256": "2843b3f9e609e7e01ab1f58b4314d867dde1c63c0a080c5e9d92ebca9e1c742e"
+      "bytes": 136341,
+      "sha256": "2b8a3c11a1dd810468bff417f06201340f827f4ca0113804dc63eba59de8cd21"
     },
     "vdw/CERT_OFFDIAG_VDW.json": {
       "bytes": 21582,
@@ -51,7 +51,7 @@
     },
     "vdw/CERT_RADO_GALLAI_FRAMES.json": {
       "bytes": 6368,
-      "sha256": "3d55908cf072b0f686f014d1292f71414f66e8a30b4d37dd4d0d5e52dde99fc7"
+      "sha256": "b4b32e393f3c8c324c7e99cafc91ff01a757ebc491d8909afe288fdd46325740"
     },
     "vdw/CERT_TWOSIDED_POTTS_SOS.json": {
       "bytes": 63837,
