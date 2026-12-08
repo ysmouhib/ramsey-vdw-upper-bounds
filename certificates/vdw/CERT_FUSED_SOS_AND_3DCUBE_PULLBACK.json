@@ -6757,7 +6757,7 @@
         "r": 3,
         "hj_sym_3_r": 332,
         "pullback_ub": 665,
-        "note": "W(3,3) <= 2*HJ_sym(3,3)+1 = 665 from hj-vdw-reproducibility v2.15.0 (improved directly to <= 465 by CERT_1D_ZEROTV_CHOLESKY_SDP.json)"
+        "note": "W(3,3) <= 2*HJ_sym(3,3)+1 = 665 (one-sided, hj-vdw-reproducibility v2.16.0), improved via two-sided 2D simplex pullback 2*HJ_sym^pm(3,3)+1 = 289 (HJ_sym^pm(3,3) <= 144, CERT_HJsym33_TWOSIDED_ZEROTV_n144.json + rado_3term_twosided_pullback in Lean; direct 1D Zero-TV SDP gives 465)"
       },
       {
         "name": "W(4, 3)",
@@ -6771,44 +6771,53 @@
         "r": 5,
         "hj_sym_3_r": 3240153710238132174,
         "pullback_ub": 6480307420476264349,
-        "note": "W(5,3) <= 2*HJ_sym(3,5)+1 (from hj-vdw-reproducibility v2.15.0 HJ(3,5) <= 3240153710238132174)"
+        "note": "W(5,3) <= 2*HJ_sym(3,5)+1 (from hj-vdw-reproducibility v2.16.0 HJ(3,5) <= 3240153710238132174)"
       }
     ],
     "rado_3term_3color_improvements": [
       {
-        "equation": "x + y = 2*z (W(3,3) 1D Zero-TV SDP)",
+        "equation": "x + y = 2*z (Two-Sided 2*144+1 = 289; 1D Zero-TV SDP 465)",
         "c": 2,
         "hj_sym_3_3": 332,
-        "simplex_pullback_ub": 665,
-        "rado_ub": 465,
+        "hj_sym_pm_3_3": 144,
+        "one_sided_simplex_pullback_ub": 665,
+        "twosided_simplex_pullback_ub": 289,
+        "rado_ub": 289,
         "v111_ub": 176215,
-        "source": "CERT_1D_ZEROTV_CHOLESKY_SDP.json (W33_potts)"
+        "source": "Two-sided simplex pullback c*HJ_sym^pm(3,3)+1 = 2*144+1 = 289 (hj-vdw-reproducibility v2.16.0 CERT_HJsym33_TWOSIDED_ZEROTV_n144.json + Lean UpperBoundsFormal.rado_3term_twosided_pullback; one-sided oriented pullback 665)"
       },
       {
-        "equation": "x + 2*y = 3*z (Simplex Pullback 3*332+1; 1D Zero-TV SDP gives 1080)",
+        "equation": "x + 2*y = 3*z (Two-Sided Simplex Pullback 3*144+1 = 433)",
         "c": 3,
         "hj_sym_3_3": 332,
-        "simplex_pullback_ub": 997,
-        "rado_ub": 997,
+        "hj_sym_pm_3_3": 144,
+        "one_sided_simplex_pullback_ub": 997,
+        "twosided_simplex_pullback_ub": 433,
+        "rado_ub": 433,
         "v111_ub": 264322,
-        "source": "Simplex pullback from HJ_sym(3,3) <= 332 (hj-vdw-reproducibility v2.15.0; beats 1D Zero-TV SDP 1080)"
+        "source": "Two-sided simplex pullback c*HJ_sym^pm(3,3)+1 = 3*144+1 = 433 (hj-vdw-reproducibility v2.16.0 CERT_HJsym33_TWOSIDED_ZEROTV_n144.json + Lean UpperBoundsFormal.rado_3term_twosided_pullback; one-sided oriented pullback 997)"
       },
       {
-        "equation": "x + 3*y = 4*z (Simplex Pullback 4*332+1)",
+        "equation": "x + 3*y = 4*z (Two-Sided Simplex Pullback 4*144+1 = 577)",
         "c": 4,
         "hj_sym_3_3": 332,
-        "rado_ub": 1329,
+        "hj_sym_pm_3_3": 144,
+        "one_sided_simplex_pullback_ub": 1329,
+        "twosided_simplex_pullback_ub": 577,
+        "rado_ub": 577,
         "v111_ub": 352429,
-        "source": "Simplex pullback from HJ_sym(3,3) <= 332 (hj-vdw-reproducibility v2.15.0)"
+        "source": "Two-sided simplex pullback c*HJ_sym^pm(3,3)+1 = 4*144+1 = 577 (hj-vdw-reproducibility v2.16.0 CERT_HJsym33_TWOSIDED_ZEROTV_n144.json + Lean UpperBoundsFormal.rado_3term_twosided_pullback; one-sided oriented pullback 1329)"
       },
       {
-        "equation": "2*x + 3*y = 5*z (Simplex Pullback 5*332+1; exact G_3({0,2,5})=77 in vdw-exact-research v1.1.0)",
+        "equation": "2*x + 3*y = 5*z (Two-Sided Simplex Pullback 5*144+1 = 721; exact G_3({0,2,5})=77 in vdw-exact-research)",
         "c": 5,
         "hj_sym_3_3": 332,
-        "simplex_pullback_ub": 1661,
-        "rado_ub": 1661,
+        "hj_sym_pm_3_3": 144,
+        "one_sided_simplex_pullback_ub": 1661,
+        "twosided_simplex_pullback_ub": 721,
+        "rado_ub": 721,
         "v111_ub": 440536,
-        "source": "Simplex pullback from HJ_sym(3,3) <= 332 (hj-vdw-reproducibility v2.15.0; exact G_3({0,2,5})=77 in vdw-exact-research)"
+        "source": "Two-sided simplex pullback c*HJ_sym^pm(3,3)+1 = 5*144+1 = 721 (hj-vdw-reproducibility v2.16.0 CERT_HJsym33_TWOSIDED_ZEROTV_n144.json + Lean UpperBoundsFormal.rado_3term_twosided_pullback; one-sided oriented pullback 1661)"
       }
     ]
   }

@@ -151,4 +151,87 @@ def isG3_025Free76 (col : Array Nat) : Bool :=
 theorem g3_025_lower_bound_77 : isG3_025Free76 g3_025_w76 = true := by
   decide
 
+/-- 8. Two-Sided 3-Term 3-Color Rado Pullback from Symmetric Triangle `Delta_M^(3)`:
+    `radoPiMap a b u1 u2 u3 = 1 + (a + b) * u2 + b * u3` maps `Delta_M^(3)` (`u1 + u2 + u3 = M`)
+    into `[1, (a + b) * M + 1]`, sending both upward corners `(u1+s,u2,u3), (u1,u2+s,u3), (u1,u2,u3+s)`
+    and downward corners `(v1-s,v2,v3), (v1,v2-s,v3), (v1,v2,v3-s)` to strictly distinct integer
+    solutions `a * x + b * y = (a + b) * z` whenever `1 <= a, 1 <= b, 1 <= s`. -/
+def radoPiMap (a b _u1 u2 u3 : Nat) : Nat :=
+  1 + (a + b) * u2 + b * u3
+
+theorem rado_3term_twosided_pullback (a b M s u1 u2 u3 v1 v2 v3 : Nat)
+    (ha : 1 ≤ a) (hb : 1 ≤ b) (hs : 1 ≤ s)
+    (h_up : u1 + u2 + u3 + s = M)
+    (hv1 : s ≤ v1) (hv2 : s ≤ v2) (hv3 : s ≤ v3) (h_dn : (v1 - s) + v2 + v3 = M) :
+    let xU := radoPiMap a b (u1 + s) u2 u3
+    let yU := radoPiMap a b u1 (u2 + s) u3
+    let zU := radoPiMap a b u1 u2 (u3 + s)
+    let xD := radoPiMap a b (v1 - s) v2 v3
+    let yD := radoPiMap a b v1 (v2 - s) v3
+    let zD := radoPiMap a b v1 v2 (v3 - s)
+    (1 ≤ xU ∧ xU ≤ (a + b) * M + 1) ∧
+    (1 ≤ yU ∧ yU ≤ (a + b) * M + 1) ∧
+    (1 ≤ zU ∧ zU ≤ (a + b) * M + 1) ∧
+    (xU < zU ∧ zU < yU ∧ a * xU + b * yU = (a + b) * zU) ∧
+    (1 ≤ xD ∧ xD ≤ (a + b) * M + 1) ∧
+    (1 ≤ yD ∧ yD ≤ (a + b) * M + 1) ∧
+    (1 ≤ zD ∧ zD ≤ (a + b) * M + 1) ∧
+    (yD < zD ∧ zD < xD ∧ a * xD + b * yD = (a + b) * zD) := by
+  have hrange : ∀ p1 p2 p3 : Nat, p1 + p2 + p3 = M →
+      1 ≤ radoPiMap a b p1 p2 p3 ∧ radoPiMap a b p1 p2 p3 ≤ (a + b) * M + 1 := by
+    intro p1 p2 p3 hp
+    dsimp only [radoPiMap]
+    have hp23 : p2 + p3 ≤ M := by omega
+    have hb_le : b * p3 ≤ (a + b) * p3 := Nat.mul_le_mul_right p3 (by omega)
+    have hmul : (a + b) * (p2 + p3) ≤ (a + b) * M := Nat.mul_le_mul_left (a + b) hp23
+    rw [Nat.mul_add] at hmul
+    omega
+  have has : 1 ≤ a * s := Nat.mul_pos ha hs
+  have hbs : 1 ≤ b * s := Nat.mul_pos hb hs
+  have hr_xU := hrange (u1 + s) u2 u3 (by omega)
+  have hr_yU := hrange u1 (u2 + s) u3 (by omega)
+  have hr_zU := hrange u1 u2 (u3 + s) (by omega)
+  have hr_xD := hrange (v1 - s) v2 v3 (by omega)
+  have hr_yD := hrange v1 (v2 - s) v3 (by omega)
+  have hr_zD := hrange v1 v2 (v3 - s) (by omega)
+  refine ⟨hr_xU, hr_yU, hr_zU, ?_, hr_xD, hr_yD, hr_zD, ?_⟩
+  · dsimp only [radoPiMap]
+    have hy : 1 + (a + b) * (u2 + s) + b * u3 = (1 + (a + b) * u2 + b * u3) + (a + b) * s := by
+      rw [Nat.mul_add (a + b) u2 s]; omega
+    have hz : 1 + (a + b) * u2 + b * (u3 + s) = (1 + (a + b) * u2 + b * u3) + b * s := by
+      rw [Nat.mul_add b u3 s]; omega
+    have hcs : (a + b) * s = a * s + b * s := Nat.add_mul a b s
+    refine ⟨by omega, by omega, ?_⟩
+    rw [hy, hz, Nat.mul_add b _ _, Nat.mul_add (a + b) _ _]
+    have h_ab : a * (1 + (a + b) * u2 + b * u3) + b * (1 + (a + b) * u2 + b * u3) =
+        (a + b) * (1 + (a + b) * u2 + b * u3) := (Nat.add_mul a b _).symm
+    have h_swap : b * ((a + b) * s) = (a + b) * (b * s) := Nat.mul_left_comm b (a + b) s
+    omega
+  · dsimp only [radoPiMap]
+    obtain ⟨v2', rfl⟩ := Nat.exists_eq_add_of_le' hv2
+    obtain ⟨v3', rfl⟩ := Nat.exists_eq_add_of_le' hv3
+    simp only [Nat.add_sub_cancel]
+    have hx : 1 + (a + b) * (v2' + s) + b * (v3' + s) =
+        (1 + (a + b) * v2' + b * v3') + (a + b) * s + b * s := by
+      rw [Nat.mul_add (a + b) v2' s, Nat.mul_add b v3' s]; omega
+    have hy : 1 + (a + b) * v2' + b * (v3' + s) =
+        (1 + (a + b) * v2' + b * v3') + b * s := by
+      rw [Nat.mul_add b v3' s]; omega
+    have hz : 1 + (a + b) * (v2' + s) + b * v3' =
+        (1 + (a + b) * v2' + b * v3') + (a + b) * s := by
+      rw [Nat.mul_add (a + b) v2' s]; omega
+    have hcs : (a + b) * s = a * s + b * s := Nat.add_mul a b s
+    refine ⟨by omega, by omega, ?_⟩
+    rw [hx, hy, hz]
+    let base := 1 + (a + b) * v2' + b * v3'
+    change a * (base + (a + b) * s + b * s) + b * (base + b * s) = (a + b) * (base + (a + b) * s)
+    rw [Nat.mul_add a (base + (a + b) * s) (b * s), Nat.mul_add a base ((a + b) * s)]
+    rw [Nat.mul_add b base (b * s), Nat.mul_add (a + b) base ((a + b) * s)]
+    have h1 : a * base + b * base = (a + b) * base := (Nat.add_mul a b base).symm
+    have h2 : a * ((a + b) * s) + b * ((a + b) * s) = (a + b) * ((a + b) * s) :=
+      (Nat.add_mul a b ((a + b) * s)).symm
+    have h3 : a * (b * s) + b * (b * s) = b * ((a + b) * s) := by
+      rw [← Nat.add_mul a b (b * s), Nat.mul_left_comm b (a + b) s]
+    omega
+
 end UpperBoundsFormal

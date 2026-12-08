@@ -2821,7 +2821,10 @@ def verify_fused_sos_and_3dcube_pullback(
         assert int(fb["pullback_ub"]) == 2 * int(fb["hj_sym_3_r"]) + 1
         pb_checks += 1
     for r3 in pb["rado_3term_3color_improvements"]:
-        assert int(r3["rado_ub"]) <= int(r3["c"]) * int(r3["hj_sym_3_3"]) + 1
+        c_val = int(r3["c"])
+        assert int(r3["hj_sym_pm_3_3"]) == 144
+        assert int(r3["hj_sym_3_3"]) == 332
+        assert int(r3["rado_ub"]) == c_val * 144 + 1 <= c_val * 332 + 1
         pb_checks += 1
 
     return {"fused_sos": len(fused), "pullback_checks": pb_checks}
