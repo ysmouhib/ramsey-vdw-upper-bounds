@@ -356,9 +356,9 @@
           6
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
-        "hj_ub": 332,
-        "gallai_ub": 1993
+        "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v2.17.0 Exact + CaDiCaL 7-Venn SAT; BDRUP baseline <=332)",
+        "hj_ub": 229,
+        "gallai_ub": 1375
       },
       {
         "pattern": [
@@ -367,9 +367,9 @@
           7
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
-        "hj_ub": 332,
-        "gallai_ub": 2325
+        "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v2.17.0 Exact + CaDiCaL 7-Venn SAT; BDRUP baseline <=332)",
+        "hj_ub": 229,
+        "gallai_ub": 1604
       },
       {
         "pattern": [
@@ -378,9 +378,9 @@
           7
         ],
         "colors": 3,
-        "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)",
-        "hj_ub": 332,
-        "gallai_ub": 2325
+        "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v2.17.0 Exact + CaDiCaL 7-Venn SAT; BDRUP baseline <=332)",
+        "hj_ub": 229,
+        "gallai_ub": 1604
       },
       {
         "pattern": [

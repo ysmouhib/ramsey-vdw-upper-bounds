@@ -2810,7 +2810,7 @@ def verify_fused_sos_and_3dcube_pullback(
 
     pb = c["simplex_to_cube_and_rado_pullbacks"]
     pb_checks = 0
-    assert int(pb["universal_3color_kappa_gal_ub"]["universal_bound"]) == 135
+    assert int(pb["universal_3color_kappa_gal_ub"]["universal_bound"]) == 132
     assert int(pb["cube_grid_corner_CR_grid_4_2"]["bound"]) == 36 + 1
     pb_checks += 2
     for r4 in pb["rado_4term_2color_pullbacks"]:
@@ -2823,8 +2823,8 @@ def verify_fused_sos_and_3dcube_pullback(
     for r3 in pb["rado_3term_3color_improvements"]:
         c_val = int(r3["c"])
         assert int(r3["hj_sym_pm_3_3"]) == 144
-        assert int(r3["hj_sym_3_3"]) == 332
-        assert int(r3["rado_ub"]) == c_val * 144 + 1 <= c_val * 332 + 1
+        assert int(r3["hj_sym_3_3"]) == 229
+        assert int(r3["rado_ub"]) == c_val * 144 + 1 <= c_val * 229 + 1
         pb_checks += 1
 
     return {"fused_sos": len(fused), "pullback_checks": pb_checks}
