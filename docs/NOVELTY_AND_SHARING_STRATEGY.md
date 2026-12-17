@@ -53,10 +53,10 @@ Track B starts from Tatarević (`arXiv:2610.36648v1`, $R_4(3)\le 61$; note that 
 
 ### Tier 3 — New Quantitative Additive Bounds, Pullbacks & Exact Off-Diagonal VdW Theorems
 
-1. **Pair-Correlation Dichotomy & Simplex-to-Gallai Pullbacks from `arXiv:2612.00469`:**
-   Algebraic factorization $P(k,r) = (k-1)((r-1)k - 2r)$ explains why $(k,r)=(4,2)$ and $(3,3)$ are the unique non-trivial zero-sum pair-correlation regimes, while one-sided simplex pullbacks establish $G_3(\{0,1,6\})\le 3{,}427$, $G_3(\{0,1,7\})\le 3{,}998$, $G_3(\{0,2,7\})\le 3{,}998$, and $G_4(\{0,1,3\})\le 65{,}956{,}117$.
+1. **Pair-Correlation Dichotomy & Simplex-to-Gallai Pullbacks from `arXiv:2612.00469` & `hj-vdw-reproducibility v2.18.0`:**
+   Algebraic factorization $P(k,r) = (k-1)((r-1)k - 2r)$ explains why $(k,r)=(4,2)$ and $(3,3)$ are the unique non-trivial zero-sum pair-correlation regimes. BDRUP-backed two-sided pullbacks ($\mathrm{HJ}_{\mathrm{sym}}^\pm(3,3) \le 144$) yield two-sided $W(3,3) \le 289$ and distinct Rado bounds $289, 433, 577, 721$, while conditional one-sided pullbacks importing `CaDiCaL`-backed `132` and `229` yield $W(3,3) \le 459$, $G_3(\{0,1,6\}) \le 1{,}375$, $G_3(\{0,1,7\}) \le 1{,}604$, $G_3(\{0,2,7\}) \le 1{,}604$, and $G_4(\{0,1,3\}) \le 65{,}956{,}117$.
 2. **Two-Sided Potts Rainbow Forcing ($T_7^{(3)\pm} \ge 5$) & Step-Restricted Rado Bounds:**
-   Upgrades Paper I's one-sided $\kappa_{\mathrm{sym}}(3,3) \le 159$ to **$\kappa_{\mathrm{sym}}^\pm(3,3) \le 139$** and $\mathrm{HJ}_{\mathrm{sym}}^\pm(3,3) \le 88{,}107$ via a 64-cube $S_3$-canonical DRUP proof, inducing explicit step-restricted Rado thresholds (`176,215` .. `440,536`).
+   Upgrades `v1`'s one-sided $\kappa_{\mathrm{sym}}(3,3) \le 159$ to **$\kappa_{\mathrm{sym}}^\pm(3,3) \le 139$** and $\mathrm{HJ}_{\mathrm{sym}}^\pm(3,3) \le 88{,}107$ via a 64-cube $S_3$-canonical DRUP proof (subsequently tightened to `144` / `58` in `hj-vdw-reproducibility v2.18.0`), inducing explicit step-restricted Rado thresholds (`176,215` .. `440,536`).
 3. **Banded Zero-TV Finite-Interval Cholesky SDPs (`275..1080`) + 1D Gallai Parity SOS (`kappa_G <= 21..23`):**
    Eliminating block-translation boundary TV loss directly on $[0..N-1]$ with single-homothet slacks and 2WL gadget DRUPs certifies explicit finite-interval upper bounds on **10** patterns: `W(3;3) <= 465`, `G_3({0,1,3}) <= 1080`, `W(4;2) <= 275`, `G_2({0,1,2,4}) <= 330`, `G_2({0,1,2,5}) <= 385`, `G_2({0,1,2,6}) <= 470`, `G_2({0,1,3,4}) <= 325`, `G_2({0,1,4,5}) <= 420`, `G_2({0,1,5,6}) <= 580`, `G_2({0,1,3,7}) <= 585`, complementing cyclic $\mathbb{Z}_N$ Max-Cut SDPs (`67..155`) and infinite-domain $\kappa_G(S,2) \le 21..23$.
 4. **Off-Diagonal Van der Waerden Disjoint Packing & Exact Values `w(19)=50, w(30)=69, w(31)=70`:**
@@ -73,6 +73,6 @@ Track B starts from Tatarević (`arXiv:2610.36648v1`, $R_4(3)\le 61$; note that 
 
 ## Part II — Two-Paper + GitHub/Zenodo + DS1 Rev. #19 Dissemination Plan
 
-1. **GitHub + Zenodo Release (`ysmouhib/ramsey-vdw-upper-bounds`, `v1.2.0`):** Pure-stdlib verification archive (`verify_all_upper_bounds.py`, every certificate file `< 10 MB`, zero `.npz`).
-2. **Paper A (`01_Paper_A_Classical_Ramsey_arXiv_EJC/`, `math.CO` $\to$ *E-JC*):** *Zero-Census Farkas Certificates and Stabilizer-Reduced Neighbourhood Hierarchies for Multicolour Ramsey Numbers* + direct submission letter `DS1_SUBMISSION_EMAIL_RADZISZOWSKI.md` for DS1 Rev. #19.
-3. **Paper B (`02_Paper_B_Additive_Gallai_VdW_arXiv/`, `math.CO / math.NT`):** *Pair-Correlation Dichotomies, Banded Zero-TV Semidefinite Certificates, and Disjoint Packing Bounds for Gallai, Rado, and Van der Waerden Numbers*.
+1. **GitHub + Zenodo Release (`ysmouhib/ramsey-vdw-upper-bounds`, `v1.6.0`):** Pure-stdlib verification archive (`verify_all_upper_bounds.py`, every certificate file `< 10 MB`, zero `.npz`) paired with pure-kernel Lean 4 `UpperBoundsFormal.lean`.
+2. **Classical Multicolour Ramsey (`math.CO`):** *Zero-Census Farkas Certificates and Stabilizer-Reduced Neighbourhood Hierarchies for Multicolour Ramsey Numbers* (plus DS1 Rev. #19 summary notes).
+3. **Additive Combinatorics & Semidefinite Bounds (`math.CO / math.NT`):** *Pair-Correlation Dichotomies, Banded Zero-TV Semidefinite Certificates, and Disjoint Packing Bounds for Gallai, Rado, and Van der Waerden Numbers*.

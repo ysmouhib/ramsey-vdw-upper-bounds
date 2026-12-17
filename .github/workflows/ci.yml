@@ -27,7 +27,7 @@ jobs:
           for p in root.rglob("*"):
               if not p.is_file() or ".git" in p.parts:
                   continue
-              if p.suffix in {".py", ".md", ".yml", ".yaml", ".toml", ".cff", ".json", ".txt"}:
+              if p.suffix in {".py", ".md", ".lean", ".yml", ".yaml", ".toml", ".cff", ".json", ".txt"}:
                   txt = p.read_text(encoding="utf-8", errors="replace")
                   assert not leak_pat.search(txt), f"Personal path leak in {p}"
           tree = ast.parse(pathlib.Path("verify_all_upper_bounds.py").read_text(encoding="utf-8"))
@@ -40,6 +40,7 @@ jobs:
                   assert node.module and node.module.split(".")[0] in allowed, f"Forbidden import {node.module}"
           print("Hygiene and zero-dependency stdlib AST checks PASS.")
           EOF
+          python lean/audit_lean_axioms.py --static-only
       - name: Run standalone zero-shared-code verifier (pure stdlib, NO pip install)
         run: python verify_all_upper_bounds.py
 
@@ -52,6 +53,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install elan (Lean 4.35.0) & Verify UpperBoundsFormal.lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH="$HOME/.elan/bin:$PATH"
+          python lean/audit_lean_axioms.py
       - name: Install solver and test dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Run pytest suite
