@@ -261,13 +261,13 @@
       "c": 3,
       "weights": [
         0,
-        3,
-        2,
-        1
+        1,
+        5,
+        2
       ],
       "hj_sym_4_2": 36,
-      "rado_ub": 109,
-      "restricted_step_rado_ub": 109,
+      "rado_ub": 181,
+      "restricted_step_rado_ub": 181,
       "unconstrained_distinct_rado_exact": 21,
       "sharp_witness_N": 20,
       "sharp_witness_coloring": [
@@ -304,13 +304,13 @@
       "c": 5,
       "weights": [
         0,
-        5,
-        3,
-        1
+        1,
+        4,
+        2
       ],
       "hj_sym_4_2": 36,
-      "rado_ub": 181,
-      "restricted_step_rado_ub": 181,
+      "rado_ub": 145,
+      "restricted_step_rado_ub": 145,
       "unconstrained_distinct_rado_exact": 14,
       "sharp_witness_N": 13,
       "sharp_witness_coloring": [

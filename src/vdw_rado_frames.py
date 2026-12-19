@@ -784,11 +784,12 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
 
     rado_4ap_2col = []
     for eq_name, a_vec, c_rhs, w_vec in [
-        ("x1 + x2 + x3 = 3*x4", [1, 1, 1], 3, [0, 3, 2, 1]),
-        ("x1 + 2*x2 + 2*x3 = 5*x4", [1, 2, 2], 5, [0, 5, 3, 1]),
+        ("x1 + x2 + x3 = 3*x4", [1, 1, 1], 3, [0, 1, 5, 2]),
+        ("x1 + 2*x2 + 2*x3 = 5*x4", [1, 2, 2], 5, [0, 1, 4, 2]),
     ]:
+        assert len(set(w_vec)) == 4 and min(w_vec) == 0 and sum(a * w for a, w in zip(a_vec, w_vec[:3])) == c_rhs * w_vec[3]
         unc_4 = exact_unconstrained_distinct_rado(a_vec, c_rhs, 2)
-        n_ub4 = c_rhs * 36 + 1
+        n_ub4 = max(w_vec) * 36 + 1
         item = {
             "equation": eq_name,
             "a": a_vec,
@@ -820,12 +821,12 @@ def certify_balanced_pair_and_rado_frames(potts_info: dict) -> dict:
     potts_nonmono_vals = sorted({_two_potts(a, b, c) for a, b, c in itertools.product((0, 1, 2), repeat=3) if not (a == b == c)})
     assert potts_mono_vals == [6] and potts_nonmono_vals == [-3, 0]
 
-    hj3_3_ub = 332
+    hj3_3_ub = 229  # CaDiCaL-assisted Nested-Simplex (standalone BDRUP baseline = 332)
     hj3_4_ub = 21_985_372
     one_sided_pullbacks = [
-        {"pattern": [0, 1, 6], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 6 * hj3_3_ub + 1},
-        {"pattern": [0, 1, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
-        {"pattern": [0, 2, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=332 (hj-vdw-reproducibility v2.15.0)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 6], "colors": 3, "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v3.0.0; BDRUP <=332)", "hj_ub": hj3_3_ub, "gallai_ub": 6 * hj3_3_ub + 1},
+        {"pattern": [0, 1, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v3.0.0; BDRUP <=332)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
+        {"pattern": [0, 2, 7], "colors": 3, "hj_source": "HJ_sym(3,3)<=229 (hj-vdw-reproducibility v3.0.0; BDRUP <=332)", "hj_ub": hj3_3_ub, "gallai_ub": 7 * hj3_3_ub + 1},
         {"pattern": [0, 1, 3], "colors": 4, "hj_source": "HJ(3,4)<=21985372 (arXiv:2612.00469)", "hj_ub": hj3_4_ub, "gallai_ub": 3 * hj3_4_ub + 1},
     ]
 

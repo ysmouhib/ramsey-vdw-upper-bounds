@@ -251,3 +251,14 @@ def test_tamper_g0128_cube_cover_rejected(tmp_path: Path):
             expected_rup_steps=int(gm["rup_steps"]),
             check_drups=True,
         )
+
+
+def test_tamper_4term_rado_pullback_tuple_rejected(tmp_path: Path):
+    certs = _copy_certs_to_tmp(tmp_path)
+    p = certs / "vdw" / "CERT_FUSED_SOS_AND_3DCUBE_PULLBACK.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    # Mutate pullback_tuple [0, 1, 5, 2] to non-solution [0, 3, 2, 1] -> must raise AssertionError
+    data["simplex_to_cube_and_rado_pullbacks"]["rado_4term_2color_pullbacks"][0]["pullback_tuple"] = [0, 3, 2, 1]
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verifier.verify_fused_sos_and_3dcube_pullback(certs / "vdw", check_drups=False)

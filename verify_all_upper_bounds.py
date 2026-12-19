@@ -1084,7 +1084,7 @@ def verify_r46_frontier(ramsey_dir: Path) -> dict[str, int]:
                         if kk not in ndp or nv < ndp[kk]:
                             ndp[kk] = nv
             dp = ndp
-        dp_by_m[m] = {em: math.ceil(dp[(m, 2 * em)] / 3) for em in range(elo, ehi + 1) if (m, 2 * em) in dp}
+        dp_by_m[m] = {em: (dp[(m, 2 * em)] + 2) // 3 for em in range(elo, ehi + 1) if (m, 2 * em) in dp}
 
     proofs = data["zero_r36_census_tetrahedral_excess_proofs"]
     for n in (42, 41):
@@ -2207,8 +2207,12 @@ def verify_twosided_potts_and_rado(vdw_dir: Path, check_drups: bool = True) -> d
         assert len(wit_r) == int(item["sharp_witness_N"]) == int(item["unconstrained_distinct_rado_exact"]) - 1
         assert not _has_mono_distinct_sol(wit_r, [a, b], c)
     for item in rado["rado_2color_4term"]:
-        assert sum(item["a"]) == int(item["c"])
-        assert int(item["restricted_step_rado_ub"]) == max(item["weights"]) * int(item["hj_sym_4_2"]) + 1
+        a_vec = [int(x) for x in item["a"]]
+        w_vec = [int(x) for x in item["weights"]]
+        c_val = int(item["c"])
+        assert sum(a_vec) == c_val and len(w_vec) == 4 and len(set(w_vec)) == 4 and min(w_vec) == 0
+        assert sum(ai * wi for ai, wi in zip(a_vec, w_vec[:3])) == c_val * w_vec[3]
+        assert int(item["restricted_step_rado_ub"]) == max(w_vec) * int(item["hj_sym_4_2"]) + 1
         wit_r = item["sharp_witness_coloring"]
         assert len(wit_r) == int(item["sharp_witness_N"]) == int(item["unconstrained_distinct_rado_exact"]) - 1
         assert not _has_mono_distinct_sol(wit_r, [int(x) for x in item["a"]], int(item["c"]))
@@ -2814,8 +2818,12 @@ def verify_fused_sos_and_3dcube_pullback(
     assert int(pb["cube_grid_corner_CR_grid_4_2"]["bound"]) == 36 + 1
     pb_checks += 2
     for r4 in pb["rado_4term_2color_pullbacks"]:
-        assert sum(int(w) for w in r4["weights"]) == int(r4["c"])
-        assert int(r4["rado_ub"]) == int(r4["c"]) * int(r4["hj_sym_4_2"]) + 1
+        a_vec = [int(x) for x in r4["a"]]
+        w_vec = [int(x) for x in r4["pullback_tuple"]]
+        c_val = int(r4["c"])
+        assert sum(a_vec) == c_val and len(w_vec) == 4 and len(set(w_vec)) == 4 and min(w_vec) == 0
+        assert sum(ai * wi for ai, wi in zip(a_vec, w_vec[:3])) == c_val * w_vec[3]
+        assert int(r4["rado_ub"]) == max(w_vec) * int(r4["hj_sym_4_2"]) + 1
         pb_checks += 1
     for fb in pb["frame_pullback_bounds"]:
         assert int(fb["pullback_ub"]) == 2 * int(fb["hj_sym_3_r"]) + 1
