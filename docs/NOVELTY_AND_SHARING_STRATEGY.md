@@ -29,7 +29,7 @@ These `18` strict improvements use **only published DS1 Rev. #18 inputs** (`TRAC
 | **$R(3,3,6)$** | $91$ | **$88$** | **$+3$** | Level-1 Cherry–Triangle LP |
 | **$R(3,4,5)$** | $157$ | **$155$** | **$+2$** | Level-1 Cherry–Triangle LP |
 
-Also unconditional: exact **$K_{56}$ rigidity proof for $R(3,3,5)$** (`deg=(13,13,29)`, global edges `(364,364,812)`, pointwise $N_R$ edges `(0,26,52)`, and all 10 global triangle counts uniquely forced), plus our **zero-$\mathcal{R}(3,6)$-census Tetrahedral+Excess proof of $R(4,6)\le 41$** (`W_36>=1, W_40>=3`), exact verification of all `37` Exoo $(4,6,35)$ witnesses, exhaustive $K_{36}$ UNSAT barriers (4 symmetry groups, `k=0` `37/37`, `k=1` `1,295/1,295`, Seidel+1-ext `37/37`, `k=2` `G35[0]` `595/595`), and a concrete `12`-conflict (`12` Red $K_4$, `0` Blue $K_6$) $K_{36}$ near-witness (`CERT_R46_FRONTIER.json`).
+Also unconditional: exact **$`K_{56}`$ rigidity proof for $`R(3,3,5)`$** (`deg=(13,13,29)`, global edges `(364,364,812)`, pointwise $`N_R`$ edges `(0,26,52)`, and all 10 global triangle counts uniquely forced), plus our **zero-$`\mathcal{R}(3,6)`$-census Tetrahedral+Excess proof of $`R(4,6)\le 41`$** (`W_36>=1, W_40>=3`), exact verification of all `37` Exoo $`(4,6,35)`$ witnesses, exhaustive $`K_{36}`$ UNSAT barriers (4 symmetry groups, `k=0` `37/37`, `k=1` `1,295/1,295`, Seidel+1-ext `37/37`, `k=2` `G35[0]` `595/595`), and a concrete `12`-conflict (`12` Red $`K_4`$, `0` Blue $`K_6`$) $`K_{36}`$ near-witness (`CERT_R46_FRONTIER.json`).
 
 ### Tier 2 — Strict Frontier Improvements Over October/November 2026 Preprints (Track B: Tatarević + `Lachy-Dauth`)
 
